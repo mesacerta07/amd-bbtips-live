@@ -783,3 +783,11 @@ td.num{font-family:var(--mono)}
 .trader-box.entrada{border-color:rgba(24,227,77,.55);background:rgba(24,227,77,.07)}.trader-box.entrada .tb-v{color:#18e34d;font-weight:800}
 .trader-box.sem-entrada{border-color:rgba(255,52,61,.45)}.trader-box.sem-entrada .tb-v{color:#ff5a62;font-weight:800}
 .trader-box.aguardar .tb-v{color:#ff9d00;font-weight:800}
+
+#chartsExtras{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+#chartsExtras[hidden]{display:none}
+.chart-extra{border-top:1px solid var(--line,#162832);padding-top:4px}
+.chart-extra-top{font:12px/1.5 var(--mono,monospace);color:var(--muted,#8fa3ad);padding:0 6px}
+.chart-extra-top b{color:var(--text,#dfe8ee)}
+.chart-extra-svg{width:100%;height:240px;display:block}
+@media(max-width:900px){.chart-extra-svg{height:200px}}

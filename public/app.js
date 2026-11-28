@@ -1336,6 +1336,112 @@ function restaurarInfoHoverGrafico() {
   return true;
 }
 
+/* ---------- graficos separados por mercado (modo Varios) ---------- */
+function renderGraficosSeparados(lista, meta, conf) {
+  let box = document.getElementById('chartsExtras');
+  if (!box) {
+    const ref = document.getElementById('macd');
+    if (!ref || !ref.parentNode) return;
+    box = document.createElement('div');
+    box.id = 'chartsExtras';
+    ref.parentNode.insertBefore(box, ref.nextSibling);
+  }
+  if (!lista.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  /* reaproveita os blocos para nao piscar */
+  while (box.children.length > lista.length) box.removeChild(box.lastChild);
+  lista.forEach((item, idx) => {
+    let bloco = box.children[idx];
+    if (!bloco) {
+      bloco = document.createElement('div');
+      bloco.className = 'chart-extra';
+      bloco.innerHTML = '<div class="chart-extra-top"></div><svg class="chart-extra-svg" role="img"></svg>';
+      box.appendChild(bloco);
+    }
+    desenharGraficoSeparado(bloco, item, meta, conf);
+  });
+}
+function desenharGraficoSeparado(bloco, item, meta, conf) {
+  const svg = bloco.querySelector('svg'), topo = bloco.querySelector('.chart-extra-top');
+  const pts = item.valores.map(Number), n = pts.length;
+  svg.innerHTML = '';
+  if (n < 2) { topo.textContent = item.mercado + ' · sem dados'; return; }
+  const W = svg.clientWidth || 900, H = svg.clientHeight || 240;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('aria-label', 'Gráfico de ' + item.mercado);
+  const padL = 46, padR = 56, padT = 20, padB = 24;
+  const cur = pts[n - 1], subiu = cur >= pts[0];
+  const cor = subiu ? '#18e34d' : '#ff343d';
+  const m9 = sma(pts, 9), m21 = sma(pts, 21);
+  const lo = Math.min(...pts), hi = Math.max(...pts);
+  let vals = pts.slice();
+  if (ligado('Médias')) vals = vals.concat(m9.filter(Number.isFinite), m21.filter(Number.isFinite));
+  let mn = Math.min(...vals), mx = Math.max(...vals);
+  const folga = Math.max((conf && conf.piso ? conf.piso : 1) / 2, (mx - mn) * .1);
+  mn -= folga; mx += folga;
+  if (!conf || conf.limitada !== false) { mn = Math.max(0, mn); mx = Math.min(100, mx); }
+  if (mx - mn < .5) { mx += .25; mn -= .25; }
+  const x = i => padL + i * (W - padL - padR) / (n - 1);
+  const y = v => padT + (1 - (v - mn) / (mx - mn)) * (H - padT - padB);
+  const fmt = v => (conf && typeof formatarMetrica === 'function') ? formatarMetrica(v, conf, true) : v.toFixed(1) + '%';
+  for (let i = 0; i <= 4; i++) {
+    const yy = padT + i * (H - padT - padB) / 4, v = mx - i * (mx - mn) / 4;
+    svg.appendChild(el('line', { x1: padL, x2: W - padR, y1: yy, y2: yy, stroke: '#0f1f29' }));
+    svg.appendChild(txt({ x: padL - 6, y: yy + 3.5, fill: '#8fa3ad', 'font-size': 9.5, 'text-anchor': 'end', 'font-family': 'monospace' }, fmt(v)));
+  }
+  /* horarios no eixo X */
+  [0, Math.floor((n - 1) / 2), n - 1].forEach(i => {
+    const mt = Array.isArray(meta) ? meta[i] : null;
+    const r = mt && (mt.rotulo || (mt.hora != null && mt.minuto != null ? pad(mt.hora) + ':' + pad(mt.minuto) : ''));
+    if (r) svg.appendChild(txt({ x: x(i), y: H - 6, fill: '#8fa3ad', 'font-size': 9.5, 'text-anchor': i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle', 'font-family': 'monospace' }, r));
+  });
+  if (ligado('Fibonacci') && hi > lo) {
+    const subindoFib = pts.indexOf(hi) > pts.indexOf(lo);
+    [0, .236, .382, .5, .618, .786, 1].forEach(k => {
+      const v = subindoFib ? hi - (hi - lo) * k : lo + (hi - lo) * k, yy = y(v), forte = k === 0 || k === 1 || k === .5;
+      svg.appendChild(el('line', { x1: padL, x2: W - padR, y1: yy, y2: yy, stroke: '#b28dff', 'stroke-width': forte ? 1 : .6, 'stroke-dasharray': forte ? '6 4' : '3 4', opacity: forte ? .7 : .45 }));
+      svg.appendChild(txt({ x: W - padR + 5, y: yy + 3.5, fill: '#b28dff', 'font-size': 9, 'font-family': 'monospace' }, (k * 100).toFixed(1).replace('.0', '') + '%'));
+    });
+  }
+  if (ligado('Médias')) {
+    [[m9, '#32a4ff'], [m21, '#ff9d00']].forEach(([arr, c]) => {
+      let d = ''; arr.forEach((v, i) => { if (!Number.isFinite(v)) return; d += (d ? ' L ' : 'M ') + x(i) + ' ' + y(v); });
+      if (d) svg.appendChild(el('path', { d, fill: 'none', stroke: c, 'stroke-width': 1.4, opacity: .9 }));
+    });
+  }
+  /* linha em degraus, igual ao grafico principal */
+  let d = 'M ' + x(0) + ' ' + y(pts[0]);
+  for (let i = 1; i < n; i++) d += ' L ' + x(i) + ' ' + y(pts[i - 1]) + ' L ' + x(i) + ' ' + y(pts[i]);
+  svg.appendChild(el('path', { d, fill: 'none', stroke: cor, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+  let quebrou = false;
+  if (ligado('LTA/LTB')) {
+    [['LTA', '#18e34d'], ['LTB', '#ff343d']].forEach(([tipo, c]) => {
+      const lt = linhaTendencia(pts, tipo); if (!lt) return;
+      const m = (lt.b.v - lt.a.v) / (lt.b.i - lt.a.i), vFim = lt.b.v + m * (n - 1 - lt.b.i);
+      if (tipo === 'LTB' && cur > vFim) quebrou = true;
+      svg.appendChild(el('line', { x1: x(lt.a.i), y1: y(lt.a.v), x2: x(n - 1), y2: y(vFim), stroke: c, 'stroke-width': 1.5, 'stroke-dasharray': '7 5', opacity: .95 }));
+      svg.appendChild(txt({ x: W - padR - 4, y: y(vFim) - 5, fill: c, 'font-size': 10, 'font-weight': 700, 'text-anchor': 'end' }, tipo));
+    });
+  }
+  if (ligado('Elliott')) {
+    const z = zigzag(pts, 2).slice(-8), rot = ['1', '2', '3', '4', '5', 'A', 'B', 'C'];
+    z.forEach((p, i) => {
+      svg.appendChild(el('circle', { cx: x(p.i), cy: y(p.v), r: 7.5, fill: '#07151e', stroke: '#ffd400', 'stroke-width': 1.2 }));
+      svg.appendChild(txt({ x: x(p.i), y: y(p.v) + 3.3, fill: '#ffd400', 'font-size': 8.5, 'font-weight': 700, 'text-anchor': 'middle' }, rot[i] || ''));
+    });
+  }
+  if (ligado('Linha Atual')) svg.appendChild(el('line', { x1: padL, x2: W - padR, y1: y(cur), y2: y(cur), stroke: '#ff9d00', 'stroke-width': 1, 'stroke-dasharray': '4 3', opacity: .8 }));
+  svg.appendChild(el('circle', { cx: x(n - 1), cy: y(cur), r: 3.5, fill: cor }));
+  svg.appendChild(txt({ x: W - padR - 4, y: y(hi) - 6, fill: '#8fa3ad', 'font-size': 10, 'text-anchor': 'end' }, 'Topo ' + fmt(hi)));
+  svg.appendChild(txt({ x: W - padR - 4, y: Math.min(H - padB - 2, y(lo) + 14), fill: '#8fa3ad', 'font-size': 10, 'text-anchor': 'end' }, 'Fundo ' + fmt(lo)));
+  const mm9 = m9[n - 1], mm21 = m21[n - 1];
+  topo.innerHTML = `<b style="color:${cor}">${item.mercado}</b> · <b>${fmt(cur)}</b>` +
+    (Number.isFinite(mm9) ? ` · <span style="color:#32a4ff">MM9 ${mm9.toFixed(2)}</span>` : '') +
+    (Number.isFinite(mm21) ? ` · <span style="color:#ff9d00">MM21 ${mm21.toFixed(2)}</span>` : '') +
+    ` · ${subiu ? '▲ subindo no período' : '▼ caindo no período'}` +
+    (quebrou ? ' · <span style="color:#18e34d;font-weight:700">QUEBROU A LTB</span>' : '');
+}
+
 function renderChart() {
   const svg = document.getElementById('chart');
   const modoAtualGrafico = modoAtualDoGrafico();
@@ -1443,6 +1549,12 @@ function renderChart() {
         cor: paletaMercados[ordem % paletaMercados.length] });
     });
   }
+  /* Varios mercados: cada mercado ganha o PROPRIO grafico embaixo (com LTA/LTB,
+     Elliott, Fibonacci, medias), em vez de linhas sobrepostas e confusas. */
+  if (state.modoMercadosGrafico === 'varios' && seriesMercados.length) {
+    renderGraficosSeparados(seriesMercados.slice(), metaGrafico, configMetrica);
+    seriesMercados.length = 0;
+  } else renderGraficosSeparados([], metaGrafico, configMetrica);
   atualizarControlesViewport(modoGrafico, viewport);
   atualizarResumoPeriodoGrafico(viewport, modoGrafico, contextoGrafico);
   const kJogosGrafico = document.getElementById('kJogos');
@@ -3185,7 +3297,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-const APP_VERSAO = '20261127-tr2';
+const APP_VERSAO = '20261128-mkt';
 function iniciarCanalGDCross() {
   if (!('EventSource' in window) || canalEventosGDCross) return;
   try {
