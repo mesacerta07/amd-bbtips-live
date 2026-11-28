@@ -1625,7 +1625,12 @@ function renderChart() {
      comecem no mesmo ponto da principal. Assim o grafico compara movimento,
      permite cruzamentos e continua exibindo o percentual REAL nos rotulos e
      no tooltip. */
-  seriesMercados.forEach(item => { item.valoresPlot = item.valores.slice(); });
+  /* volta ao jeito anterior: as linhas extras comecam no mesmo ponto da
+     principal (comparar movimento); numeros e rotulo mostram o valor REAL */
+  seriesMercados.forEach(item => {
+    const deslocamentoVisual = pts[0] - item.valores[0];
+    item.valoresPlot = item.valores.map(valor => valor + deslocamentoVisual);
+  });
 
   let vals = usarRenko && tijolos.length ? tijolos.flatMap(t => [t.de, t.para]) : pts;
   seriesMercados.forEach(item => { vals = vals.concat(item.valoresPlot); });
@@ -1720,17 +1725,7 @@ function renderChart() {
         'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: .9 })));
       svg.appendChild(el('circle', { cx: x(n - 1),
         cy: y(item.valoresPlot[n - 1]), r: 3.2, fill: item.cor }));
-      let ultimoX = -99, ultimoV = null;
-      item.valoresPlot.forEach((valor, indice) => {
-        if (!Number.isFinite(valor)) return;
-        const rot = Math.round(valor);
-        if (rot === ultimoV) return;
-        if (x(indice) - ultimoX < 22 && indice !== n - 1) return;
-        ultimoX = x(indice); ultimoV = rot;
-        svg.appendChild(txt({ x: x(indice), y: y(valor) - 5, fill: item.cor,
-          'font-size': 9.5, 'font-weight': 700, 'text-anchor': 'middle',
-          'font-family': 'monospace', opacity: .95 }, String(rot)));
-      });
+
     });
   };
 
@@ -3304,7 +3299,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-const APP_VERSAO = '20261128-mkt3';
+const APP_VERSAO = '20261128-mkt5';
 function iniciarCanalGDCross() {
   if (!('EventSource' in window) || canalEventosGDCross) return;
   try {
