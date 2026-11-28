@@ -1725,7 +1725,30 @@ function renderChart() {
         'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: .9 })));
       svg.appendChild(el('circle', { cx: x(n - 1),
         cy: y(item.valoresPlot[n - 1]), r: 3.2, fill: item.cor }));
-
+      /* LTA/LTB e Elliott PROPRIOS de cada mercado, na cor da linha dele */
+      const curto = String(item.mercado).replace('Ambas Marcam (Sim)', 'Ambas S')
+        .replace('Ambas Marcam (Não)', 'Ambas N').replace(/^Over /, 'O').replace(/^Under /, 'U');
+      const vp = item.valoresPlot;
+      if (ligado('LTA/LTB')) {
+        ['LTA', 'LTB'].forEach(tipo => {
+          const lt = linhaTendencia(vp, tipo); if (!lt) return;
+          const m = (lt.b.v - lt.a.v) / (lt.b.i - lt.a.i), vFim = lt.b.v + m * (n - 1 - lt.b.i);
+          svg.appendChild(el('line', { x1: x(lt.a.i), y1: y(lt.a.v), x2: x(n - 1), y2: y(vFim),
+            stroke: item.cor, 'stroke-width': 1.4, 'stroke-dasharray': tipo === 'LTA' ? '2 4' : '7 5', opacity: .9 }));
+          const quebrou = tipo === 'LTB' && vp[n - 1] > vFim;
+          svg.appendChild(txt({ x: W - padR - 4, y: y(vFim) + (tipo === 'LTA' ? 12 : -5), fill: item.cor,
+            'font-size': 9.5, 'font-weight': 700, 'text-anchor': 'end' }, tipo + ' ' + curto + (quebrou ? ' ✓quebrou' : '')));
+        });
+      }
+      if (ligado('Elliott')) {
+        const rot = ['1', '2', '3', '4', '5', 'A', 'B', 'C'];
+        zigzag(vp, 2).slice(-8).forEach((p, i) => {
+          svg.appendChild(el('rect', { x: x(p.i) - 7, y: y(p.v) - 7, width: 14, height: 14, rx: 3,
+            fill: '#07151e', stroke: item.cor, 'stroke-width': 1.2 }));
+          svg.appendChild(txt({ x: x(p.i), y: y(p.v) + 3.3, fill: item.cor, 'font-size': 8.5,
+            'font-weight': 700, 'text-anchor': 'middle' }, rot[i] || ''));
+        });
+      }
     });
   };
 
@@ -3299,7 +3322,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-const APP_VERSAO = '20261128-mkt5';
+const APP_VERSAO = '20261128-mkt6';
 function iniciarCanalGDCross() {
   if (!('EventSource' in window) || canalEventosGDCross) return;
   try {
