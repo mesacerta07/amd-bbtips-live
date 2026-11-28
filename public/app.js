@@ -1551,10 +1551,9 @@ function renderChart() {
   }
   /* Varios mercados: cada mercado ganha o PROPRIO grafico embaixo (com LTA/LTB,
      Elliott, Fibonacci, medias), em vez de linhas sobrepostas e confusas. */
-  if (state.modoMercadosGrafico === 'varios' && seriesMercados.length) {
-    renderGraficosSeparados(seriesMercados.slice(), metaGrafico, configMetrica);
-    seriesMercados.length = 0;
-  } else renderGraficosSeparados([], metaGrafico, configMetrica);
+  /* Varios mercados ficam no MESMO grafico, com o valor REAL de cada um
+     (sem deslocar linha) e numeros nos pontos, como o grafico de referencia. */
+  renderGraficosSeparados([], metaGrafico, configMetrica);
   atualizarControlesViewport(modoGrafico, viewport);
   atualizarResumoPeriodoGrafico(viewport, modoGrafico, contextoGrafico);
   const kJogosGrafico = document.getElementById('kJogos');
@@ -1626,10 +1625,7 @@ function renderChart() {
      comecem no mesmo ponto da principal. Assim o grafico compara movimento,
      permite cruzamentos e continua exibindo o percentual REAL nos rotulos e
      no tooltip. */
-  seriesMercados.forEach(item => {
-    const deslocamentoVisual = pts[0] - item.valores[0];
-    item.valoresPlot = item.valores.map(valor => valor + deslocamentoVisual);
-  });
+  seriesMercados.forEach(item => { item.valoresPlot = item.valores.slice(); });
 
   let vals = usarRenko && tijolos.length ? tijolos.flatMap(t => [t.de, t.para]) : pts;
   seriesMercados.forEach(item => { vals = vals.concat(item.valoresPlot); });
@@ -1724,6 +1720,17 @@ function renderChart() {
         'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: .9 })));
       svg.appendChild(el('circle', { cx: x(n - 1),
         cy: y(item.valoresPlot[n - 1]), r: 3.2, fill: item.cor }));
+      let ultimoX = -99, ultimoV = null;
+      item.valoresPlot.forEach((valor, indice) => {
+        if (!Number.isFinite(valor)) return;
+        const rot = Math.round(valor);
+        if (rot === ultimoV) return;
+        if (x(indice) - ultimoX < 22 && indice !== n - 1) return;
+        ultimoX = x(indice); ultimoV = rot;
+        svg.appendChild(txt({ x: x(indice), y: y(valor) - 5, fill: item.cor,
+          'font-size': 9.5, 'font-weight': 700, 'text-anchor': 'middle',
+          'font-family': 'monospace', opacity: .95 }, String(rot)));
+      });
     });
   };
 
@@ -3297,7 +3304,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-const APP_VERSAO = '20261128-mkt';
+const APP_VERSAO = '20261128-mkt3';
 function iniciarCanalGDCross() {
   if (!('EventSource' in window) || canalEventosGDCross) return;
   try {
@@ -3641,6 +3648,33 @@ document.getElementById('grade').addEventListener('click', e => {
     aplicarSelecao();
   }
 }, true);
+/* Menus suspensos: posiciona pela tela (fixed) para nunca sair pela borda,
+   em qualquer tamanho de tela; fecha ao rolar a pagina. */
+function encaixarMenuNaTela(menu, botao) {
+  if (!menu || !botao) return;
+  const r = botao.getBoundingClientRect();
+  const larg = Math.min(menu.offsetWidth || 236, window.innerWidth - 16);
+  menu.style.position = 'fixed';
+  menu.style.right = 'auto';
+  menu.style.width = larg + 'px';
+  const esquerda = Math.max(8, Math.min(r.right - larg, window.innerWidth - larg - 8));
+  menu.style.left = esquerda + 'px';
+  const abaixo = window.innerHeight - r.bottom - 12, acima = r.top - 12;
+  if (abaixo >= 220 || abaixo >= acima) {
+    menu.style.top = (r.bottom + 5) + 'px'; menu.style.bottom = 'auto';
+    menu.style.maxHeight = Math.max(160, abaixo) + 'px';
+  } else {
+    menu.style.top = 'auto'; menu.style.bottom = (window.innerHeight - r.top + 5) + 'px';
+    menu.style.maxHeight = Math.max(160, acima) + 'px';
+  }
+}
+window.addEventListener('scroll', () => {
+  ['mktMenu', 'cmktMenu', 'cligaMenu'].forEach(id => { const m = document.getElementById(id); if (m && !m.hidden && m.style.position === 'fixed') m.hidden = true; });
+}, { passive: true });
+window.addEventListener('resize', () => {
+  ['mktMenu', 'cmktMenu', 'cligaMenu'].forEach(id => { const m = document.getElementById(id); if (m && !m.hidden) m.hidden = true; });
+});
+
 document.addEventListener('click', e => {
   if (e.target.id === 'limparSel') { sel.teams.clear(); sel.odds.clear(); sel.cols.clear(); aplicarSelecao(); }
   const menu = document.getElementById('mktMenu');
@@ -3648,12 +3682,14 @@ document.addEventListener('click', e => {
   const lmenu = document.getElementById('cligaMenu');
   if (e.target.id === 'mktBtn') {
     menu.hidden = !menu.hidden;
+    if (!menu.hidden) encaixarMenuNaTela(menu, e.target);
     cmenu.hidden = true;
     if (lmenu) lmenu.hidden = true;
     return;
   }
   if (e.target.id === 'cmktBtn') {
     cmenu.hidden = !cmenu.hidden;
+    if (!cmenu.hidden) encaixarMenuNaTela(cmenu, e.target);
     menu.hidden = true;
     if (lmenu) lmenu.hidden = true;
     return;
@@ -3665,7 +3701,7 @@ document.addEventListener('click', e => {
       if (lmenu) lmenu.hidden = true;
       return;
     }
-    if (lmenu) lmenu.hidden = !lmenu.hidden;
+    if (lmenu) { lmenu.hidden = !lmenu.hidden; if (!lmenu.hidden) encaixarMenuNaTela(lmenu, e.target); }
     menu.hidden = true;
     cmenu.hidden = true;
     return;
