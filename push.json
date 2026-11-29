@@ -211,13 +211,13 @@
    },
    "prefs": {
     "gd": false,
-    "liga": "eng",
+    "liga": "cam",
     "mercado": "Over 2.5",
-    "modo": "janela",
-    "janela": 60,
+    "modo": "acum",
+    "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795968020990
+    "ts": 1795968157480
    }
   }
  ]
