@@ -211,13 +211,13 @@
    },
    "prefs": {
     "gd": false,
-    "liga": "cop",
+    "liga": "lat",
     "mercado": "Over 2.5",
     "modo": "acum",
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795969897021
+    "ts": 1795969899262
    }
   }
  ]
