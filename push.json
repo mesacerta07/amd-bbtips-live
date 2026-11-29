@@ -210,14 +210,14 @@
     "auth": "UQ0RwwLwfeJe_mQcBKlxZg"
    },
    "prefs": {
-    "gd": false,
+    "gd": true,
     "liga": "lat",
     "mercado": "Over 2.5",
     "modo": "acum",
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795963035241
+    "ts": 1795963277307
    }
   }
  ]
