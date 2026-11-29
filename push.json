@@ -212,12 +212,12 @@
    "prefs": {
     "gd": true,
     "liga": "cam",
-    "mercado": "Over 3.5",
-    "modo": "janela",
+    "mercado": "5+ Gols",
+    "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795979131815
+    "ts": 1795979155488
    }
   }
  ]
