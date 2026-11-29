@@ -109,7 +109,7 @@
     "janela": 40,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795973634969
+    "ts": 1795973758167
    }
   },
   {
@@ -210,14 +210,14 @@
     "auth": "UQ0RwwLwfeJe_mQcBKlxZg"
    },
    "prefs": {
-    "gd": false,
-    "liga": "eng",
-    "mercado": "Over 2.5",
+    "gd": true,
+    "liga": "cam",
+    "mercado": "Over 3.5",
     "modo": "janela",
-    "janela": 240,
+    "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795973756514
+    "ts": 1795973756908
    }
   }
  ]
