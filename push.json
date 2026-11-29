@@ -212,12 +212,12 @@
    "prefs": {
     "gd": true,
     "liga": "lat",
-    "mercado": "Under 1.5",
+    "mercado": "Over 3.5",
     "modo": "acum",
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795967267021
+    "ts": 1795967302357
    }
   }
  ]
