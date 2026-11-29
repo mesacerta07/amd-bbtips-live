@@ -110,8 +110,8 @@
     return { line: line, jogos: h, dia: dia };
   }
 
-  /* seta de tendencia por jogo: direcao da MM9 do acumulado 00h logo apos
-     aquele jogo (antes de 9 jogos no dia, usa a propria linha). */
+  /* seta de tendencia por jogo: o grafico acumulado 00h comparado com 3 jogos
+     antes (a MM9 atrasava ~5 jogos e mostrava subida no meio de reds). */
   function setas(liga, mercado) {
     liga = String(liga || '').toLowerCase().slice(0, 3);
     var paga = regra(mercado), lista = jogos[liga], out = {};
@@ -121,11 +121,8 @@
     Object.keys(dias).forEach(function (dia) {
       var h = dias[dia], s = 0, line = [];
       h.forEach(function (g, i) { s += paga(g) ? 1 : 0; line.push(s / (i + 1) * 100); });
-      var mm = function (i) { if (i < 8) return null; var t = 0; for (var k = i - 8; k <= i; k++) t += line[k]; return t / 9; };
       h.forEach(function (g, i) {
-        var a = mm(i), b = mm(i - 1), d;
-        if (a != null && b != null) d = a > b + 1e-9 ? 1 : a < b - 1e-9 ? -1 : 0;
-        else d = i ? (line[i] > line[i - 1] ? 1 : line[i] < line[i - 1] ? -1 : 0) : 0;
+        var ref = line[Math.max(0, i - 3)], d = !i ? 0 : line[i] > ref + 1e-9 ? 1 : line[i] < ref - 1e-9 ? -1 : 0;
         out[dia + '|' + g.hora + '|' + g.ta + '|' + g.tb] = d;
       });
     });

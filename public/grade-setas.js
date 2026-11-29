@@ -41,7 +41,7 @@
       var cls = 'seta-mm ' + (d > 0 ? 'sobe' : d < 0 ? 'desce' : 'lado');
       if (seta.textContent !== txt) seta.textContent = txt;
       if (seta.className !== cls) seta.className = cls;
-      seta.title = 'Gráfico 00h (' + mercado() + ') ' + (d > 0 ? 'subindo' : d < 0 ? 'descendo' : 'de lado') + ' após este jogo (MM9)';
+      seta.title = 'Gráfico 00h (' + mercado() + ') ' + (d > 0 ? 'subindo' : d < 0 ? 'descendo' : 'de lado') + ' (últimos 3 jogos) após este jogo';
     }
   }
   function agenda() { if (!agendado) { agendado = true; setTimeout(aplica, 300); } }
