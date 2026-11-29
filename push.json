@@ -211,13 +211,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "bra",
-    "mercado": "Over 3.5",
+    "liga": "lat",
+    "mercado": "5+ Gols",
     "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795992836556
+    "ts": 1795992954426
    }
   }
  ]
