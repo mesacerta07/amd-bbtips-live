@@ -5209,7 +5209,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cop",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "17:15",
+     "jogo": "Argentina x Italy",
+     "odd": 2.32
+    },
+    {
+     "h": "17:18",
+     "jogo": "Colombia x Belgium",
+     "odd": 2.45
+    },
+    {
+     "h": "17:21",
+     "jogo": "Portugal x Switzerland",
+     "odd": 2.66
+    }
+   ],
+   "gatilho": "odd 2.32",
+   "alvo": {
+    "h": "17:15",
+    "jogo": "Argentina x Italy",
+    "odd": 2.32,
+    "unidades": 1,
+    "desde": 1795983049800
+   },
+   "iniciadoEm": 1795983049800
+  },
   "cooldown": {
    "cam": 1795646110190,
    "eng": 1795575218328,
@@ -5222,9 +5252,9 @@
    "cop": 1795617660495
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":16",
-   "n": 10,
+   "tipo": "odd",
+   "chave": "2.32",
+   "n": 25,
    "start": 1
   },
   "dias": {
@@ -5375,10 +5405,10 @@
    "ame": 1795785276969
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":16",
-   "n": 10,
-   "start": 1
+   "tipo": "odd",
+   "chave": "2.31",
+   "n": 12,
+   "start": 2
   },
   "dias": {
    "2026-11-19": -7,
