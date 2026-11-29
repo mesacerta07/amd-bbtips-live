@@ -210,14 +210,14 @@
     "auth": "UQ0RwwLwfeJe_mQcBKlxZg"
    },
    "prefs": {
-    "gd": true,
-    "liga": "ame",
+    "gd": false,
+    "liga": "lat",
     "mercado": "5+ Gols",
     "modo": "janela",
-    "janela": 240,
+    "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795971280551
+    "ts": 1795971351857
    }
   }
  ]
