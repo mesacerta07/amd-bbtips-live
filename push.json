@@ -213,11 +213,11 @@
     "gd": false,
     "liga": "eng",
     "mercado": "Over 2.5",
-    "modo": "janela",
+    "modo": "acum",
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795967725102
+    "ts": 1795967738681
    }
   }
  ]
