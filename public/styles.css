@@ -795,3 +795,9 @@ td.num{font-family:var(--mono)}
 .top-liga-item{cursor:pointer;user-select:none}
 .top-liga-item.is-off{opacity:.38;filter:grayscale(1)}
 .top-liga-item.is-off .top-nome{text-decoration:line-through}
+
+#grade .match[data-real="1"]{position:relative}
+#grade .seta-mm{position:absolute;top:1px;right:2px;font:900 9px/1 var(--mono,monospace);padding:2px 3px;border-radius:3px;background:rgba(3,10,15,.78)}
+#grade .seta-mm.sobe{color:#39ff6a}
+#grade .seta-mm.desce{color:#ff5a62}
+#grade .seta-mm.lado{color:#c9d3d9}

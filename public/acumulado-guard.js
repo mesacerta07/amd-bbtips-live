@@ -109,7 +109,29 @@
     var s = 0, line = h.map(function (g, i) { s += paga(g) ? 1 : 0; return s / (i + 1) * 100; });
     return { line: line, jogos: h, dia: dia };
   }
-  root.AcumGuard = { estado: estado, atualiza: atualiza, regra: regra, normal: normal, repeticao: repeticao, serieHoje: serieHoje, ligas: LIGAS, atualizaLiga: carrega };
+
+  /* seta de tendencia por jogo: direcao da MM9 do acumulado 00h logo apos
+     aquele jogo (antes de 9 jogos no dia, usa a propria linha). */
+  function setas(liga, mercado) {
+    liga = String(liga || '').toLowerCase().slice(0, 3);
+    var paga = regra(mercado), lista = jogos[liga], out = {};
+    if (!paga || !lista) return out;
+    var dias = {};
+    lista.forEach(function (g) { (dias[g.dia] = dias[g.dia] || []).push(g); });
+    Object.keys(dias).forEach(function (dia) {
+      var h = dias[dia], s = 0, line = [];
+      h.forEach(function (g, i) { s += paga(g) ? 1 : 0; line.push(s / (i + 1) * 100); });
+      var mm = function (i) { if (i < 8) return null; var t = 0; for (var k = i - 8; k <= i; k++) t += line[k]; return t / 9; };
+      h.forEach(function (g, i) {
+        var a = mm(i), b = mm(i - 1), d;
+        if (a != null && b != null) d = a > b + 1e-9 ? 1 : a < b - 1e-9 ? -1 : 0;
+        else d = i ? (line[i] > line[i - 1] ? 1 : line[i] < line[i - 1] ? -1 : 0) : 0;
+        out[dia + '|' + g.hora + '|' + g.ta + '|' + g.tb] = d;
+      });
+    });
+    return out;
+  }
+  root.AcumGuard = { estado: estado, atualiza: atualiza, regra: regra, normal: normal, repeticao: repeticao, serieHoje: serieHoje, setas: setas, ligas: LIGAS, atualizaLiga: carrega };
   atualiza();
   setInterval(atualiza, INTERVALO);
 })(typeof window !== 'undefined' ? window : this);
