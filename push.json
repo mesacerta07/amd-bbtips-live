@@ -175,13 +175,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "ame",
+    "liga": "cop",
     "mercado": "5+ Gols",
     "modo": "janela",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795971215080
+    "ts": 1795971255770
    }
   },
   {
@@ -210,14 +210,14 @@
     "auth": "UQ0RwwLwfeJe_mQcBKlxZg"
    },
    "prefs": {
-    "gd": false,
-    "liga": "eng",
+    "gd": true,
+    "liga": "ame",
     "mercado": "Over 2.5",
-    "modo": "janela",
-    "janela": 60,
+    "modo": "acum",
+    "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795971077855
+    "ts": 1795971255772
    }
   }
  ]
