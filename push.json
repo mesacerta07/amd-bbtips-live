@@ -190,6 +190,34 @@
    "keys": {
     "p256dh": "BEO8YrbuKwoijnSOnD2yPngUuI6En6rvcr4H9wblJgC1Utv65PVAm1_FzFQx2yUCml0jx3hX3fMnCj1LVRAwBgU",
     "auth": "4N8mCls72MLvbev1jkQNWg"
+   },
+   "prefs": {
+    "gd": true,
+    "liga": "bra",
+    "mercado": "Over 2.5",
+    "modo": "acum",
+    "janela": 240,
+    "mm1": 9,
+    "mm2": 21,
+    "ts": 1795963027261
+   }
+  },
+  {
+   "endpoint": "https://fcm.googleapis.com/fcm/send/d2fWjafsbB4:APA91bF45COcBVAZpP52_70u1JWUqEWrNoDR4-wSB7QR7MBAfSf2tWV7YXTxgqnbhBo2JevqzfmP8UyNTKE0SDebeN4Xmn6__q1gV0eokO40DY9z-qJj7X-QanH9JaTTpPRaFcJ7GuJC",
+   "expirationTime": null,
+   "keys": {
+    "p256dh": "BL74vEzdJR9TWg0fL7aRPkps9hUEZ2mQ8AcsWrmpRxWj9F4IiJzJqEFxmc-X2k_Z54fGVRQlD72qs_dtGZDi-pY",
+    "auth": "UQ0RwwLwfeJe_mQcBKlxZg"
+   },
+   "prefs": {
+    "gd": true,
+    "liga": "lat",
+    "mercado": "Over 2.5",
+    "modo": "acum",
+    "janela": 240,
+    "mm1": 9,
+    "mm2": 21,
+    "ts": 1795963032301
    }
   }
  ]
