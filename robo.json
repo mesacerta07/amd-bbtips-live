@@ -1600,13 +1600,19 @@
   }
  },
  "o25": {
-  "saldo": -9,
-  "ciclos": 108896,
-  "greens": 294,
+  "saldo": -7.7,
+  "ciclos": 108897,
+  "greens": 295,
   "redsCiclo": 41,
   "aborts": 0,
   "descartes": 108561,
   "historico": [
+   {
+    "quando": "2026-11-29T20:16:51.426Z",
+    "resultado": "GREEN",
+    "unidades": 1.3,
+    "detalhe": "cop · Argentina x Italy @2.32 (tiro 1) · gatilho: odd 2.32"
+   },
    {
     "quando": "2026-11-27T13:14:36.957Z",
     "resultado": "GREEN",
@@ -5200,46 +5206,12 @@
     "resultado": "GREEN_OBS",
     "unidades": 0,
     "detalhe": "mnd · green OBSERVADO no papel (gatilho coluna :46) — liga REARMADA"
-   },
-   {
-    "quando": "2026-11-25T14:35:10.807Z",
-    "resultado": "GREEN_OBS",
-    "unidades": 0,
-    "detalhe": "spa · green OBSERVADO no papel (gatilho coluna :41) — liga REARMADA"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "cop",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "17:15",
-     "jogo": "Argentina x Italy",
-     "odd": 2.32
-    },
-    {
-     "h": "17:18",
-     "jogo": "Colombia x Belgium",
-     "odd": 2.45
-    },
-    {
-     "h": "17:21",
-     "jogo": "Portugal x Switzerland",
-     "odd": 2.66
-    }
-   ],
-   "gatilho": "odd 2.32",
-   "alvo": {
-    "h": "17:15",
-    "jogo": "Argentina x Italy",
-    "odd": 2.32,
-    "unidades": 1,
-    "desde": 1795983049800
-   },
-   "iniciadoEm": 1795983049800
+  "consumidas": {
+   "cop": 1795983411412
   },
+  "ciclo": null,
   "cooldown": {
    "cam": 1795646110190,
    "eng": 1795575218328,
@@ -5249,7 +5221,7 @@
    "bra": 1795616316957,
    "mnd": 1795618054726,
    "ame": 1795785276946,
-   "cop": 1795617660495
+   "cop": 1795983411412
   },
   "_gatilhoAtual": {
    "tipo": "odd",
@@ -5265,18 +5237,25 @@
    "2026-11-23": -37.6,
    "2026-11-24": -19.4,
    "2026-11-25": 19,
-   "2026-11-27": 1.3
+   "2026-11-27": 1.3,
+   "2026-11-29": 1.3
   },
   "_obs": {}
  },
  "o25b": {
-  "saldo": -18.2,
-  "ciclos": 19,
-  "greens": 10,
+  "saldo": -16.9,
+  "ciclos": 20,
+  "greens": 11,
   "redsCiclo": 4,
   "aborts": 0,
   "descartes": 5,
   "historico": [
+   {
+    "quando": "2026-11-29T20:16:51.442Z",
+    "resultado": "GREEN",
+    "unidades": 1.3,
+    "detalhe": "cop · Argentina x Italy @2.32 (tiro 1) · gatilho: odd 2.32"
+   },
    {
     "quando": "2026-11-27T13:14:36.972Z",
     "resultado": "GREEN",
@@ -5392,7 +5371,9 @@
     "detalhe": "cam · ciclo perdido (3 tiros) · gatilho: placar 0-0"
    }
   ],
-  "consumidas": {},
+  "consumidas": {
+   "cop": 1795983411438
+  },
   "ciclo": null,
   "cooldown": {
    "cam": 1795646110213,
@@ -5402,20 +5383,22 @@
    "lat": 1795151235764,
    "bra": 1795172482647,
    "mnd": 1795337015063,
-   "ame": 1795785276969
+   "ame": 1795785276969,
+   "cop": 1795983411438
   },
   "_gatilhoAtual": {
    "tipo": "odd",
-   "chave": "2.31",
-   "n": 12,
-   "start": 2
+   "chave": "2.32",
+   "n": 25,
+   "start": 1
   },
   "dias": {
    "2026-11-19": -7,
    "2026-11-20": -1.6,
    "2026-11-22": -12.1,
    "2026-11-25": 1.2,
-   "2026-11-27": 1.3
+   "2026-11-27": 1.3,
+   "2026-11-29": 1.3
   },
   "_obs": {
    "ame": {
