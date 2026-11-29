@@ -213,11 +213,11 @@
     "gd": true,
     "liga": "lat",
     "mercado": "5+ Gols",
-    "modo": "janela",
+    "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795972405426
+    "ts": 1795972525421
    }
   }
  ]
