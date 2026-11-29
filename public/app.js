@@ -548,9 +548,32 @@ function atualizarInfoComparativo(pacote, indice) {
   if (porId('iUnidade')) porId('iUnidade').textContent = Number.isFinite(leitura.maior) ? '%' : '';
 }
 
+/* Top Ligas: clicar no cartao da liga esconde/mostra a linha dela no grafico */
+function ligasTopOcultas() {
+  try { return new Set(JSON.parse(localStorage.getItem('amd_top_ocultas') || '[]')); } catch (e) { return new Set(); }
+}
+function alternarLigaTop(id) {
+  const o = ligasTopOcultas();
+  o.has(id) ? o.delete(id) : o.add(id);
+  try { localStorage.setItem('amd_top_ocultas', JSON.stringify([...o])); } catch (e) {}
+  renderChart();
+}
 function renderResumoComparativo(pacote) {
   const caixa = document.getElementById('topLigasLegend');
   if (!caixa) return;
+  if (!caixa.dataset.cliqueTop) {
+    caixa.dataset.cliqueTop = '1';
+    caixa.addEventListener('click', e => {
+      const it = e.target.closest('.top-liga-item[data-id]');
+      if (it) alternarLigaTop(it.dataset.id);
+    });
+    caixa.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const it = e.target.closest('.top-liga-item[data-id]');
+      if (it) { e.preventDefault(); alternarLigaTop(it.dataset.id); }
+    });
+  }
+  const ocultas = ligasTopOcultas();
   const comparacaoCompleta = !!(pacote && pacote.completo);
   const melhores = new Set((comparacaoCompleta && pacote.melhores || []).map(liga => liga.id));
   caixa.hidden = false;
@@ -564,7 +587,8 @@ function renderResumoComparativo(pacote) {
     const sinal = Number.isFinite(variacao) ? (variacao > 0 ? '+' : '') + variacao.toFixed(1) + ' pp' : '';
     const corVar = variacao > 0 ? 'ok' : variacao < 0 ? 'no' : '';
     const status = pronto ? liga.atual.toFixed(1) + '%' : 'carregando…';
-    return `<div class="top-liga-item${classe}${melhor}" role="listitem" tabindex="0" style="--liga-cor:${liga.cor}">` +
+    const off = ocultas.has(String(liga.id)) ? ' is-off' : '';
+    return `<div class="top-liga-item${classe}${melhor}${off}" role="listitem" tabindex="0" data-id="${liga.id}" title="${off ? 'Clique para mostrar no gráfico' : 'Clique para esconder do gráfico'}" style="--liga-cor:${liga.cor}">` +
       `<i class="top-traco"></i><span class="top-nome">${liga.nome}</span>` +
       `<b class="top-valor">${status}</b>` +
       `<span class="top-var ${corVar}">${sinal}</span></div>`;
@@ -662,13 +686,19 @@ function renderTopLigas(svg, W, H) {
     window.atualizarSeletorLigaGrafico();
   }
 
+  const ocultasTop = ligasTopOcultas();
   const ligas = (pacote && pacote.ligas || []).filter(liga =>
-    Array.isArray(liga.serie) && liga.serie.length >= 2);
+    Array.isArray(liga.serie) && liga.serie.length >= 2 && !ocultasTop.has(String(liga.id)));
   const n = Number(pacote && pacote.pontos) || 0;
   const viewportTop = { visiveis: n, total: n, pan: 0, zoom: 1 };
   atualizarControlesViewport('ligas', viewportTop);
   atualizarResumoPeriodoGrafico(viewportTop, 'ligas', {});
-  if (ligas.length < 2 || n < 2) {
+  if ((pacote && pacote.ligas || []).length >= 2 && ligas.length < 1 && n >= 2) {
+    geo = null;
+    svg.appendChild(txt({ x: W / 2, y: H / 2, fill: '#8fa3ad', 'font-size': 13, 'text-anchor': 'middle' }, 'Todas as ligas estão escondidas · clique numa liga acima para mostrar'));
+    return;
+  }
+  if (ligas.length < 1 || n < 2) {
     geo = null;
     svg.setAttribute('aria-label', 'Top Ligas carregando dados reais da extensão');
     svg.appendChild(txt({
@@ -3322,7 +3352,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-const APP_VERSAO = '20261128-mkt6';
+const APP_VERSAO = '20261129-top';
 function iniciarCanalGDCross() {
   if (!('EventSource' in window) || canalEventosGDCross) return;
   try {

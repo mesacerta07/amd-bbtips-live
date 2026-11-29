@@ -791,3 +791,7 @@ td.num{font-family:var(--mono)}
 .chart-extra-top b{color:var(--text,#dfe8ee)}
 .chart-extra-svg{width:100%;height:240px;display:block}
 @media(max-width:900px){.chart-extra-svg{height:200px}}
+
+.top-liga-item{cursor:pointer;user-select:none}
+.top-liga-item.is-off{opacity:.38;filter:grayscale(1)}
+.top-liga-item.is-off .top-nome{text-decoration:line-through}
