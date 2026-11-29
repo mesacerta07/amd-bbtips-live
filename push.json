@@ -211,13 +211,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "ita",
+    "liga": "cop",
     "mercado": "5+ Gols",
     "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795982806178
+    "ts": 1795982843482
    }
   }
  ]
