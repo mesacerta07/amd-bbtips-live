@@ -12,14 +12,20 @@
     try { if (window.Real && typeof window.Real.liga === 'function' && window.Real.liga()) return window.Real.liga(); } catch (e) {}
     return (window.state && window.state.liga) || '';
   }
+  /* o MESMO mercado que pinta a grade (botao "Mercado:" da grade) */
   function mercado() {
+    var b = document.getElementById('mktBtn');
+    var t = b ? String(b.textContent || '').replace(/Mercado:\s*/i, '').replace(/[\u2304\u02c5\u25be\u25bc]/g, '').trim() : '';
+    if (t) return t;
     try { return (typeof state !== 'undefined' && (state.gradeMercado || state.mercado)) || 'Over 2.5'; } catch (e) { return 'Over 2.5'; }
   }
 
   function aplica() {
     agendado = false;
     if (!window.AcumGuard || typeof window.AcumGuard.setas !== 'function') return;
-    var mapa = window.AcumGuard.setas(liga(), mercado());
+    var merc = mercado();
+    var mapa = window.AcumGuard.setas(liga(), merc);
+    if (!window.AcumGuard.regra(merc)) mapa = {}; /* mercado sem regra (HT, Casa...): sem seta */
     var cels = document.querySelectorAll('#grade .match[data-real="1"]');
     for (var i = 0; i < cels.length; i++) {
       var el = cels[i], j = el.__realJogo, seta = el.querySelector('.seta-mm');
@@ -34,6 +40,9 @@
       var txt = d > 0 ? '▲' : d < 0 ? '▼' : '▬';
       var cls = 'seta-mm ' + (d > 0 ? 'sobe' : d < 0 ? 'desce' : 'lado');
       if (seta.textContent !== txt) seta.textContent = txt;
+      /* do lado esquerdo do placar (o canto direito tem o rank) */
+      var sc = el.querySelector('.score');
+      if (sc) { var topo = Math.round(sc.offsetTop + sc.offsetHeight / 2 - 7) + 'px'; if (seta.style.top !== topo) seta.style.top = topo; }
       if (seta.className !== cls) seta.className = cls;
       seta.title = 'Gráfico 00h (' + mercado() + ') ' + (d > 0 ? 'subindo' : d < 0 ? 'descendo' : 'de lado') + ' após este jogo (MM9)';
     }
