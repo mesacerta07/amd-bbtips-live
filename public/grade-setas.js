@@ -40,9 +40,6 @@
       var txt = d > 0 ? '▲' : d < 0 ? '▼' : '▬';
       var cls = 'seta-mm ' + (d > 0 ? 'sobe' : d < 0 ? 'desce' : 'lado');
       if (seta.textContent !== txt) seta.textContent = txt;
-      /* do lado esquerdo do placar (o canto direito tem o rank) */
-      var sc = el.querySelector('.score');
-      if (sc) { var topo = Math.round(sc.offsetTop + sc.offsetHeight / 2 - 7) + 'px'; if (seta.style.top !== topo) seta.style.top = topo; }
       if (seta.className !== cls) seta.className = cls;
       seta.title = 'Gráfico 00h (' + mercado() + ') ' + (d > 0 ? 'subindo' : d < 0 ? 'descendo' : 'de lado') + ' após este jogo (MM9)';
     }
