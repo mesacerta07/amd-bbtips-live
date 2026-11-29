@@ -127,7 +127,7 @@
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795972924489
+    "ts": 1795973282884
    }
   },
   {
@@ -211,13 +211,13 @@
    },
    "prefs": {
     "gd": false,
-    "liga": "bra",
-    "mercado": "5+ Gols",
+    "liga": "eng",
+    "mercado": "Over 2.5",
     "modo": "janela",
-    "janela": 480,
+    "janela": 60,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1795973274649
+    "ts": 1795973276358
    }
   }
  ]
