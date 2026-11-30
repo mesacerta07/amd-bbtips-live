@@ -127,7 +127,7 @@
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796002440976
+    "ts": 1796002801565
    }
   },
   {
@@ -210,14 +210,14 @@
     "auth": "UQ0RwwLwfeJe_mQcBKlxZg"
    },
    "prefs": {
-    "gd": false,
+    "gd": true,
     "liga": "eng",
-    "mercado": "Over 2.5",
-    "modo": "janela",
-    "janela": 60,
+    "mercado": "5+ Gols",
+    "modo": "acum",
+    "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796002737587
+    "ts": 1796002796060
    }
   }
  ]
