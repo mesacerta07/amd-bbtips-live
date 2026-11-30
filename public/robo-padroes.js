@@ -150,7 +150,7 @@
       var salvo = JSON.parse(localStorage.getItem(STORAGE) || 'null');
       ciclo = salvo && Array.isArray(salvo.tiros) && salvo.tiros.length === 3 ? salvo : null;
       bloqueios = JSON.parse(localStorage.getItem(BLOQUEIOS_STORAGE) || '{}') || {};
-      if (ciclo && ciclo.status !== 'EM ANDAMENTO') bloqueios[ciclo.mercado] = true;
+      if (ciclo && ciclo.status !== 'EM ANDAMENTO' && !bloqueios[ciclo.mercado]) bloqueios[ciclo.mercado] = ciclo.concluidoEm || Date.now();
     } catch (e) { ciclo = null; bloqueios = {}; }
   }
 
@@ -213,7 +213,7 @@
     if (!ciclo || ciclo.status !== 'EM ANDAMENTO') return;
     if (ciclo.criadoEm && Date.now() - ciclo.criadoEm > CFG.maxCicloMs) {
       ciclo.status = 'EXPIRADO'; ciclo.concluidoEm = Date.now();
-      bloqueios[ciclo.mercado] = true; salvarCiclo();
+      bloqueios[ciclo.mercado] = Date.now(); salvarCiclo();
       if (typeof window.mostrarAviso === 'function')
         window.mostrarAviso('🤖 R3 expirado · os resultados do ciclo não foram localizados');
       return;
@@ -230,7 +230,7 @@
       /* Fecha o gatilho atual. Um novo ciclo só pode nascer depois que a
          condição estatística deixar de existir e aparecer novamente. */
       ciclo.rearmeLiberado = false;
-      bloqueios[ciclo.mercado] = true;
+      bloqueios[ciclo.mercado] = Date.now();
       emitirSom(ciclo.status);
       if (typeof window.mostrarAviso === 'function') {
         window.mostrarAviso(ciclo.status === 'GREEN'
@@ -356,7 +356,10 @@
       });
       var alterouBloqueio = false;
       resultados.forEach(function (r) {
-        if (!r.sinal && bloqueios[r.mercado]) {
+        /* o bloqueio pos-ciclo acabava so quando o sinal sumia; com sinal
+           ligado direto o R3 nunca mais tocava. Agora expira em 6 min (3 jogos). */
+        var b = bloqueios[r.mercado], vencido = b && (b === true || Date.now() - Number(b) > 6 * 60000);
+        if (bloqueios[r.mercado] && (!r.sinal || vencido)) {
           delete bloqueios[r.mercado]; alterouBloqueio = true;
         }
       });
