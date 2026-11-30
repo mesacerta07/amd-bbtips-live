@@ -6,7 +6,8 @@
  * ========================================================================== */
 (function () {
   'use strict';
-  var agendado = false;
+  /* seta de jogo ja fechado fica CONGELADA: resultado novo nao muda o passado */
+  var agendado = false, fixas = {};
 
   function liga() {
     try { if (window.Real && typeof window.Real.liga === 'function' && window.Real.liga()) return window.Real.liga(); } catch (e) {}
@@ -33,7 +34,9 @@
       if (j && j.resolvido && j.slot) {
         var iso = new Date(Number(j.slot)).toISOString();
         var k = iso.slice(0, 10) + '|' + iso.slice(11, 16) + '|' + (j.timeA || '') + '|' + (j.timeB || '');
-        if (k in mapa) d = mapa[k];
+        var kf = liga() + '|' + merc + '|' + k;
+        if (kf in fixas) d = fixas[kf];
+        else if (k in mapa) { d = mapa[k]; fixas[kf] = d; }
       }
       if (d === null) { if (seta) seta.remove(); continue; }
       if (!seta) { seta = document.createElement('span'); seta.className = 'seta-mm'; el.appendChild(seta); }
