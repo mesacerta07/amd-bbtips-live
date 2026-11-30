@@ -118,10 +118,12 @@
     if (!paga || !lista) return out;
     var dias = {};
     lista.forEach(function (g) { (dias[g.dia] = dias[g.dia] || []).push(g); });
+    var primeiroDia = lista.length ? lista[0].dia : '';
     Object.keys(dias).forEach(function (dia) {
       var h = dias[dia], s = 0, line = [];
-      /* dia sem o comeco (00h) na janela de 24h: o acumulado ficaria errado */
-      if (!h.length || h[0].hora > '00:10') return;
+      /* so o PRIMEIRO dia da janela pode estar cortado (sem o comeco do dia);
+         os outros comecam completos, mesmo em liga que so abre as 04h (BRA) */
+      if (!h.length || (dia === primeiroDia && Object.keys(dias).length > 1)) return;
       h.forEach(function (g, i) { s += paga(g) ? 1 : 0; line.push(s / (i + 1) * 100); });
       h.forEach(function (g, i) {
         var ref = line[Math.max(0, i - 3)], d = !i ? 0 : line[i] > ref + 1e-9 ? 1 : line[i] < ref - 1e-9 ? -1 : 0;
