@@ -5369,9 +5369,7 @@
     "detalhe": "cam · ciclo perdido (3 tiros) · gatilho: placar 0-0"
    }
   ],
-  "consumidas": {
-   "cop": 1795983411438
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "cam": 1795646110213,
