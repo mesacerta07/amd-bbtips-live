@@ -1,9 +1,9 @@
 import { fetch as curlFetch } from 'wreq-js';
 
 const VIRTUALS_URL = process.env.VAVADA_VIRTUALS_URL || "https://sb2virtuals-altenar2.biahosted.com/api/";
-const INTERVALO = Math.max(4000, Number(process.env.VAVADA_INTERVALO || 8000));
+const INTERVALO = Math.max(3000, Number(process.env.VAVADA_INTERVALO || 4000)); // 4s: resultado Kiron entra mais rapido
 const DEBUG = process.argv.includes("--debug") || process.env.VAVADA_DEBUG === "1";
-const PAUSA_DETALHE = Math.max(0, Number(process.env.VAVADA_PAUSA_DETALHE || 300));
+const PAUSA_DETALHE = Math.max(0, Number(process.env.VAVADA_PAUSA_DETALHE || 120));
 
 // Jogos Kiron "single match" exibidos pela Vavada.
 const LIGAS = {
