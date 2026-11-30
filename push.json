@@ -109,7 +109,7 @@
     "janela": 40,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796049236363
+    "ts": 1796049236595
    }
   },
   {
@@ -175,13 +175,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "cam",
+    "liga": "ame",
     "mercado": "5+ Gols",
     "modo": "janela",
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796049145958
+    "ts": 1796049281761
    }
   },
   {
@@ -212,12 +212,12 @@
    "prefs": {
     "gd": true,
     "liga": "ita",
-    "mercado": "Over 2.5",
+    "mercado": "5+ Gols",
     "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796049236361
+    "ts": 1796049236377
    }
   }
  ]
