@@ -211,13 +211,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "spa",
+    "liga": "lat",
     "mercado": "Over 2.5",
     "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796007049002
+    "ts": 1796007071740
    }
   }
  ]
