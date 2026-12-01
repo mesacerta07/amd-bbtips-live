@@ -213,11 +213,11 @@
     "gd": true,
     "liga": "bra",
     "mercado": "Over 2.5",
-    "modo": "janela",
+    "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796138904464
+    "ts": 1796138909205
    }
   }
  ]
