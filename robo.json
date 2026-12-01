@@ -1574,9 +1574,7 @@
     "detalhe": "mnd · POL x ENG @3.07 (tiro 2) · gatilho: placar 1-0 / 0-1"
    }
   ],
-  "consumidas": {
-   "eng": 1796145239239
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "mnd": 1795617833812,
@@ -7715,10 +7713,10 @@
    "ita": 1795608751021
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "1.97",
-   "n": 13,
-   "start": 6
+   "tipo": "time",
+   "chave": "ATC",
+   "n": 19,
+   "start": 4
   },
   "dias": {
    "2026-11-20": 0,
