@@ -38,8 +38,25 @@
 
     janela = document.createElement('div');
     janela.className = 'gf-janela';
-    janela.innerHTML = '<div class="gf-bar"><span>📈 Gráfico</span><button type="button" class="gf-btn">⤓ fixar</button></div><div class="gf-corpo"></div>';
-    janela.querySelector('.gf-bar button').addEventListener('click', fixar);
+    janela.innerHTML = '<div class="gf-bar"><span>📈 Gráfico</span><span class="gf-acoes">' +
+      '<button type="button" class="gf-btn" data-t="-" title="Diminuir janela">－ menor</button>' +
+      '<button type="button" class="gf-btn" data-t="+" title="Aumentar janela">＋ maior</button>' +
+      '<button type="button" class="gf-btn" data-t="max" title="Ocupar quase a tela toda">⛶ tela</button>' +
+      '<button type="button" class="gf-btn" data-t="fixar">⤓ fixar</button></span></div>' +
+      '<div class="gf-corpo"></div><div class="gf-grip" title="Arraste para mudar o tamanho">◢</div>';
+    janela.querySelectorAll('[data-t]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.dataset.t;
+        if (t === 'fixar') return fixar();
+        var w = janela.offsetWidth, h = janela.offsetHeight, x = parseInt(janela.style.left, 10) || 0, y = parseInt(janela.style.top, 10) || 0;
+        if (t === 'max') { w = window.innerWidth - 40; h = window.innerHeight - 40; x = 20; y = 20; }
+        else { var f = t === '+' ? 1.15 : 1 / 1.15; w = Math.round(w * f); h = Math.round(h * f); }
+        var p = limita(x, y, w, h);
+        janela.style.left = p.x + 'px'; janela.style.top = p.y + 'px'; janela.style.width = p.w + 'px'; janela.style.height = p.h + 'px';
+        redesenha(); salva();
+      });
+    });
+    grip();
     janela.querySelector('.gf-corpo').appendChild(alvo);
     document.body.appendChild(janela);
     alvo.classList.add('cm-float');
@@ -67,6 +84,26 @@
     redesenha();
   }
 
+
+  /* canto de redimensionar (funciona com mouse e dedo) */
+  function grip() {
+    var g = janela.querySelector('.gf-grip'), ini = null;
+    var down = function (e) {
+      var q = e.touches ? e.touches[0] : e;
+      ini = { x: q.clientX, y: q.clientY, w: janela.offsetWidth, h: janela.offsetHeight }; e.preventDefault(); e.stopPropagation();
+    };
+    var move = function (e) {
+      if (!ini || !janela) return;
+      var q = e.touches ? e.touches[0] : e;
+      var p = limita(parseInt(janela.style.left, 10) || 0, parseInt(janela.style.top, 10) || 0, ini.w + q.clientX - ini.x, ini.h + q.clientY - ini.y);
+      janela.style.width = p.w + 'px'; janela.style.height = p.h + 'px';
+      if (e.cancelable) e.preventDefault();
+    };
+    var up = function () { if (ini) { ini = null; redesenha(); salva(); } };
+    g.addEventListener('mousedown', down); g.addEventListener('touchstart', down, { passive: false });
+    window.addEventListener('mousemove', move); window.addEventListener('touchmove', move, { passive: false });
+    window.addEventListener('mouseup', up); window.addEventListener('touchend', up);
+  }
   function arraste() {
     var bar = janela.querySelector('.gf-bar'), ini = null;
     var down = function (e) {
