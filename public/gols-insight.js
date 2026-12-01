@@ -123,7 +123,7 @@
     } else {
       var a5 = r.a5, base = a5.s + 0.3 * (r.a25.s + r.a35.s) / 2;
       var v25 = a5.s * 0.45 + r.a25.s * 0.55, v35 = a5.s * 0.6 + r.a35.s * 0.5;
-      var forca = Math.abs(base) >= 6 ? 'Forte' : Math.abs(base) >= 3 ? 'Moderada' : 'Fraca';
+      var forca = Math.abs(base) >= 5 ? 'Forte' : Math.abs(base) >= 2 ? 'Moderada' : 'Fraca'; /* alinhado com o ambiente */
       var aviso = r.n < 60 ? ' <span class="gi-aviso">· só ' + r.n + ' jogos no dia, leitura fraca</span>' : '';
       var fmt = function (a) { return a.v.toFixed(1) + '% · MM9 ' + a.m9.toFixed(2) + (a.m9 > a.m21 ? ' > ' : ' < ') + 'MM21 ' + a.m21.toFixed(2) + ' · RSI ' + a.rsi.toFixed(0) + ' · ' + (a.dir > 0 ? '▲' : a.dir < 0 ? '▼' : '▬'); };
       html = '<div class="gi-top"><b>⚽ Gols Insight</b> · ' + lg.toUpperCase() + aviso + '</div>' +
