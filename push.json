@@ -103,13 +103,13 @@
    },
    "prefs": {
     "gd": false,
-    "liga": "lat",
+    "liga": "ita",
     "mercado": "5+ Gols",
     "modo": "acum",
     "janela": 40,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796153934411
+    "ts": 1796153943553
    }
   },
   {
@@ -211,13 +211,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "eng",
-    "mercado": "5+ Gols",
+    "liga": "ita",
+    "mercado": "Over 2.5",
     "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796153891333
+    "ts": 1796153943133
    }
   }
  ]
