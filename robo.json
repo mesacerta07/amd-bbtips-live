@@ -1580,8 +1580,8 @@
   },
   "_gatilhoAtual": {
    "tipo": "coluna",
-   "chave": ":12",
-   "n": 10,
+   "chave": ":13",
+   "n": 11,
    "start": 1
   },
   "dias": {
@@ -5209,7 +5209,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "bra",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "13:02",
+     "jogo": "PAU x FOR",
+     "odd": 1.92
+    },
+    {
+     "h": "13:05",
+     "jogo": "FLU x NAC",
+     "odd": 1.91
+    },
+    {
+     "h": "13:08",
+     "jogo": "ZEI x ATC",
+     "odd": 1.94
+    }
+   ],
+   "gatilho": "time NAC",
+   "alvo": {
+    "h": "13:02",
+    "jogo": "PAU x FOR",
+    "odd": 1.92,
+    "unidades": 1,
+    "desde": 1796139574104
+   },
+   "iniciadoEm": 1796139574104
+  },
   "cooldown": {
    "cam": 1795646110190,
    "eng": 1795575218328,
@@ -5222,10 +5252,10 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "2.32",
-   "n": 25,
-   "start": 1
+   "tipo": "time",
+   "chave": "NAC",
+   "n": 18,
+   "start": 7
   },
   "dias": {
    "2026-11-19": -7,
@@ -5383,9 +5413,9 @@
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "2.32",
-   "n": 25,
+   "tipo": "time",
+   "chave": "NAC",
+   "n": 18,
    "start": 1
   },
   "dias": {
