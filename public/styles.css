@@ -801,3 +801,10 @@ td.num{font-family:var(--mono)}
 #grade .seta-mm.sobe{color:#39ff6a}
 #grade .seta-mm.desce{color:#ff5a62}
 #grade .seta-mm.lado{color:#c9d3d9}
+
+.gols-insight{margin:6px 0;padding:8px 10px;border:1px solid var(--line,#162832);border-radius:8px;background:rgba(255,157,0,.05);font:12.5px/1.6 var(--mono,monospace);color:var(--text,#dfe8ee)}
+.gols-insight .gi-top{font-size:13px;margin-bottom:2px}
+.gols-insight .gi-k{color:var(--muted,#8fa3ad)}
+.gols-insight .gi-up{color:#18e34d}.gols-insight .gi-down{color:#ff5a62}.gols-insight .gi-mid{color:#ff9d00}
+.gols-insight .gi-dados{color:var(--muted,#8fa3ad);font-size:10.5px;margin-top:3px}
+.gols-insight .gi-aviso{color:#ff9d00;font-size:11px}
