@@ -808,3 +808,11 @@ td.num{font-family:var(--mono)}
 .gols-insight .gi-up{color:#18e34d}.gols-insight .gi-down{color:#ff5a62}.gols-insight .gi-mid{color:#ff9d00}
 .gols-insight .gi-dados{color:var(--muted,#8fa3ad);font-size:10.5px;margin-top:3px}
 .gols-insight .gi-aviso{color:#ff9d00;font-size:11px}
+
+.gols-insight .gi-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.gols-insight .gi-titulo{font-weight:800;font-size:13px}
+.gols-insight .gi-btn{background:#0b1d27;border:1px solid #2a4250;color:#9fd3ff;border-radius:6px;padding:2px 8px;font:700 11px/1.4 var(--mono,monospace);cursor:pointer}
+.gols-insight .gi-btn:hover{border-color:#32a4ff;color:#fff}
+.gols-insight.gi-float{position:fixed;z-index:9000;width:min(440px,calc(100vw - 8px));margin:0;background:#061119;box-shadow:0 14px 40px rgba(0,0,0,.75);border-color:#ff9d00}
+.gols-insight.gi-float .gi-bar{cursor:move;user-select:none;margin:-8px -10px 4px;padding:6px 10px;background:rgba(255,157,0,.12);border-bottom:1px solid #2a3a44;border-radius:8px 8px 0 0}
+.gols-insight.gi-float .gi-dados{white-space:normal}

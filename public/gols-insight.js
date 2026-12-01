@@ -103,13 +103,69 @@
     return f1 + (f2 ? ' ' + f2.charAt(0).toUpperCase() + f2.slice(1) + '.' : '');
   }
 
+
+  /* ---------- janela flutuante (arrastavel, posicao salva) ---------- */
+  var LS_FLUT = 'amd_gi_flutuante', LS_POS = 'amd_gi_pos', ancora = null;
+  function alternaFlutuante(forcar) {
+    var b = document.getElementById('golsInsight'); if (!b) return;
+    var vira = forcar === true ? true : !b.classList.contains('gi-float');
+    var btn = b.querySelector('[data-acao]');
+    if (vira) {
+      document.body.appendChild(b);
+      b.classList.add('gi-float');
+      var pos = null; try { pos = JSON.parse(localStorage.getItem(LS_POS) || 'null'); } catch (e) {}
+      var x = pos ? pos.x : window.innerWidth - 460, y = pos ? pos.y : 90;
+      posiciona(b, x, y);
+      if (btn) { btn.textContent = '⤓ fixar'; btn.title = 'Voltar para baixo do gráfico'; }
+    } else {
+      b.classList.remove('gi-float'); b.style.left = b.style.top = '';
+      if (ancora && ancora.pai) ancora.pai.insertBefore(b, ancora.depois ? ancora.depois.nextSibling : null);
+      if (btn) { btn.textContent = '⧉ flutuar'; btn.title = 'Virar janela flutuante (arraste pela barra)'; }
+    }
+    try { localStorage.setItem(LS_FLUT, vira ? '1' : '0'); } catch (e) {}
+  }
+  function posiciona(b, x, y) {
+    var w = b.offsetWidth || 420, h = b.offsetHeight || 200;
+    x = Math.max(4, Math.min(window.innerWidth - Math.min(w, window.innerWidth) - 4, x));
+    y = Math.max(4, Math.min(window.innerHeight - 40, y));
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    return { x: x, y: y };
+  }
+  function ligaArraste(b) {
+    var bar = b.querySelector('.gi-bar'), ini = null;
+    var down = function (e) {
+      if (!b.classList.contains('gi-float') || (e.target.closest && e.target.closest('button'))) return;
+      var p = e.touches ? e.touches[0] : e, r = b.getBoundingClientRect();
+      ini = { dx: p.clientX - r.left, dy: p.clientY - r.top }; e.preventDefault();
+    };
+    var move = function (e) {
+      if (!ini) return;
+      var p = e.touches ? e.touches[0] : e;
+      posiciona(b, p.clientX - ini.dx, p.clientY - ini.dy); if (e.cancelable) e.preventDefault();
+    };
+    var up = function () {
+      if (!ini) return; ini = null;
+      try { localStorage.setItem(LS_POS, JSON.stringify({ x: parseInt(b.style.left, 10), y: parseInt(b.style.top, 10) })); } catch (e) {}
+    };
+    bar.addEventListener('mousedown', down); bar.addEventListener('touchstart', down, { passive: false });
+    window.addEventListener('mousemove', move); window.addEventListener('touchmove', move, { passive: false });
+    window.addEventListener('mouseup', up); window.addEventListener('touchend', up);
+    window.addEventListener('resize', function () { if (b.classList.contains('gi-float')) posiciona(b, parseInt(b.style.left, 10) || 0, parseInt(b.style.top, 10) || 0); });
+  }
   function box() {
     var b = document.getElementById('golsInsight');
     if (b) return b;
     var ref = document.getElementById('traderBox') || document.getElementById('tendencia');
     if (!ref || !ref.parentNode) return null;
     b = document.createElement('div'); b.id = 'golsInsight'; b.className = 'gols-insight';
+    b.innerHTML = '<div class="gi-bar"><span class="gi-titulo">⚽ Gols Insight</span>' +
+      '<button type="button" class="gi-btn" data-acao="flutuar" title="Virar janela flutuante (arraste pela barra)">⧉ flutuar</button></div>' +
+      '<div class="gi-body"></div>';
     ref.parentNode.insertBefore(b, ref.nextSibling);
+    ancora = { pai: ref.parentNode, depois: ref };
+    b.querySelector('[data-acao]').addEventListener('click', function (e) { e.stopPropagation(); alternaFlutuante(); });
+    ligaArraste(b);
+    try { if (localStorage.getItem(LS_FLUT) === '1') setTimeout(function () { alternaFlutuante(true); }, 0); } catch (e) {}
     return b;
   }
 
@@ -119,14 +175,14 @@
     b.hidden = false;
     var lg = liga(), r = lg ? analisa(lg) : null, html;
     if (!r || !r.a5 || !r.a25 || !r.a35) {
-      html = '<div class="gi-top"><b>⚽ Gols Insight</b> · ' + (lg || '').toUpperCase() + '</div><div class="gi-l">Aguardando jogos do dia (mínimo 25 no gráfico 00h)…</div>';
+      html = '<div class="gi-l">Aguardando jogos do dia (mínimo 25 no gráfico 00h)…</div>';
     } else {
       var a5 = r.a5, base = a5.s + 0.3 * (r.a25.s + r.a35.s) / 2;
       var v25 = a5.s * 0.45 + r.a25.s * 0.55, v35 = a5.s * 0.6 + r.a35.s * 0.5;
       var forca = Math.abs(base) >= 5 ? 'Forte' : Math.abs(base) >= 2 ? 'Moderada' : 'Fraca'; /* alinhado com o ambiente */
       var aviso = r.n < 60 ? ' <span class="gi-aviso">· só ' + r.n + ' jogos no dia, leitura fraca</span>' : '';
       var fmt = function (a) { return a.v.toFixed(1) + '% · MM9 ' + a.m9.toFixed(2) + (a.m9 > a.m21 ? ' > ' : ' < ') + 'MM21 ' + a.m21.toFixed(2) + ' · RSI ' + a.rsi.toFixed(0) + ' · ' + (a.dir > 0 ? '▲' : a.dir < 0 ? '▼' : '▬'); };
-      html = '<div class="gi-top"><b>⚽ Gols Insight</b> · ' + lg.toUpperCase() + aviso + '</div>' +
+      html = (aviso ? '<div class="gi-l">' + aviso + '</div>' : '') +
         '<div class="gi-l"><span class="gi-k">Ambiente de Gols:</span> <b class="' + classe(base) + '">' + rotAmb(base) + '</b></div>' +
         '<div class="gi-l"><span class="gi-k">Viés 2.5:</span> <b class="' + classe(v25) + '">' + rotVies(v25) + '</b></div>' +
         '<div class="gi-l"><span class="gi-k">Viés 3.5:</span> <b class="' + classe(v35) + '">' + rotVies(v35) + '</b></div>' +
@@ -135,7 +191,8 @@
         '<div class="gi-dados">5+ ' + fmt(a5) + (a5.cruz ? ' · ' + (a5.cruz === 'golden' ? 'Golden' : 'Death') + ' há ' + a5.ha + 'j' : '') +
         ' │ 2.5 ' + fmt(r.a25) + ' │ 3.5 ' + fmt(r.a35) + '</div>';
     }
-    if (html !== ultimoHtml) { b.innerHTML = html; ultimoHtml = html; }
+    if (html !== ultimoHtml) { b.querySelector('.gi-body').innerHTML = html; ultimoHtml = html; }
+    var tt = b.querySelector('.gi-titulo'); if (tt) tt.textContent = '⚽ Gols Insight' + (lg ? ' · ' + lg.toUpperCase() : '');
   }
 
   function init() {
