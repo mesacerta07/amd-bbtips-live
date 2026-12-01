@@ -1571,8 +1571,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "eng",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 1,
+   "apostado": 1,
    "plano": [
     {
      "h": "14:10",
@@ -1592,13 +1592,21 @@
    ],
    "gatilho": "seq GGRG",
    "alvo": {
-    "h": "14:10",
-    "jogo": "TOT x FUL",
-    "odd": 3.31,
-    "unidades": 1,
-    "desde": 1796144855656
+    "h": "14:12",
+    "jogo": "COV x ARS",
+    "odd": 2.86,
+    "unidades": 2,
+    "desde": 1796145091040
    },
-   "iniciadoEm": 1796144855656
+   "iniciadoEm": 1796144855656,
+   "tiros": [
+    {
+     "h": "14:10",
+     "jogo": "TOT x FUL",
+     "odd": 3.31,
+     "unidades": 1
+    }
+   ]
   },
   "cooldown": {
    "mnd": 1795617833812,
