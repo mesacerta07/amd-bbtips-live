@@ -212,12 +212,12 @@
    "prefs": {
     "gd": true,
     "liga": "eng",
-    "mercado": "Over 2.5",
+    "mercado": "Total Gols (FT)",
     "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796169577657
+    "ts": 1796169582509
    }
   }
  ]
