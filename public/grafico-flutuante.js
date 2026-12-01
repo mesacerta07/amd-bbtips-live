@@ -1,0 +1,117 @@
+/* ============================================================================
+ * GRAFICO FLUTUANTE: botao "⧉" nos controles do grafico. O grafico (com infobar
+ * e MACD) vira uma janela por cima do site: arrasta pela barra, redimensiona
+ * pelo canto e redesenha no novo tamanho. Posicao e tamanho ficam salvos.
+ * ========================================================================== */
+(function () {
+  'use strict';
+  var LS = 'amd_grafico_flutuante', LS_POS = 'amd_grafico_pos';
+  var alvo = null, lugar = null, janela = null, obs = null, t = null;
+
+  function redesenha() {
+    clearTimeout(t);
+    t = setTimeout(function () { try { if (typeof window.renderChart === 'function') window.renderChart(); } catch (e) {} }, 120);
+  }
+  function salva() {
+    if (!janela) return;
+    try {
+      localStorage.setItem(LS_POS, JSON.stringify({ x: parseInt(janela.style.left, 10), y: parseInt(janela.style.top, 10),
+        w: janela.offsetWidth, h: janela.offsetHeight }));
+    } catch (e) {}
+  }
+  function limita(x, y, w, h) {
+    w = Math.min(Math.max(360, w), window.innerWidth - 8);
+    h = Math.min(Math.max(260, h), window.innerHeight - 8);
+    x = Math.max(4, Math.min(window.innerWidth - w - 4, x));
+    y = Math.max(4, Math.min(window.innerHeight - 40, y));
+    return { x: x, y: y, w: w, h: h };
+  }
+
+  function flutuar() {
+    alvo = document.querySelector('.chart-main');
+    if (!alvo || janela) return;
+    lugar = document.createElement('div');
+    lugar.className = 'gf-lugar';
+    lugar.innerHTML = '<span>📈 Gráfico em janela flutuante</span> <button type="button" class="gf-btn">⤓ voltar aqui</button>';
+    lugar.querySelector('button').addEventListener('click', fixar);
+    alvo.parentNode.insertBefore(lugar, alvo);
+
+    janela = document.createElement('div');
+    janela.className = 'gf-janela';
+    janela.innerHTML = '<div class="gf-bar"><span>📈 Gráfico</span><button type="button" class="gf-btn">⤓ fixar</button></div><div class="gf-corpo"></div>';
+    janela.querySelector('.gf-bar button').addEventListener('click', fixar);
+    janela.querySelector('.gf-corpo').appendChild(alvo);
+    document.body.appendChild(janela);
+    alvo.classList.add('cm-float');
+
+    var pos = null; try { pos = JSON.parse(localStorage.getItem(LS_POS) || 'null'); } catch (e) {}
+    var p = limita(pos ? pos.x : 60, pos ? pos.y : 70, pos ? pos.w : Math.min(980, window.innerWidth - 120), pos ? pos.h : 560);
+    janela.style.left = p.x + 'px'; janela.style.top = p.y + 'px';
+    janela.style.width = p.w + 'px'; janela.style.height = p.h + 'px';
+    arraste();
+    if ('ResizeObserver' in window) { obs = new ResizeObserver(function () { redesenha(); salva(); }); obs.observe(janela); }
+    try { localStorage.setItem(LS, '1'); } catch (e) {}
+    botao();
+    redesenha();
+  }
+
+  function fixar() {
+    if (!janela || !alvo || !lugar) return;
+    if (obs) { obs.disconnect(); obs = null; }
+    alvo.classList.remove('cm-float');
+    lugar.parentNode.insertBefore(alvo, lugar);
+    lugar.remove(); janela.remove();
+    lugar = null; janela = null;
+    try { localStorage.setItem(LS, '0'); } catch (e) {}
+    botao();
+    redesenha();
+  }
+
+  function arraste() {
+    var bar = janela.querySelector('.gf-bar'), ini = null;
+    var down = function (e) {
+      if (e.target.closest && e.target.closest('button')) return;
+      var q = e.touches ? e.touches[0] : e, r = janela.getBoundingClientRect();
+      ini = { dx: q.clientX - r.left, dy: q.clientY - r.top }; e.preventDefault();
+    };
+    var move = function (e) {
+      if (!ini || !janela) return;
+      var q = e.touches ? e.touches[0] : e;
+      var p = limita(q.clientX - ini.dx, q.clientY - ini.dy, janela.offsetWidth, janela.offsetHeight);
+      janela.style.left = p.x + 'px'; janela.style.top = p.y + 'px';
+      if (e.cancelable) e.preventDefault();
+    };
+    var up = function () { if (ini) { ini = null; salva(); } };
+    bar.addEventListener('mousedown', down); bar.addEventListener('touchstart', down, { passive: false });
+    window.addEventListener('mousemove', move); window.addEventListener('touchmove', move, { passive: false });
+    window.addEventListener('mouseup', up); window.addEventListener('touchend', up);
+  }
+
+  function botao() {
+    var b = document.getElementById('chartFloat');
+    if (!b) {
+      var ref = document.getElementById('chartNow');
+      if (!ref || !ref.parentNode) return;
+      b = document.createElement('button');
+      b.type = 'button'; b.id = 'chartFloat';
+      b.addEventListener('click', function () { janela ? fixar() : flutuar(); });
+      ref.parentNode.insertBefore(b, ref.nextSibling);
+    }
+    b.textContent = janela ? '⤓' : '⧉';
+    b.title = janela ? 'Voltar o gráfico para o lugar' : 'Gráfico em janela flutuante (arrasta e redimensiona)';
+  }
+
+  window.addEventListener('resize', function () {
+    if (!janela) return;
+    var p = limita(parseInt(janela.style.left, 10) || 0, parseInt(janela.style.top, 10) || 0, janela.offsetWidth, janela.offsetHeight);
+    janela.style.left = p.x + 'px'; janela.style.top = p.y + 'px';
+  });
+
+  function init() {
+    botao();
+    try { if (localStorage.getItem(LS) === '1') flutuar(); } catch (e) {}
+  }
+  window.GraficoFlutuante = { flutuar: flutuar, fixar: fixar };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 1500); });
+  else setTimeout(init, 1500);
+})();
