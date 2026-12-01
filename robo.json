@@ -1575,7 +1575,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "mnd",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "16:42",
+     "jogo": "URY x WAL",
+     "odd": 3.27
+    },
+    {
+     "h": "16:44",
+     "jogo": "BEL x ENG",
+     "odd": 3.15
+    },
+    {
+     "h": "16:46",
+     "jogo": "FRA x SWI",
+     "odd": 2.89
+    }
+   ],
+   "gatilho": "seq GGRR",
+   "alvo": {
+    "h": "16:42",
+    "jogo": "URY x WAL",
+    "odd": 3.27,
+    "unidades": 1,
+    "desde": 1796153983823
+   },
+   "iniciadoEm": 1796153983823
+  },
   "cooldown": {
    "mnd": 1795617833812,
    "lat": 1795613616549,
@@ -1586,8 +1616,8 @@
   },
   "_gatilhoAtual": {
    "tipo": "seq",
-   "chave": "GGRG",
-   "n": 10,
+   "chave": "GGRR",
+   "n": 22,
    "start": 1
   },
   "dias": {
