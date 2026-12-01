@@ -1577,8 +1577,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "mnd",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 1,
+   "apostado": 1,
    "plano": [
     {
      "h": "16:42",
@@ -1598,13 +1598,21 @@
    ],
    "gatilho": "seq GGRR",
    "alvo": {
-    "h": "16:42",
-    "jogo": "URY x WAL",
-    "odd": 3.27,
-    "unidades": 1,
-    "desde": 1796153983823
+    "h": "16:44",
+    "jogo": "BEL x ENG",
+    "odd": 3.15,
+    "unidades": 2,
+    "desde": 1796154211998
    },
-   "iniciadoEm": 1796153983823
+   "iniciadoEm": 1796153983823,
+   "tiros": [
+    {
+     "h": "16:42",
+     "jogo": "URY x WAL",
+     "odd": 3.27,
+     "unidades": 1
+    }
+   ]
   },
   "cooldown": {
    "mnd": 1795617833812,
