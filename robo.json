@@ -1,12 +1,18 @@
 {
  "o35": {
-  "saldo": 76.2,
-  "ciclos": 261,
+  "saldo": 69.2,
+  "ciclos": 262,
   "greens": 101,
-  "redsCiclo": 40,
+  "redsCiclo": 41,
   "aborts": 0,
   "descartes": 120,
   "historico": [
+   {
+    "quando": "2026-12-01T19:47:30.415Z",
+    "resultado": "RED_CICLO",
+    "unidades": -7,
+    "detalhe": "mnd · ciclo perdido (3 tiros) · gatilho: seq GGRR"
+   },
    {
     "quando": "2026-12-01T17:13:59.249Z",
     "resultado": "GREEN",
@@ -1574,54 +1580,12 @@
     "detalhe": "mnd · POL x ENG @3.07 (tiro 2) · gatilho: placar 1-0 / 0-1"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "mnd",
-   "degrau": 2,
-   "apostado": 3,
-   "plano": [
-    {
-     "h": "16:42",
-     "jogo": "URY x WAL",
-     "odd": 3.27
-    },
-    {
-     "h": "16:44",
-     "jogo": "BEL x ENG",
-     "odd": 3.15
-    },
-    {
-     "h": "16:46",
-     "jogo": "FRA x SWI",
-     "odd": 2.89
-    }
-   ],
-   "gatilho": "seq GGRR",
-   "alvo": {
-    "h": "16:46",
-    "jogo": "FRA x SWI",
-    "odd": 2.89,
-    "unidades": 4,
-    "desde": 1796154351294
-   },
-   "iniciadoEm": 1796153983823,
-   "tiros": [
-    {
-     "h": "16:42",
-     "jogo": "URY x WAL",
-     "odd": 3.27,
-     "unidades": 1
-    },
-    {
-     "h": "16:44",
-     "jogo": "BEL x ENG",
-     "odd": 3.15,
-     "unidades": 2
-    }
-   ]
+  "consumidas": {
+   "mnd": 1796154450402
   },
+  "ciclo": null,
   "cooldown": {
-   "mnd": 1795617833812,
+   "mnd": 1796154450402,
    "lat": 1795613616549,
    "eng": 1796145239239,
    "spa": 1795598948455,
@@ -1641,7 +1605,7 @@
    "2026-11-23": 32.3,
    "2026-11-24": 28,
    "2026-11-25": 10.3,
-   "2026-12-01": 2.7
+   "2026-12-01": -4.3
   },
   "_obs": {
    "cam": {
