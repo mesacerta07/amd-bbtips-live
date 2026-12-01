@@ -1,12 +1,18 @@
 {
  "o35": {
-  "saldo": 73.5,
-  "ciclos": 260,
-  "greens": 100,
+  "saldo": 76.2,
+  "ciclos": 261,
+  "greens": 101,
   "redsCiclo": 40,
   "aborts": 0,
   "descartes": 120,
   "historico": [
+   {
+    "quando": "2026-12-01T17:13:59.249Z",
+    "resultado": "GREEN",
+    "unidades": 2.7,
+    "detalhe": "eng · COV x ARS @2.86 (tiro 2) · gatilho: seq GGRG"
+   },
    {
     "quando": "2026-11-25T19:18:30.696Z",
     "resultado": "GREEN",
@@ -1568,50 +1574,14 @@
     "detalhe": "mnd · POL x ENG @3.07 (tiro 2) · gatilho: placar 1-0 / 0-1"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "eng",
-   "degrau": 1,
-   "apostado": 1,
-   "plano": [
-    {
-     "h": "14:10",
-     "jogo": "TOT x FUL",
-     "odd": 3.31
-    },
-    {
-     "h": "14:12",
-     "jogo": "COV x ARS",
-     "odd": 2.86
-    },
-    {
-     "h": "14:14",
-     "jogo": "BRE x NOT",
-     "odd": 3.36
-    }
-   ],
-   "gatilho": "seq GGRG",
-   "alvo": {
-    "h": "14:12",
-    "jogo": "COV x ARS",
-    "odd": 2.86,
-    "unidades": 2,
-    "desde": 1796145091040
-   },
-   "iniciadoEm": 1796144855656,
-   "tiros": [
-    {
-     "h": "14:10",
-     "jogo": "TOT x FUL",
-     "odd": 3.31,
-     "unidades": 1
-    }
-   ]
+  "consumidas": {
+   "eng": 1796145239239
   },
+  "ciclo": null,
   "cooldown": {
    "mnd": 1795617833812,
    "lat": 1795613616549,
-   "eng": 1795618537281,
+   "eng": 1796145239239,
    "spa": 1795598948455,
    "ita": 1795634310685,
    "bra": 1795614690723
@@ -1628,7 +1598,8 @@
    "2026-11-22": -12.7,
    "2026-11-23": 32.3,
    "2026-11-24": 28,
-   "2026-11-25": 10.3
+   "2026-11-25": 10.3,
+   "2026-12-01": 2.7
   },
   "_obs": {
    "cam": {
