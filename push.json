@@ -103,13 +103,13 @@
    },
    "prefs": {
     "gd": false,
-    "liga": "spa",
+    "liga": "ita",
     "mercado": "Over 2.5",
     "modo": "acum",
     "janela": 40,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796143315882
+    "ts": 1796143556388
    }
   },
   {
@@ -211,13 +211,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "ita",
+    "liga": "bra",
     "mercado": "Over 2.5",
     "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796143555027
+    "ts": 1796143609053
    }
   }
  ]
