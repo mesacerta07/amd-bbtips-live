@@ -1569,7 +1569,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "eng",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "14:10",
+     "jogo": "TOT x FUL",
+     "odd": 3.31
+    },
+    {
+     "h": "14:12",
+     "jogo": "COV x ARS",
+     "odd": 2.86
+    },
+    {
+     "h": "14:14",
+     "jogo": "BRE x NOT",
+     "odd": 3.36
+    }
+   ],
+   "gatilho": "seq GGRG",
+   "alvo": {
+    "h": "14:10",
+    "jogo": "TOT x FUL",
+    "odd": 3.31,
+    "unidades": 1,
+    "desde": 1796144855656
+   },
+   "iniciadoEm": 1796144855656
+  },
   "cooldown": {
    "mnd": 1795617833812,
    "lat": 1795613616549,
@@ -1579,9 +1609,9 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":13",
-   "n": 11,
+   "tipo": "seq",
+   "chave": "GGRG",
+   "n": 10,
    "start": 1
   },
   "dias": {
