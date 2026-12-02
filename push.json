@@ -214,10 +214,10 @@
     "liga": "spa",
     "mercado": "Total Gols (FT)",
     "modo": "janela",
-    "janela": 40,
+    "janela": 60,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796234467141
+    "ts": 1796234499719
    }
   }
  ]
