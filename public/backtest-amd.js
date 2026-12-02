@@ -108,6 +108,22 @@
       pintaAlerta(); if (ultimo) desenha(ultimo, ultimaLiga);
     });
     cx.appendChild(al);
+    /* MAIOR EV+: da hora anterior (agora 10h -> mostra o maior das 9h) e do dia */
+    var mx = document.createElement("span");
+    mx.style.cssText = "display:flex;gap:4px;align-items:center;margin-left:8px";
+    [["hora", "🏆 Maior da hora anterior"], ["dia", "🏆 Maior do dia"]].forEach(function (m) {
+      var b = document.createElement("button");
+      b.textContent = m[1]; b.dataset.maior = m[0];
+      b.title = m[0] === "hora" ? "Marca o jogo de maior EV da hora anterior" : "Marca o jogo de maior EV do dia (desde 00h)";
+      b.style.cssText = "cursor:pointer;border-radius:6px;padding:3px 8px;font-size:11px;line-height:1.4;border:1px solid var(--line,#162832);background:transparent;color:var(--muted,#96a5ad)";
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        destaqueMaior = destaqueMaior === m[0] ? null : m[0]; rolarMaior = true;
+        pintaMaior(); if (ultimo) desenha(ultimo, ultimaLiga);
+      });
+      mx.appendChild(b);
+    });
+    cx.appendChild(mx);
     var volta = document.createElement("button");
     volta.className = "amd-bt-alerta-ultimo";
     volta.textContent = "↺ seguir o último";
@@ -121,7 +137,7 @@
     if (!mktEscolhido) mktEscolhido = "o25";
     pinta();
   }
-  function pinta() {
+  function pinta() { try { pintaMaior(); } catch (e) {}
     var cx = document.querySelector(".amd-bt-mkt");
     if (!cx) return;
     [].forEach.call(cx.querySelectorAll("button"), function (b) {
@@ -371,6 +387,30 @@
     };
   }
 
+  var destaqueMaior = null, maiorInfo = "", rolarMaior = false;
+  function pintaMaior() {
+    [].slice.call(document.querySelectorAll("[data-maior]")).forEach(function (b) {
+      var on = b.dataset.maior === destaqueMaior;
+      b.style.borderColor = on ? "#ffd400" : "var(--line,#162832)";
+      b.style.color = on ? "#ffd400" : "var(--muted,#96a5ad)";
+      b.style.fontWeight = on ? "800" : "400";
+    });
+  }
+  /* indice do jogo de maior EV: na hora anterior ao relogio ou no dia todo */
+  function achaMaior(lista) {
+    if (!destaqueMaior) return -1;
+    var h = new Date().getHours(), alvoH = (h + 23) % 24, best = -1, ev = -Infinity;
+    lista.forEach(function (u, i) {
+      if (typeof u.ev !== "number" || !isFinite(u.ev)) return;
+      var hh = parseInt(String(u.horario || "").slice(0, 2), 10);
+      if (destaqueMaior === "hora" && hh !== alvoH) return;
+      if (u.ev > ev) { ev = u.ev; best = i; }
+    });
+    maiorInfo = best < 0 ? (destaqueMaior === "hora" ? "nenhum jogo com EV na hora " + String(alvoH).padStart(2, "0") + "h" : "nenhum jogo com EV hoje")
+      : (destaqueMaior === "hora" ? "maior da hora " + String(alvoH).padStart(2, "0") + "h" : "maior do dia") + ": " + lista[best].horario + " " + lista[best].nome + " · EV +" + lista[best].ev + "% · " + (lista[best].resultado === "GREEN" ? "✓ green" : "✗ red");
+    return best;
+  }
+
   // ---- desenho: mesmas colunas e classes da tabela existente --------------
   function esc(s) { return String(s == null ? "" : s).replace(/[<>&]/g, ""); }
 
@@ -396,16 +436,18 @@
         : "nenhum jogo EV+ hoje ainda (o backtest zera às 00h)");
       return;
     }
-    var linhas = lista.slice().reverse().map(function (u) {
+    var iMaior = achaMaior(lista);
+    var linhas = lista.slice().reverse().map(function (u, rix) {
+      var ehMaior = iMaior >= 0 && lista.length - 1 - rix === iMaior;
       var green = u.resultado === "GREEN";
       var temEv = typeof u.ev === "number" && isFinite(u.ev);
       var evTxt = temEv ? ((u.ev > 0 ? "+" : "") + u.ev + "%")
         : (u.oddJusta ? "justa @" + u.oddJusta : "—");
       var gid = mapaId[u.horario + "|" + u.nome] || "";
-      return '<tr data-gid="' + gid + '" style="cursor:' + (gid ? "pointer" : "default") + '" title="' +
+      return '<tr data-gid="' + gid + '"' + (ehMaior ? ' class="bt-maior"' : '') + ' style="cursor:' + (gid ? "pointer" : "default") + (ehMaior ? ";outline:2px solid #ffd400;outline-offset:-2px;background:rgba(255,212,0,.10)" : "") + '" title="' +
         (gid ? "clique para localizar na grade" : "") + '">' +
         "<td>" + esc(u.horario) + "</td>" +
-        "<td>" + (u.alerta ? "⚠️ " : "") + esc(u.nome) + ' <span class="bt-sino" data-sino="' + esc(u.horario + "|" + u.nome) + '" title="Vigiar este confronto: avisa na 1ª volta de cada time" style="cursor:pointer;opacity:' + (alertaOn && manual && vigia && vigia.horario === u.horario && vigia.jogo === u.nome ? "1" : ".45") + '">🔔</span></td>' +
+        "<td>" + (ehMaior ? "🏆 " : "") + (u.alerta ? "⚠️ " : "") + esc(u.nome) + ' <span class="bt-sino" data-sino="' + esc(u.horario + "|" + u.nome) + '" title="Vigiar este confronto: avisa na 1ª volta de cada time" style="cursor:pointer;opacity:' + (alertaOn && manual && vigia && vigia.horario === u.horario && vigia.jogo === u.nome ? "1" : ".45") + '">🔔</span></td>' +
         "<td>" + esc(u.placar) + "</td>" +
         "<td>" + esc(u.score) + "</td>" +
         '<td class="' + (temEv ? (u.ev > 0 ? "bt-pos" : "bt-neg") : "") + '">' + evTxt + "</td>" +
@@ -414,8 +456,11 @@
         "</tr>";
     }).join("");
     escrevendo = true;
+    if (destaqueMaior) linhas = '<tr><td colspan="7" style="color:#ffd400;font-weight:700">🏆 ' + esc(maiorInfo) + '</td></tr>' + linhas;
     tb.innerHTML = linhas;
     meuHtml = tb.innerHTML;
+    if (iMaior >= 0 && rolarMaior) { var tr = tb.querySelector("tr.bt-maior"); if (tr && tr.scrollIntoView) try { tr.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+    rolarMaior = false;
     escrevendo = false;
     vigiaTabela(tb);
 
