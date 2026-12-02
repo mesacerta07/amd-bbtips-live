@@ -1583,8 +1583,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "ita",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 2,
+   "apostado": 3,
    "plano": [
     {
      "h": "11:43",
@@ -1604,13 +1604,27 @@
    ],
    "gatilho": "coluna :45",
    "alvo": {
-    "h": "11:43",
-    "jogo": "LAZ x TOR",
-    "odd": 3.37,
-    "unidades": 1,
-    "desde": 1796221952767
+    "h": "11:47",
+    "jogo": "INT x PAR",
+    "odd": 3.03,
+    "unidades": 4,
+    "desde": 1796222673908
    },
-   "iniciadoEm": 1796221952767
+   "iniciadoEm": 1796221952767,
+   "tiros": [
+    {
+     "h": "11:43",
+     "jogo": "LAZ x TOR",
+     "odd": 3.37,
+     "unidades": 1
+    },
+    {
+     "h": "11:45",
+     "jogo": "JUV x FRO",
+     "odd": 2.93,
+     "unidades": 2
+    }
+   ]
   },
   "cooldown": {
    "mnd": 1796154450402,
@@ -1624,7 +1638,7 @@
    "tipo": "coluna",
    "chave": ":45",
    "n": 10,
-   "start": 5
+   "start": 1
   },
   "dias": {
    "2026-11-20": 4.3,
