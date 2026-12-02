@@ -109,7 +109,7 @@
     "janela": 60,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796253168349
+    "ts": 1796253170031
    }
   },
   {
@@ -210,14 +210,14 @@
     "auth": "UQ0RwwLwfeJe_mQcBKlxZg"
    },
    "prefs": {
-    "gd": false,
-    "liga": "spa",
+    "gd": true,
+    "liga": "bra",
     "mercado": "Total Gols (FT)",
     "modo": "janela",
-    "janela": 80,
+    "janela": 40,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796253085987
+    "ts": 1796253178009
    }
   }
  ]
