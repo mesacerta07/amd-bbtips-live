@@ -38,7 +38,7 @@
 
     janela = document.createElement('div');
     janela.className = 'gf-janela';
-    janela.innerHTML = '<div class="gf-bar"><span>📈 Gráfico</span><span class="gf-acoes">' +
+    janela.innerHTML = '<div class="gf-bar"><span class="gf-sel">📈 <select class="gf-liga" title="Liga"></select><select class="gf-merc" title="Mercado"></select></span><span class="gf-acoes">' +
       '<button type="button" class="gf-btn" data-t="-" title="Diminuir janela">－ menor</button>' +
       '<button type="button" class="gf-btn" data-t="+" title="Aumentar janela">＋ maior</button>' +
       '<button type="button" class="gf-btn" data-t="max" title="Ocupar quase a tela toda">⛶ tela</button>' +
@@ -57,6 +57,7 @@
       });
     });
     grip();
+    seletores();
     janela.querySelector('.gf-corpo').appendChild(alvo);
     document.body.appendChild(janela);
     alvo.classList.add('cm-float');
@@ -104,6 +105,40 @@
     window.addEventListener('mousemove', move); window.addEventListener('touchmove', move, { passive: false });
     window.addEventListener('mouseup', up); window.addEventListener('touchend', up);
   }
+
+  /* trocar liga e mercado direto na janela (usa os mesmos menus do grafico) */
+  function seletores() {
+    var sl = janela.querySelector('.gf-liga'), sm = janela.querySelector('.gf-merc');
+    [sl, sm].forEach(function (x) { x.addEventListener('mousedown', function (e) { e.stopPropagation(); }); x.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true }); });
+    sl.innerHTML = [].slice.call(document.querySelectorAll('#cligaMenu button[data-liga]')).map(function (b) {
+      return '<option value="' + b.dataset.liga + '">' + b.textContent.trim() + '</option>'; }).join('');
+    var mercados = function () {
+      try { if (typeof window.renderMenuChart === 'function' && !document.querySelector('#cmktMenu button[data-m]')) window.renderMenuChart(); } catch (e) {}
+      return [].slice.call(document.querySelectorAll('#cmktMenu button[data-m]')).map(function (b) { return b.dataset.m; });
+    };
+    sm.innerHTML = mercados().map(function (m) { return '<option>' + m + '</option>'; }).join('');
+    sl.addEventListener('change', function () {
+      var b = document.querySelector('#cligaMenu button[data-liga="' + sl.value + '"]') || document.querySelector('[data-liga="' + sl.value + '"]');
+      if (b) b.click();
+      redesenha();
+    });
+    sm.addEventListener('change', function () {
+      var b = [].slice.call(document.querySelectorAll('#cmktMenu button[data-m]')).filter(function (x) { return x.dataset.m === sm.value; })[0];
+      if (b) b.click();
+      var m = document.getElementById('cmktMenu'); if (m) m.hidden = true;
+      redesenha();
+    });
+    sincroniza();
+  }
+  function sincroniza() {
+    if (!janela) return;
+    var sl = janela.querySelector('.gf-liga'), sm = janela.querySelector('.gf-merc');
+    try { var lg = window.Real && window.Real.liga ? String(window.Real.liga()).toLowerCase() : ''; if (lg && sl.value !== lg && document.activeElement !== sl) sl.value = lg; } catch (e) {}
+    try { var mk = (typeof state !== 'undefined' && state.mercado) || ''; if (mk && sm.value !== mk && document.activeElement !== sm) {
+      if (![].some.call(sm.options, function (o) { return o.value === mk; })) sm.insertAdjacentHTML('beforeend', '<option>' + mk + '</option>');
+      sm.value = mk; } } catch (e) {}
+  }
+  setInterval(sincroniza, 1500);
   function arraste() {
     var bar = janela.querySelector('.gf-bar'), ini = null;
     var down = function (e) {
