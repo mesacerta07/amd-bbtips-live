@@ -109,7 +109,7 @@
     "janela": 40,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796169657200
+    "ts": 1796169657428
    }
   },
   {
@@ -211,13 +211,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "eng",
-    "mercado": "Total Gols (FT)",
-    "modo": "janela",
+    "liga": "ita",
+    "mercado": "5+ Gols",
+    "modo": "acum",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796169587899
+    "ts": 1796169736276
    }
   }
  ]
