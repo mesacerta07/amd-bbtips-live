@@ -1586,9 +1586,7 @@
     "detalhe": "mnd · POL x ENG @3.07 (tiro 2) · gatilho: placar 1-0 / 0-1"
    }
   ],
-  "consumidas": {
-   "ita": 1796222912923
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "mnd": 1796154450402,
@@ -1599,9 +1597,9 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":45",
-   "n": 10,
+   "tipo": "odd",
+   "chave": "4.59",
+   "n": 14,
    "start": 1
   },
   "dias": {
@@ -5231,7 +5229,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cam",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "21:03",
+     "jogo": "Paris x Turin",
+     "odd": 2.01
+    },
+    {
+     "h": "21:06",
+     "jogo": "Madrid x Munich",
+     "odd": 2.07
+    },
+    {
+     "h": "21:09",
+     "jogo": "Rome x Chelsea",
+     "odd": 2.31
+    }
+   ],
+   "gatilho": "coluna :03",
+   "alvo": {
+    "h": "21:03",
+    "jogo": "Paris x Turin",
+    "odd": 2.01,
+    "unidades": 1,
+    "desde": 1796255952834
+   },
+   "iniciadoEm": 1796255952834
+  },
   "cooldown": {
    "cam": 1795646110190,
    "eng": 1795575218328,
@@ -5244,10 +5272,10 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "NAC",
-   "n": 18,
-   "start": 7
+   "tipo": "coluna",
+   "chave": ":03",
+   "n": 21,
+   "start": 1
   },
   "dias": {
    "2026-11-19": -7,
@@ -5399,7 +5427,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cam",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "21:03",
+     "jogo": "Paris x Turin",
+     "odd": 2.01
+    },
+    {
+     "h": "21:06",
+     "jogo": "Madrid x Munich",
+     "odd": 2.07
+    },
+    {
+     "h": "21:09",
+     "jogo": "Rome x Chelsea",
+     "odd": 2.31
+    }
+   ],
+   "gatilho": "coluna :03",
+   "alvo": {
+    "h": "21:03",
+    "jogo": "Paris x Turin",
+    "odd": 2.01,
+    "unidades": 1,
+    "desde": 1796255952853
+   },
+   "iniciadoEm": 1796255952853
+  },
   "cooldown": {
    "cam": 1795646110213,
    "eng": 1795148138958,
@@ -5412,10 +5470,10 @@
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "NAC",
-   "n": 18,
-   "start": 7
+   "tipo": "coluna",
+   "chave": ":03",
+   "n": 21,
+   "start": 1
   },
   "dias": {
    "2026-11-19": -7,
