@@ -104,12 +104,12 @@
    "prefs": {
     "gd": true,
     "liga": "eng",
-    "mercado": "Total Gols (FT)",
+    "mercado": "5+ Gols",
     "modo": "janela",
     "janela": 80,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796337256118
+    "ts": 1796337286200
    }
   },
   {
