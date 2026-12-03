@@ -5444,13 +5444,19 @@
   }
  },
  "ambas": {
-  "saldo": -43.4,
-  "ciclos": 378,
-  "greens": 160,
+  "saldo": -42.6,
+  "ciclos": 379,
+  "greens": 161,
   "redsCiclo": 23,
   "aborts": 0,
   "descartes": 195,
   "historico": [
+   {
+    "quando": "2026-12-03T11:43:33.849Z",
+    "resultado": "GREEN",
+    "unidades": 0.8,
+    "detalhe": "cop · Mexico x Portugal @1.92 (tiro 2) · gatilho: time Uruguay"
+   },
    {
     "quando": "2026-11-25T14:38:13.293Z",
     "resultado": "GREEN",
@@ -7720,46 +7726,10 @@
     "detalhe": "cam · alvo sem fechamento em 15min antes da 1a aposta"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "cop",
-   "degrau": 1,
-   "apostado": 1,
-   "plano": [
-    {
-     "h": "08:39",
-     "jogo": "Colombia x Uruguay",
-     "odd": 2.32
-    },
-    {
-     "h": "08:42",
-     "jogo": "Mexico x Portugal",
-     "odd": 1.92
-    },
-    {
-     "h": "08:45",
-     "jogo": "Italy x Belgium",
-     "odd": 2.05
-    }
-   ],
-   "gatilho": "time Uruguay",
-   "alvo": {
-    "h": "08:42",
-    "jogo": "Mexico x Portugal",
-    "odd": 1.92,
-    "unidades": 2,
-    "desde": 1796298048801
-   },
-   "iniciadoEm": 1796297703741,
-   "tiros": [
-    {
-     "h": "08:39",
-     "jogo": "Colombia x Uruguay",
-     "odd": 2.32,
-     "unidades": 1
-    }
-   ]
+  "consumidas": {
+   "cop": 1796298213848
   },
+  "ciclo": null,
   "cooldown": {
    "lat": 1795590067651,
    "eng": 1795600540122,
@@ -7767,7 +7737,7 @@
    "bra": 1795611272062,
    "mnd": 1795615533128,
    "cam": 1795615155474,
-   "cop": 1795617493289,
+   "cop": 1796298213848,
    "ame": 1795616108806,
    "ita": 1795608751021
   },
@@ -7783,7 +7753,8 @@
    "2026-11-22": -14.2,
    "2026-11-23": 13.6,
    "2026-11-24": -32.6,
-   "2026-11-25": -12.2
+   "2026-11-25": -12.2,
+   "2026-12-03": 0.8
   },
   "_obs": {}
  }
