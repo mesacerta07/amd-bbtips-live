@@ -121,7 +121,7 @@ function converte(liga, eventos) {
 
 async function coletaLiga(liga) {
   const st = estado.ligas[liga] || (estado.ligas[liga] = { ts: 0, erro: null, cheio: false });
-  const range = st.cheio ? "3h" : (process.env.TIPSCLAN_CARGA || "24h");
+  const range = st.cheio ? "3h" : (process.env.TIPSCLAN_CARGA || "72h");
   const { finais, futuros } = converte(liga, await historico(liga, range));
   if (!finais.length && !futuros.length) throw new Error("sem jogos");
   const ult = finais[finais.length - 1];
