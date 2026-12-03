@@ -5242,9 +5242,9 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":03",
-   "n": 21,
+   "tipo": "time",
+   "chave": "United",
+   "n": 15,
    "start": 1
   },
   "dias": {
@@ -5417,9 +5417,9 @@
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":03",
-   "n": 21,
+   "tipo": "time",
+   "chave": "United",
+   "n": 15,
    "start": 1
   },
   "dias": {
@@ -7721,7 +7721,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cop",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "08:39",
+     "jogo": "Colombia x Uruguay",
+     "odd": 2.32
+    },
+    {
+     "h": "08:42",
+     "jogo": "Mexico x Portugal",
+     "odd": 1.92
+    },
+    {
+     "h": "08:45",
+     "jogo": "Italy x Belgium",
+     "odd": 2.05
+    }
+   ],
+   "gatilho": "time Uruguay",
+   "alvo": {
+    "h": "08:39",
+    "jogo": "Colombia x Uruguay",
+    "odd": 2.32,
+    "unidades": 1,
+    "desde": 1796297703741
+   },
+   "iniciadoEm": 1796297703741
+  },
   "cooldown": {
    "lat": 1795590067651,
    "eng": 1795600540122,
@@ -7735,9 +7765,9 @@
   },
   "_gatilhoAtual": {
    "tipo": "time",
-   "chave": "ATC",
-   "n": 19,
-   "start": 4
+   "chave": "Uruguay",
+   "n": 13,
+   "start": 1
   },
   "dias": {
    "2026-11-20": 0,
