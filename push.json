@@ -103,13 +103,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "spa",
+    "liga": "lat",
     "mercado": "Total Gols (FT)",
     "modo": "janela",
     "janela": 60,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796317521487
+    "ts": 1796317619336
    }
   },
   {
@@ -213,11 +213,11 @@
     "gd": true,
     "liga": "spa",
     "mercado": "Total Gols (FT)",
-    "modo": "janela",
+    "modo": "acum",
     "janela": 80,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796317618746
+    "ts": 1796317644660
    }
   }
  ]
