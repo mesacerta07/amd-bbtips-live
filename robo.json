@@ -5231,8 +5231,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "cam",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 1,
+   "apostado": 1,
    "plano": [
     {
      "h": "21:03",
@@ -5252,13 +5252,21 @@
    ],
    "gatilho": "coluna :03",
    "alvo": {
-    "h": "21:03",
-    "jogo": "Paris x Turin",
-    "odd": 2.01,
-    "unidades": 1,
-    "desde": 1796255952834
+    "h": "21:06",
+    "jogo": "Madrid x Munich",
+    "odd": 2.07,
+    "unidades": 2,
+    "desde": 1796256284833
    },
-   "iniciadoEm": 1796255952834
+   "iniciadoEm": 1796255952834,
+   "tiros": [
+    {
+     "h": "21:03",
+     "jogo": "Paris x Turin",
+     "odd": 2.01,
+     "unidades": 1
+    }
+   ]
   },
   "cooldown": {
    "cam": 1795646110190,
