@@ -7723,8 +7723,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "cop",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 1,
+   "apostado": 1,
    "plano": [
     {
      "h": "08:39",
@@ -7744,13 +7744,21 @@
    ],
    "gatilho": "time Uruguay",
    "alvo": {
-    "h": "08:39",
-    "jogo": "Colombia x Uruguay",
-    "odd": 2.32,
-    "unidades": 1,
-    "desde": 1796297703741
+    "h": "08:42",
+    "jogo": "Mexico x Portugal",
+    "odd": 1.92,
+    "unidades": 2,
+    "desde": 1796298048801
    },
-   "iniciadoEm": 1796297703741
+   "iniciadoEm": 1796297703741,
+   "tiros": [
+    {
+     "h": "08:39",
+     "jogo": "Colombia x Uruguay",
+     "odd": 2.32,
+     "unidades": 1
+    }
+   ]
   },
   "cooldown": {
    "lat": 1795590067651,
