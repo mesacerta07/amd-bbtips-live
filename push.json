@@ -103,13 +103,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "eng",
+    "liga": "lat",
     "mercado": "Total Gols (FT)",
     "modo": "janela",
     "janela": 60,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796318459625
+    "ts": 1796318962166
    }
   },
   {
