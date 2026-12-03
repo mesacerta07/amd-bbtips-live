@@ -1706,8 +1706,8 @@ function renderChart() {
   if (ligado('Congestão')) {
     for (const z of congestao(pts, (max - min) * 0.12, 4))
       svg.appendChild(el('rect', { x: x(z.de), y: y(z.mx), width: Math.max(2, x(z.ate) - x(z.de)),
-        height: Math.max(2, y(z.mn) - y(z.mx)), fill: '#96a5ad', opacity: .1,
-        stroke: '#96a5ad', 'stroke-opacity': .28, 'stroke-dasharray': '3 3' }));
+        height: Math.max(2, y(z.mn) - y(z.mx)), fill: '#9fb4bf', opacity: .2,
+        stroke: '#b8c8d0', 'stroke-opacity': .6, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
   }
 
   /* ---------- FIBONACCI GRANDE ---------- */
@@ -3352,7 +3352,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-const APP_VERSAO = '20261129-top';
+const APP_VERSAO = '20261203-cg';
 function iniciarCanalGDCross() {
   if (!('EventSource' in window) || canalEventosGDCross) return;
   try {
