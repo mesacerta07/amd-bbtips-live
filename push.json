@@ -177,11 +177,11 @@
     "gd": true,
     "liga": "cam",
     "mercado": "5+ Gols",
-    "modo": "acum",
-    "janela": 480,
+    "modo": "janela",
+    "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796333671528
+    "ts": 1796333686987
    }
   },
   {
