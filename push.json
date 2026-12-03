@@ -210,14 +210,14 @@
     "auth": "UQ0RwwLwfeJe_mQcBKlxZg"
    },
    "prefs": {
-    "gd": false,
+    "gd": true,
     "liga": "ita",
     "mercado": "Total Gols (FT)",
     "modo": "janela",
     "janela": 80,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796257526681
+    "ts": 1796257530905
    }
   }
  ]
