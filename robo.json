@@ -1620,13 +1620,19 @@
   }
  },
  "o25": {
-  "saldo": -6.8,
-  "ciclos": 108898,
-  "greens": 296,
+  "saldo": -5.7,
+  "ciclos": 108899,
+  "greens": 297,
   "redsCiclo": 41,
   "aborts": 0,
   "descartes": 108561,
   "historico": [
+   {
+    "quando": "2026-12-03T00:07:50.062Z",
+    "resultado": "GREEN",
+    "unidades": 1.1,
+    "detalhe": "cam · Madrid x Munich @2.07 (tiro 2) · gatilho: coluna :03"
+   },
    {
     "quando": "2026-12-01T15:39:34.728Z",
     "resultado": "GREEN",
@@ -5220,56 +5226,14 @@
     "resultado": "GREEN_OBS",
     "unidades": 0,
     "detalhe": "cam · green OBSERVADO no papel (gatilho odd 2.31) — liga REARMADA"
-   },
-   {
-    "quando": "2026-11-25T14:35:10.817Z",
-    "resultado": "GREEN_OBS",
-    "unidades": 0,
-    "detalhe": "bra · green OBSERVADO no papel (gatilho odd 1.91) — liga REARMADA"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "cam",
-   "degrau": 1,
-   "apostado": 1,
-   "plano": [
-    {
-     "h": "21:03",
-     "jogo": "Paris x Turin",
-     "odd": 2.01
-    },
-    {
-     "h": "21:06",
-     "jogo": "Madrid x Munich",
-     "odd": 2.07
-    },
-    {
-     "h": "21:09",
-     "jogo": "Rome x Chelsea",
-     "odd": 2.31
-    }
-   ],
-   "gatilho": "coluna :03",
-   "alvo": {
-    "h": "21:06",
-    "jogo": "Madrid x Munich",
-    "odd": 2.07,
-    "unidades": 2,
-    "desde": 1796256284833
-   },
-   "iniciadoEm": 1796255952834,
-   "tiros": [
-    {
-     "h": "21:03",
-     "jogo": "Paris x Turin",
-     "odd": 2.01,
-     "unidades": 1
-    }
-   ]
+  "consumidas": {
+   "cam": 1796256470061
   },
+  "ciclo": null,
   "cooldown": {
-   "cam": 1795646110190,
+   "cam": 1796256470061,
    "eng": 1795575218328,
    "ita": 1795595437825,
    "spa": 1795617869575,
@@ -5295,7 +5259,8 @@
    "2026-11-25": 19,
    "2026-11-27": 1.3,
    "2026-11-29": 1.3,
-   "2026-12-01": 0.9
+   "2026-12-01": 0.9,
+   "2026-12-02": 1.1
   },
   "_obs": {}
  },
@@ -5437,8 +5402,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "cam",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 1,
+   "apostado": 1,
    "plano": [
     {
      "h": "21:03",
@@ -5458,13 +5423,21 @@
    ],
    "gatilho": "coluna :03",
    "alvo": {
-    "h": "21:03",
-    "jogo": "Paris x Turin",
-    "odd": 2.01,
-    "unidades": 1,
-    "desde": 1796255952853
+    "h": "21:06",
+    "jogo": "Madrid x Munich",
+    "odd": 2.07,
+    "unidades": 2,
+    "desde": 1796256284856
    },
-   "iniciadoEm": 1796255952853
+   "iniciadoEm": 1796255952853,
+   "tiros": [
+    {
+     "h": "21:03",
+     "jogo": "Paris x Turin",
+     "odd": 2.01,
+     "unidades": 1
+    }
+   ]
   },
   "cooldown": {
    "cam": 1795646110213,
