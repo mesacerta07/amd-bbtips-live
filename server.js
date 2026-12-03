@@ -2245,7 +2245,7 @@ async function kvCarrega(ler = k => kv.get(k), origem = "redis") {
       if (!bruto) continue;
       let salvos = JSON.parse(bruto);
       if (!Array.isArray(salvos) || !salvos.length) continue;
-      if (LIGAS_INSPIRED.has(liga)) salvos = salvos.slice(-480);
+      if (LIGAS_INSPIRED.has(liga)) salvos = salvos.slice(-INSPIRED_MAX);
       // Jogos sem data real nao tem dia confiavel (vinham de coletores antigos).
       if (fonteDiretaAtiva(liga)) salvos = salvos.filter(g => g && g.inicio);
       if (!salvos.length) continue;
@@ -2827,8 +2827,8 @@ const esperaVavada = setInterval(() => {
 // Fonte principal: girocerto.fun (publico). BBTips fica como reserva (userscript),
 // porque o Cloudflare do BBTips barra o servidor.
 let inspiredBB = null, girocerto = null;
-// 480 jogos = 24h de liga de 3 em 3 min (o servidor gratuito nao aguenta recalcular 1200).
-const INSPIRED_MAX = Number(process.env.INSPIRED_MAX || 480);
+// 1000 jogos (~50h) para o Top Ligas com janela 480 (precisa de 2N-1 = 959).
+const INSPIRED_MAX = Number(process.env.INSPIRED_MAX || 1000);
 async function aplicaInspired(liga, novos, futuros) {
     if (!LIGAS_INSPIRED.has(liga)) return;
     const anterior = store[liga] || {};
