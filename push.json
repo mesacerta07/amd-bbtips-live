@@ -175,13 +175,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "cam",
+    "liga": "ame",
     "mercado": "5+ Gols",
     "modo": "janela",
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796403186325
+    "ts": 1796403365578
    }
   },
   {
@@ -229,13 +229,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "cam",
+    "liga": "ame",
     "mercado": "5+ Gols",
     "modo": "janela",
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796403180263
+    "ts": 1796403400000
    }
   }
  ]
