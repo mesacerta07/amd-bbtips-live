@@ -1587,7 +1587,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "mnd",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "12:32",
+     "jogo": "ITA x MEX",
+     "odd": 3.36
+    },
+    {
+     "h": "12:34",
+     "jogo": "GER x DEN",
+     "odd": 3.36
+    },
+    {
+     "h": "12:36",
+     "jogo": "NED x POL",
+     "odd": 3.35
+    }
+   ],
+   "gatilho": "coluna :34",
+   "alvo": {
+    "h": "12:32",
+    "jogo": "ITA x MEX",
+    "odd": 3.36,
+    "unidades": 1,
+    "desde": 1796398052302
+   },
+   "iniciadoEm": 1796398052302
+  },
   "cooldown": {
    "mnd": 1796154450402,
    "lat": 1795613616549,
@@ -1597,10 +1627,10 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "4.59",
-   "n": 14,
-   "start": 1
+   "tipo": "coluna",
+   "chave": ":34",
+   "n": 11,
+   "start": 2
   },
   "dias": {
    "2026-11-20": 4.3,
