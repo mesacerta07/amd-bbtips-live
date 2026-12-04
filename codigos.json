@@ -15,9 +15,9 @@
   "expira": 1797612660000,
   "usos": 0,
   "primeiroUso": 1795144176058,
-  "visto": 1796137836902,
-  "ultimoUso": 1796137836902,
-  "tempoUso": 30392951
+  "visto": 1796415386731,
+  "ultimoUso": 1796415386731,
+  "tempoUso": 71965476
  },
  "AMD-01C9307D6EB94DF3D387BD65": {
   "nome": "gleyson",
@@ -33,11 +33,11 @@
   "nome": "",
   "criado": null,
   "expira": 1797612660000,
-  "usos": 1,
+  "usos": 2,
   "primeiroUso": 1795187870336,
-  "visto": 1796141212531,
-  "ultimoUso": 1796141212531,
-  "tempoUso": 98342208
+  "visto": 1796415383762,
+  "ultimoUso": 1796415383762,
+  "tempoUso": 113602448
  },
  "AMD-01C933250874B35A72317BE3": {
   "nome": "dimas",
@@ -77,22 +77,16 @@
   "nome": "Marcos",
   "criado": 1795957230158,
   "expira": 1797253200000,
-  "usos": 5,
+  "usos": 7,
   "primeiroUso": 1796034684208,
-  "visto": 1796141212013,
-  "ultimoUso": 1796141212013,
-  "tempoUso": 16376728
+  "visto": 1796414349189,
+  "ultimoUso": 1796414349189,
+  "tempoUso": 37454336
  },
  "AMD-01C9169E54FB2B61F7EDC614": {
   "nome": "igor",
   "criado": 1796048576149,
   "expira": 1797344520000,
-  "usos": 0
- },
- "AMD-01C8C9539952269CF98EC148": {
-  "nome": "over3;5",
-  "criado": 1796070954082,
-  "expira": 1796157300000,
   "usos": 0
  }
 }
