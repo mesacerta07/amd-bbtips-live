@@ -1,12 +1,18 @@
 {
  "o35": {
-  "saldo": 62.2,
-  "ciclos": 263,
-  "greens": 101,
+  "saldo": 65.9,
+  "ciclos": 264,
+  "greens": 102,
   "redsCiclo": 42,
   "aborts": 0,
   "descartes": 120,
   "historico": [
+   {
+    "quando": "2026-12-04T15:35:36.495Z",
+    "resultado": "GREEN",
+    "unidades": 3.7,
+    "detalhe": "mnd · GER x DEN @3.36 (tiro 2) · gatilho: coluna :34"
+   },
    {
     "quando": "2026-12-02T14:48:32.924Z",
     "resultado": "RED_CICLO",
@@ -1586,40 +1592,12 @@
     "detalhe": "mnd · POL x ENG @3.07 (tiro 2) · gatilho: placar 1-0 / 0-1"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "mnd",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "12:32",
-     "jogo": "ITA x MEX",
-     "odd": 3.36
-    },
-    {
-     "h": "12:34",
-     "jogo": "GER x DEN",
-     "odd": 3.36
-    },
-    {
-     "h": "12:36",
-     "jogo": "NED x POL",
-     "odd": 3.35
-    }
-   ],
-   "gatilho": "coluna :34",
-   "alvo": {
-    "h": "12:32",
-    "jogo": "ITA x MEX",
-    "odd": 3.36,
-    "unidades": 1,
-    "desde": 1796398052302
-   },
-   "iniciadoEm": 1796398052302
+  "consumidas": {
+   "mnd": 1796398536492
   },
+  "ciclo": null,
   "cooldown": {
-   "mnd": 1796154450402,
+   "mnd": 1796398536492,
    "lat": 1795613616549,
    "eng": 1796145239239,
    "spa": 1795598948455,
@@ -1630,7 +1608,7 @@
    "tipo": "coluna",
    "chave": ":34",
    "n": 11,
-   "start": 2
+   "start": 1
   },
   "dias": {
    "2026-11-20": 4.3,
@@ -1640,7 +1618,8 @@
    "2026-11-24": 28,
    "2026-11-25": 10.3,
    "2026-12-01": -4.3,
-   "2026-12-02": -7
+   "2026-12-02": -7,
+   "2026-12-04": 3.7
   },
   "_obs": {
    "cam": {
