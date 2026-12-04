@@ -226,6 +226,16 @@
    "keys": {
     "p256dh": "BOVWSE-By9SdcG892vHg6b_AkLmIFbFsZwkfdSgNCb_RJ3FAWrVvEoIC8pAoDvKgy2rm6IvLAd7dFjGO8AtHeX0",
     "auth": "SBSJFP-ZFT346sxqnPdW3Q"
+   },
+   "prefs": {
+    "gd": true,
+    "liga": "cam",
+    "mercado": "5+ Gols",
+    "modo": "janela",
+    "janela": 240,
+    "mm1": 9,
+    "mm2": 21,
+    "ts": 1796397137945
    }
   }
  ]
