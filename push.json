@@ -103,13 +103,13 @@
    },
    "prefs": {
     "gd": false,
-    "liga": "eng",
+    "liga": "ita",
     "mercado": "Total Gols (FT)",
     "modo": "acum",
     "janela": 20,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796430252516
+    "ts": 1796430366598
    }
   },
   {
@@ -244,6 +244,16 @@
    "keys": {
     "p256dh": "BB_e0rxI9z_XYSJU2EiJbzKAGtVrJM0Q7VdvxxeyOVfHbCTaIXzYJycuTl0vOXHU0-LMwWWif8W0pjibELgKTbU",
     "auth": "--x-I0WJ6gy26KG7YCajiw"
+   },
+   "prefs": {
+    "gd": true,
+    "liga": "spa",
+    "mercado": "Over 2.5",
+    "modo": "janela",
+    "janela": 240,
+    "mm1": 9,
+    "mm2": 21,
+    "ts": 1796430310754
    }
   }
  ]
