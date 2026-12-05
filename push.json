@@ -262,6 +262,16 @@
    "keys": {
     "auth": "QgJM4V2SPHUNJoRJC7jQIw",
     "p256dh": "BCCo7-UXAufZE8EnDg9sxyjJ4oYGlJ9OEflVAh15WlRymFelCj1b2H8J22M0QdkgRrSup9JXlkAbs5G2NaqAmkc"
+   },
+   "prefs": {
+    "gd": true,
+    "liga": "cop",
+    "mercado": "5+ Gols",
+    "modo": "janela",
+    "janela": 240,
+    "mm1": 9,
+    "mm2": 21,
+    "ts": 1796513138513
    }
   }
  ]
