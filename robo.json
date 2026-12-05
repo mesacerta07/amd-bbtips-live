@@ -5235,9 +5235,7 @@
     "detalhe": "cop · green OBSERVADO no papel (gatilho seq GGRR) — liga REARMADA"
    }
   ],
-  "consumidas": {
-   "eng": 1796492254710
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "cam": 1796256470061,
