@@ -15,7 +15,7 @@
   "use strict";
 
   var API = "/api/grade?liga=";
-  var INTERVALO = 90000;
+  var INTERVALO = 30000;
   var cache = {}, buscando = {}, futuros = {};
   /* ALERTA DE BACKTEST: quando um novo jogo entra no backtest (ja passou),
      vigia os dois times dele e avisa quando um deles aparece de novo na grade. */
@@ -590,6 +590,19 @@
     } catch (e) {}
     roda();
     setInterval(roda, INTERVALO);
+    /* Jogo novo na grade: recalcula na hora (antes esperava ate 90s e o jogo
+       das :56 so aparecia dois jogos depois). */
+    var assinaturaGrade = null, agendado = null;
+    window.addEventListener("amd:grade-data", function (e) {
+      var d = (e && e.detail) || {};
+      var res = 0;
+      try { res = (window.Real.jogos() || []).filter(function (j) { return j && (j.resolvido || j.resultado_ft || (j.gols_a != null && j.gols_b != null)); }).length; } catch (x) {}
+      var sig = (d.liga || "") + "|" + res;
+      if (sig === assinaturaGrade) return;
+      assinaturaGrade = sig;
+      clearTimeout(agendado);
+      agendado = setTimeout(roda, 800);
+    });
     document.addEventListener("click", function (e) {
       var alvo = e.target;
       if (!alvo || !alvo.closest) return;
