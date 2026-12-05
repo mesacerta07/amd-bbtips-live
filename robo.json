@@ -1627,13 +1627,19 @@
   }
  },
  "o25": {
-  "saldo": -5.7,
-  "ciclos": 108899,
-  "greens": 297,
+  "saldo": -4.8,
+  "ciclos": 108900,
+  "greens": 298,
   "redsCiclo": 41,
   "aborts": 0,
   "descartes": 108561,
   "historico": [
+   {
+    "quando": "2026-12-05T17:37:34.723Z",
+    "resultado": "GREEN",
+    "unidades": 0.9,
+    "detalhe": "eng · MNC x FUL @1.89 (tiro 1) · gatilho: odd 1.89"
+   },
    {
     "quando": "2026-12-03T00:07:50.062Z",
     "resultado": "GREEN",
@@ -5227,49 +5233,15 @@
     "resultado": "GREEN_OBS",
     "unidades": 0,
     "detalhe": "cop · green OBSERVADO no papel (gatilho seq GGRR) — liga REARMADA"
-   },
-   {
-    "quando": "2026-11-25T14:35:10.821Z",
-    "resultado": "GREEN_OBS",
-    "unidades": 0,
-    "detalhe": "cam · green OBSERVADO no papel (gatilho odd 2.31) — liga REARMADA"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "eng",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "14:36",
-     "jogo": "MNC x FUL",
-     "odd": 1.89
-    },
-    {
-     "h": "14:38",
-     "jogo": "HUL x COV",
-     "odd": 1.89
-    },
-    {
-     "h": "14:40",
-     "jogo": "LIV x NOT",
-     "odd": 1.92
-    }
-   ],
-   "gatilho": "odd 1.89",
-   "alvo": {
-    "h": "14:36",
-    "jogo": "MNC x FUL",
-    "odd": 1.89,
-    "unidades": 1,
-    "desde": 1796492019067
-   },
-   "iniciadoEm": 1796492019067
+  "consumidas": {
+   "eng": 1796492254710
   },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470061,
-   "eng": 1795575218328,
+   "eng": 1796492254710,
    "ita": 1795595437825,
    "spa": 1795617869575,
    "lat": 1795590752470,
@@ -5295,18 +5267,25 @@
    "2026-11-27": 1.3,
    "2026-11-29": 1.3,
    "2026-12-01": 0.9,
-   "2026-12-02": 1.1
+   "2026-12-02": 1.1,
+   "2026-12-05": 0.9
   },
   "_obs": {}
  },
  "o25b": {
-  "saldo": -14.9,
-  "ciclos": 22,
-  "greens": 13,
+  "saldo": -14,
+  "ciclos": 23,
+  "greens": 14,
   "redsCiclo": 4,
   "aborts": 0,
   "descartes": 5,
   "historico": [
+   {
+    "quando": "2026-12-05T17:37:34.742Z",
+    "resultado": "GREEN",
+    "unidades": 0.9,
+    "detalhe": "eng · MNC x FUL @1.89 (tiro 1) · gatilho: odd 1.89"
+   },
    {
     "quando": "2026-12-03T00:07:50.075Z",
     "resultado": "GREEN",
@@ -5440,41 +5419,13 @@
     "detalhe": "cam · ciclo perdido (3 tiros) · gatilho: placar 0-0"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "eng",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "14:36",
-     "jogo": "MNC x FUL",
-     "odd": 1.89
-    },
-    {
-     "h": "14:38",
-     "jogo": "HUL x COV",
-     "odd": 1.89
-    },
-    {
-     "h": "14:40",
-     "jogo": "LIV x NOT",
-     "odd": 1.92
-    }
-   ],
-   "gatilho": "odd 1.89",
-   "alvo": {
-    "h": "14:36",
-    "jogo": "MNC x FUL",
-    "odd": 1.89,
-    "unidades": 1,
-    "desde": 1796492019100
-   },
-   "iniciadoEm": 1796492019100
+  "consumidas": {
+   "eng": 1796492254738
   },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470074,
-   "eng": 1795148138958,
+   "eng": 1796492254738,
    "ita": 1795153133860,
    "spa": 1795150600560,
    "lat": 1795151235764,
@@ -5497,7 +5448,8 @@
    "2026-11-27": 1.3,
    "2026-11-29": 1.3,
    "2026-12-01": 0.9,
-   "2026-12-02": 1.1
+   "2026-12-02": 1.1,
+   "2026-12-05": 0.9
   },
   "_obs": {
    "ame": {
