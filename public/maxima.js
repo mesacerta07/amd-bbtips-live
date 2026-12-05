@@ -74,7 +74,8 @@
     '#maxBox .mx-pe{font-size:9px;line-height:1.5;color:#536773;margin-top:9px;border-top:1px solid #16242e;padding-top:7px}',
     '#maxBox .mx-vazio{font-size:10px;color:#617684;line-height:1.5}',
     '#grade .rk.rank-real{font-style:normal;font-weight:800}',
-    '#grade .rk.rank-real.rank-top{color:#ff5964}',
+    '#grade .rk.rank-real.rank-top{color:#22dd55}',
+    '#grade .rk.rank-real.rank-frio{color:#ff5964}',
     '#grade .rk.rank-real.rank-quente{color:#22dd55}',
     '#grade .rk.rank-real.rank-sem-base{color:#52636e}',
     '#grade .score,#grade .htline{cursor:pointer;border-radius:3px;padding:0 2px}',
@@ -499,8 +500,16 @@
     });
   }
 
+  /* Rank da grade: 1 = time que MAIS paga o mercado (piso de Wilson). */
+  function ordenarMelhores(items) {
+    return items.slice().sort(function (a, b) {
+      return b.low - a.low || b.taxa - a.taxa || b.n - a.n ||
+        a.nome.localeCompare(b.nome);
+    });
+  }
+
   function aplicarRanks(teamStats, base) {
-    var elegiveis = ordenarFrios(teamStats.filter(function (t) {
+    var elegiveis = ordenarMelhores(teamStats.filter(function (t) {
       return t.n >= CFG.minRank;
     }));
     var rank = new Map();
@@ -521,13 +530,13 @@
         var texto = pos ? '(' + pos + ')' : '(—)';
         if (rk.textContent !== texto) rk.textContent = texto;
         var classeRank = 'rk rank-real ' + (!st || st.n < CFG.minRank ?
-          'rank-sem-base' : pos <= 3 ? 'rank-top' : st.taxa > base ? 'rank-quente' : '');
+          'rank-sem-base' : pos <= 3 ? 'rank-top' : pos > elegiveis.length - 3 ? 'rank-frio' : st.taxa > base ? 'rank-quente' : '');
         if (rk.className !== classeRank) rk.className = classeRank;
         rk.title = st ?
           nome + ': ' + st.k + '/' + st.n + ' (' + (st.taxa * 100).toFixed(1) +
           '%), Wilson ' + (st.low * 100).toFixed(1) + '–' +
           (st.high * 100).toFixed(1) +
-          '% · rank dos que menos pagaram no intervalo ' + periodo() :
+          '% · rank do que mais paga (1) ao que menos paga no intervalo ' + periodo() :
           'sem amostra no intervalo';
       });
   }
