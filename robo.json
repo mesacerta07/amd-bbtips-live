@@ -1603,9 +1603,9 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "3.33",
-   "n": 14,
+   "tipo": "seq",
+   "chave": "GRGRR",
+   "n": 10,
    "start": 1
   },
   "dias": {
@@ -5236,7 +5236,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "eng",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "14:36",
+     "jogo": "MNC x FUL",
+     "odd": 1.89
+    },
+    {
+     "h": "14:38",
+     "jogo": "HUL x COV",
+     "odd": 1.89
+    },
+    {
+     "h": "14:40",
+     "jogo": "LIV x NOT",
+     "odd": 1.92
+    }
+   ],
+   "gatilho": "odd 1.89",
+   "alvo": {
+    "h": "14:36",
+    "jogo": "MNC x FUL",
+    "odd": 1.89,
+    "unidades": 1,
+    "desde": 1796492019067
+   },
+   "iniciadoEm": 1796492019067
+  },
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1795575218328,
@@ -5249,9 +5279,9 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "United",
-   "n": 15,
+   "tipo": "odd",
+   "chave": "1.89",
+   "n": 14,
    "start": 1
   },
   "dias": {
@@ -5411,7 +5441,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "eng",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "14:36",
+     "jogo": "MNC x FUL",
+     "odd": 1.89
+    },
+    {
+     "h": "14:38",
+     "jogo": "HUL x COV",
+     "odd": 1.89
+    },
+    {
+     "h": "14:40",
+     "jogo": "LIV x NOT",
+     "odd": 1.92
+    }
+   ],
+   "gatilho": "odd 1.89",
+   "alvo": {
+    "h": "14:36",
+    "jogo": "MNC x FUL",
+    "odd": 1.89,
+    "unidades": 1,
+    "desde": 1796492019100
+   },
+   "iniciadoEm": 1796492019100
+  },
   "cooldown": {
    "cam": 1796256470074,
    "eng": 1795148138958,
@@ -5424,9 +5484,9 @@
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "United",
-   "n": 15,
+   "tipo": "odd",
+   "chave": "1.89",
+   "n": 14,
    "start": 1
   },
   "dias": {
