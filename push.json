@@ -105,11 +105,11 @@
     "gd": false,
     "liga": "eng",
     "mercado": "Total Gols (FT)",
-    "modo": "acum",
+    "modo": "janela",
     "janela": 20,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796439793466
+    "ts": 1796439991561
    }
   },
   {
