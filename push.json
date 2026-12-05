@@ -255,6 +255,14 @@
     "mm2": 21,
     "ts": 1796434152801
    }
+  },
+  {
+   "endpoint": "https://updates.push.services.mozilla.com/wpush/v2/gAAAAABrFJyx6iA4Fx7yTHjPi6F613re8hyCel8OuN6LpBHk14YCphIxQkEOGTZnmNRusz74XwaxT5-pKA08YLBdfLxpZUWmHUjaY4mwg9z8mjNkkUZqvsa8KjcKc9HoQAKdBTx_3nHoNnEBrvwltoxPRsIzHwsj2pAcsL_YFQTx6GEPi_bvQ7s",
+   "expirationTime": null,
+   "keys": {
+    "auth": "QgJM4V2SPHUNJoRJC7jQIw",
+    "p256dh": "BCCo7-UXAufZE8EnDg9sxyjJ4oYGlJ9OEflVAh15WlRymFelCj1b2H8J22M0QdkgRrSup9JXlkAbs5G2NaqAmkc"
+   }
   }
  ]
 }
