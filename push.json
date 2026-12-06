@@ -102,14 +102,14 @@
     "auth": "VeowFbJ2ZKnbSvs7ZzMRrg"
    },
    "prefs": {
-    "gd": false,
+    "gd": true,
     "liga": "eng",
     "mercado": "Total Gols (FT)",
     "modo": "acum",
     "janela": 20,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796571880371
+    "ts": 1796571891553
    }
   },
   {
