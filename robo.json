@@ -1603,9 +1603,9 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "seq",
-   "chave": "GGRGR",
-   "n": 10,
+   "tipo": "placar",
+   "chave": "empate 2-2",
+   "n": 15,
    "start": 1
   },
   "dias": {
@@ -7747,9 +7747,7 @@
     "detalhe": "cam · alvo sem fechamento em 15min antes da 1a aposta"
    }
   ],
-  "consumidas": {
-   "cam": 1796564991839
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "lat": 1795590067651,
