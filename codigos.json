@@ -15,19 +15,19 @@
   "expira": 1797612660000,
   "usos": 0,
   "primeiroUso": 1795144176058,
-  "visto": 1796420681842,
-  "ultimoUso": 1796420681842,
-  "tempoUso": 75672875
+  "visto": 1796558825911,
+  "ultimoUso": 1796558825911,
+  "tempoUso": 88057225
  },
  "AMD-01C9307D6EB94DF3D387BD65": {
   "nome": "gleyson",
   "criado": 1795149908931,
   "expira": 1797741900000,
   "usos": 2,
-  "ultimoUso": 1796141212015,
+  "ultimoUso": 1796530156237,
   "primeiroUso": 1795387684725,
-  "visto": 1796141212015,
-  "tempoUso": 160274497
+  "visto": 1796530156237,
+  "tempoUso": 167249498
  },
  "AMD-01C92813699FEABFE073E334": {
   "nome": "",
@@ -35,9 +35,9 @@
   "expira": 1797612660000,
   "usos": 2,
   "primeiroUso": 1795187870336,
-  "visto": 1796421562459,
-  "ultimoUso": 1796421562459,
-  "tempoUso": 119781145
+  "visto": 1796521465350,
+  "ultimoUso": 1796521465350,
+  "tempoUso": 120418311
  },
  "AMD-01C9416D58D3FFEEA0B57344": {
   "nome": "mauro 3",
@@ -71,11 +71,11 @@
   "nome": "Marcos",
   "criado": 1795957230158,
   "expira": 1797253200000,
-  "usos": 7,
+  "usos": 9,
   "primeiroUso": 1796034684208,
-  "visto": 1796416877194,
-  "ultimoUso": 1796416877194,
-  "tempoUso": 37577076
+  "visto": 1796514632203,
+  "ultimoUso": 1796514632203,
+  "tempoUso": 57715339
  },
  "AMD-01C9169E54FB2B61F7EDC614": {
   "nome": "igor",
@@ -88,15 +88,25 @@
   "criado": 1796415702782,
   "expira": 1799007660000,
   "usos": 1,
-  "ultimoUso": 1796421549481,
+  "ultimoUso": 1796525180563,
   "primeiroUso": 1796415766976,
-  "visto": 1796421549481,
-  "tempoUso": 5782505
+  "visto": 1796525180563,
+  "tempoUso": 19296600
  },
  "AMD-01C9834726F07E258A88781E": {
   "nome": "ana paula",
   "criado": 1796421564555,
   "expira": 1799013540000,
+  "usos": 1,
+  "ultimoUso": 1796523906098,
+  "primeiroUso": 1796512555134,
+  "visto": 1796523906098,
+  "tempoUso": 9999438
+ },
+ "AMD-01C98C3D702476DD6C9F2DF2": {
+  "nome": "Everton",
+  "criado": 1796559217138,
+  "expira": 1799151180000,
   "usos": 0
  }
 }
