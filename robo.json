@@ -5459,13 +5459,19 @@
   }
  },
  "ambas": {
-  "saldo": -42.6,
-  "ciclos": 379,
-  "greens": 161,
+  "saldo": -41.6,
+  "ciclos": 380,
+  "greens": 162,
   "redsCiclo": 23,
   "aborts": 0,
   "descartes": 195,
   "historico": [
+   {
+    "quando": "2026-12-06T13:49:51.851Z",
+    "resultado": "GREEN",
+    "unidades": 1,
+    "detalhe": "cam · Liverpool x Barcelona @1.98 (tiro 1) · gatilho: time Barcelona"
+   },
    {
     "quando": "2026-12-03T11:43:33.849Z",
     "resultado": "GREEN",
@@ -7741,45 +7747,17 @@
     "detalhe": "cam · alvo sem fechamento em 15min antes da 1a aposta"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "cam",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "10:48",
-     "jogo": "Liverpool x Barcelona",
-     "odd": 1.98
-    },
-    {
-     "h": "10:51",
-     "jogo": "Dortmund x Amsterdam",
-     "odd": 2.28
-    },
-    {
-     "h": "10:54",
-     "jogo": "Milan x Benfica",
-     "odd": 1.95
-    }
-   ],
-   "gatilho": "time Barcelona",
-   "alvo": {
-    "h": "10:48",
-    "jogo": "Liverpool x Barcelona",
-    "odd": 1.98,
-    "unidades": 1,
-    "desde": 1796564628407
-   },
-   "iniciadoEm": 1796564628407
+  "consumidas": {
+   "cam": 1796564991839
   },
+  "ciclo": null,
   "cooldown": {
    "lat": 1795590067651,
    "eng": 1795600540122,
    "spa": 1795585949785,
    "bra": 1795611272062,
    "mnd": 1795615533128,
-   "cam": 1795615155474,
+   "cam": 1796564991839,
    "cop": 1796298213848,
    "ame": 1795616108806,
    "ita": 1795608751021
@@ -7797,7 +7775,8 @@
    "2026-11-23": 13.6,
    "2026-11-24": -32.6,
    "2026-11-25": -12.2,
-   "2026-12-03": 0.8
+   "2026-12-03": 0.8,
+   "2026-12-06": 1
   },
   "_obs": {}
  }
