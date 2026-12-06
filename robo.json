@@ -1604,7 +1604,7 @@
   },
   "_gatilhoAtual": {
    "tipo": "seq",
-   "chave": "GRGRR",
+   "chave": "GGRGR",
    "n": 10,
    "start": 1
   },
@@ -5249,9 +5249,9 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "1.89",
-   "n": 14,
+   "tipo": "coluna",
+   "chave": ":56",
+   "n": 20,
    "start": 1
   },
   "dias": {
@@ -5417,9 +5417,7 @@
     "detalhe": "cam · ciclo perdido (3 tiros) · gatilho: placar 0-0"
    }
   ],
-  "consumidas": {
-   "eng": 1796492254738
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "cam": 1796256470074,
@@ -5433,9 +5431,9 @@
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "1.89",
-   "n": 14,
+   "tipo": "coluna",
+   "chave": ":56",
+   "n": 20,
    "start": 1
   },
   "dias": {
@@ -7744,7 +7742,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cam",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "10:48",
+     "jogo": "Liverpool x Barcelona",
+     "odd": 1.98
+    },
+    {
+     "h": "10:51",
+     "jogo": "Dortmund x Amsterdam",
+     "odd": 2.28
+    },
+    {
+     "h": "10:54",
+     "jogo": "Milan x Benfica",
+     "odd": 1.95
+    }
+   ],
+   "gatilho": "time Barcelona",
+   "alvo": {
+    "h": "10:48",
+    "jogo": "Liverpool x Barcelona",
+    "odd": 1.98,
+    "unidades": 1,
+    "desde": 1796564628407
+   },
+   "iniciadoEm": 1796564628407
+  },
   "cooldown": {
    "lat": 1795590067651,
    "eng": 1795600540122,
@@ -7758,8 +7786,8 @@
   },
   "_gatilhoAtual": {
    "tipo": "time",
-   "chave": "Uruguay",
-   "n": 13,
+   "chave": "Barcelona",
+   "n": 24,
    "start": 1
   },
   "dias": {
