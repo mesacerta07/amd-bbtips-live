@@ -265,13 +265,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "cop",
+    "liga": "cam",
     "mercado": "5+ Gols",
     "modo": "janela",
-    "janela": 480,
+    "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796520771154
+    "ts": 1796520831613
    }
   }
  ]
