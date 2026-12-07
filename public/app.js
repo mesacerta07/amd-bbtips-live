@@ -2284,7 +2284,7 @@ function montarMira() {
   wrap.insertBefore(tip, subpainel || null);
   const mira = document.createElement('div');
   mira.className = 'mira'; mira.hidden = true;
-  mira.innerHTML = '<i class="mv"></i><i class="mh"></i><span class="mira-pct"></span>';
+  mira.innerHTML = '<i class="mv"></i><i class="mh"></i><b class="mp" hidden></b><span class="mira-pct"></span>';
   wrap.appendChild(mira);
 
   svg.addEventListener('mousemove', e => {
@@ -2296,7 +2296,13 @@ function montarMira() {
     const r = svg.getBoundingClientRect();
     const wrapRect = wrap.getBoundingClientRect();
     const svgTop = r.top - wrapRect.top;
-    const px = e.clientX - r.left;
+    /* Coordenadas do SVG (viewBox) e deslocamento do SVG dentro do quadro:
+       sem isso a vertical ficava alguns px fora do ponto do jogo. */
+    const escalaX = r.width ? geo.W / r.width : 1;
+    const escalaY = r.height ? geo.H / r.height : 1;
+    const svgLeft = r.left - wrapRect.left;
+    const telaX = vx => vx / escalaX + svgLeft;
+    const px = (e.clientX - r.left) * escalaX;
     /* A horizontal segue a altura real do ponteiro. Antes ela dependia de
        geo.y(valor); em pontos sem valor numérico o resultado era NaN e o
        navegador descartava o top, deixando somente a linha vertical. */
@@ -2326,8 +2332,9 @@ function montarMira() {
       const lideres = leitura.melhores.map(item => item.liga.nome).join(' / ');
 
       mira.hidden = false;
-      mira.querySelector('.mv').style.left = cx + 'px';
+      mira.querySelector('.mv').style.left = telaX(cx) + 'px';
       mira.querySelector('.mh').style.top = cruzY + 'px';
+      mira.querySelector('.mp').hidden = true;
       tip.classList.add('tip-ligas');
       tip.innerHTML = `<span class="tip-ligas-cabecalho"><b>${atras ? atras + ' jogos atrás' : 'Agora'} · ` +
         `${escaparHover(geo.pacote.mercado)}</b><span>${leitura.melhores.length > 1 ? 'Empate' : 'Melhor'}: ` +
@@ -2352,8 +2359,16 @@ function montarMira() {
     const dif = i ? v - geo.pts[i - 1] : 0;
 
     mira.hidden = false;
-    mira.querySelector('.mv').style.left = cx + 'px';
+    mira.querySelector('.mv').style.left = telaX(cx) + 'px';
     mira.querySelector('.mh').style.top = cruzY + 'px';
+    /* Bolinha no ponto exato do jogo mostrado no rodape. */
+    const marca = mira.querySelector('.mp');
+    const vy = Number.isFinite(Number(v)) && typeof geo.y === 'function' ? geo.y(v) : NaN;
+    if (Number.isFinite(vy)) {
+      marca.hidden = false;
+      marca.style.left = telaX(cx) + 'px';
+      marca.style.top = (vy / escalaY + svgTop) + 'px';
+    } else marca.hidden = true;
 
     const linhasHover = Array.isArray(geo.seriesMercados) && geo.seriesMercados.length > 1
       ? geo.seriesMercados.map(item =>
@@ -3352,7 +3367,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-const APP_VERSAO = '20261203-cg';
+const APP_VERSAO = '20261207-mira';
 function iniciarCanalGDCross() {
   if (!('EventSource' in window) || canalEventosGDCross) return;
   try {

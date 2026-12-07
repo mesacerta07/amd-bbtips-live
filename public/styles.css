@@ -541,6 +541,9 @@ td.num{font-family:var(--mono)}
 }
 .mira .mv{top:0;bottom:0;width:1px}
 .mira .mh{left:0;right:0;height:1px}
+.mira .mp{position:absolute;width:11px;height:11px;margin:-6px 0 0 -6px;border-radius:50%;
+  border:2px solid #fff;background:#ffd000;box-shadow:0 0 8px rgba(255,208,0,.8)}
+.mira .mp[hidden]{display:none}
 .mira .mira-pct{
   position:absolute;right:4px;transform:translateY(-50%);
   min-width:48px;padding:2px 6px;border-radius:4px;
