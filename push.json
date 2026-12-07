@@ -109,7 +109,7 @@
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796659489368
+    "ts": 1796659734909
    }
   },
   {
@@ -280,6 +280,24 @@
    "keys": {
     "p256dh": "BELpGa-8ixyvddx6BwMSHS0ztABOUI9sZvTwICnuQFGtqBfHwsFsUcOHpi_XIzsr8lTUud9bvVmBHjbN8vgiEfU",
     "auth": "9ClDElBR7s716AzuO0Qzlw"
+   }
+  },
+  {
+   "endpoint": "https://fcm.googleapis.com/fcm/send/d7GekmBYStU:APA91bGO3mvmcr7PDWBEuIiATBndrdqYMEh3R8nPXqYGrvw-PClHOPdiAb9KttiTtX9L0jPAi3UAApV2uBwRDb5GcUn559RBormleX4E8pmP-bmJJi3gXQs4A-Lw9CzA6Ax7Z7eM_qMz",
+   "expirationTime": null,
+   "keys": {
+    "p256dh": "BOgeOP_o6u34QRW1OJd441FLmhDzoIxGkZXXS9FhLLBavhbjxmgCUDxOdV10t2dv0q1jfgCN294ZhF_5W_W2yxo",
+    "auth": "PceKJsu5JvfoPzKKSOc4UQ"
+   },
+   "prefs": {
+    "gd": true,
+    "liga": "spa",
+    "mercado": "Over 2.5",
+    "modo": "janela",
+    "janela": 240,
+    "mm1": 9,
+    "mm2": 21,
+    "ts": 1796659675130
    }
   }
  ]
