@@ -5245,8 +5245,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "ame",
-   "degrau": 1,
-   "apostado": 1,
+   "degrau": 2,
+   "apostado": 3,
    "plano": [
     {
      "h": "17:25",
@@ -5266,11 +5266,11 @@
    ],
    "gatilho": "coluna :28",
    "alvo": {
-    "h": "17:28",
-    "jogo": "Itaquera x Rio de Janeiro",
-    "odd": 2.18,
-    "unidades": 2,
-    "desde": 1796761629709
+    "h": "17:31",
+    "jogo": "Montevideo x Guayaquil",
+    "odd": 2.45,
+    "unidades": 4,
+    "desde": 1796761814839
    },
    "iniciadoEm": 1796761255486,
    "tiros": [
@@ -5279,6 +5279,12 @@
      "jogo": "Sao Paulo x La Boca",
      "odd": 2,
      "unidades": 1
+    },
+    {
+     "h": "17:28",
+     "jogo": "Itaquera x Rio de Janeiro",
+     "odd": 2.18,
+     "unidades": 2
     }
    ]
   },
@@ -5472,8 +5478,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "ame",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 2,
+   "apostado": 3,
    "plano": [
     {
      "h": "17:25",
@@ -5493,13 +5499,27 @@
    ],
    "gatilho": "coluna :28",
    "alvo": {
-    "h": "17:25",
-    "jogo": "Sao Paulo x La Boca",
-    "odd": 2,
-    "unidades": 1,
-    "desde": 1796761255528
+    "h": "17:31",
+    "jogo": "Montevideo x Guayaquil",
+    "odd": 2.45,
+    "unidades": 4,
+    "desde": 1796761814864
    },
-   "iniciadoEm": 1796761255528
+   "iniciadoEm": 1796761255528,
+   "tiros": [
+    {
+     "h": "17:25",
+     "jogo": "Sao Paulo x La Boca",
+     "odd": 2,
+     "unidades": 1
+    },
+    {
+     "h": "17:28",
+     "jogo": "Itaquera x Rio de Janeiro",
+     "odd": 2.18,
+     "unidades": 2
+    }
+   ]
   },
   "cooldown": {
    "cam": 1796256470074,
