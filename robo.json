@@ -5289,7 +5289,7 @@
    "tipo": "coluna",
    "chave": ":16",
    "n": 14,
-   "start": 3
+   "start": 2
   },
   "dias": {
    "2026-11-19": -7,
@@ -5501,7 +5501,7 @@
    "tipo": "coluna",
    "chave": ":16",
    "n": 14,
-   "start": 3
+   "start": 2
   },
   "dias": {
    "2026-11-19": -7,
@@ -7817,8 +7817,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "cam",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 1,
+   "apostado": 1,
    "plano": [
     {
      "h": "14:06",
@@ -7838,13 +7838,21 @@
    ],
    "gatilho": "coluna :09",
    "alvo": {
-    "h": "14:06",
-    "jogo": "Liverpool x Munich",
-    "odd": 1.89,
-    "unidades": 1,
-    "desde": 1796748932110
+    "h": "14:09",
+    "jogo": "Chelsea x Madrid",
+    "odd": 2.01,
+    "unidades": 2,
+    "desde": 1796749666407
    },
-   "iniciadoEm": 1796748932110
+   "iniciadoEm": 1796748932110,
+   "tiros": [
+    {
+     "h": "14:06",
+     "jogo": "Liverpool x Munich",
+     "odd": 1.89,
+     "unidades": 1
+    }
+   ]
   },
   "cooldown": {
    "lat": 1795590067651,
