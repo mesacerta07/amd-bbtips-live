@@ -5289,7 +5289,7 @@
    "tipo": "coluna",
    "chave": ":16",
    "n": 14,
-   "start": 2
+   "start": 1
   },
   "dias": {
    "2026-11-19": -7,
@@ -5501,7 +5501,7 @@
    "tipo": "coluna",
    "chave": ":16",
    "n": 14,
-   "start": 2
+   "start": 1
   },
   "dias": {
    "2026-11-19": -7,
@@ -5526,13 +5526,19 @@
   }
  },
  "ambas": {
-  "saldo": -41.6,
-  "ciclos": 380,
-  "greens": 162,
+  "saldo": -40.6,
+  "ciclos": 381,
+  "greens": 163,
   "redsCiclo": 23,
   "aborts": 0,
   "descartes": 195,
   "historico": [
+   {
+    "quando": "2026-12-08T17:10:47.154Z",
+    "resultado": "GREEN",
+    "unidades": 1,
+    "detalhe": "cam · Chelsea x Madrid @2.01 (tiro 2) · gatilho: coluna :09"
+   },
    {
     "quando": "2026-12-06T13:49:51.851Z",
     "resultado": "GREEN",
@@ -7814,53 +7820,17 @@
     "detalhe": "cam · alvo sem fechamento em 15min antes da 1a aposta"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "cam",
-   "degrau": 1,
-   "apostado": 1,
-   "plano": [
-    {
-     "h": "14:06",
-     "jogo": "Liverpool x Munich",
-     "odd": 1.89
-    },
-    {
-     "h": "14:09",
-     "jogo": "Chelsea x Madrid",
-     "odd": 2.01
-    },
-    {
-     "h": "14:12",
-     "jogo": "Dortmund x Porto",
-     "odd": 2.28
-    }
-   ],
-   "gatilho": "coluna :09",
-   "alvo": {
-    "h": "14:09",
-    "jogo": "Chelsea x Madrid",
-    "odd": 2.01,
-    "unidades": 2,
-    "desde": 1796749666407
-   },
-   "iniciadoEm": 1796748932110,
-   "tiros": [
-    {
-     "h": "14:06",
-     "jogo": "Liverpool x Munich",
-     "odd": 1.89,
-     "unidades": 1
-    }
-   ]
+  "consumidas": {
+   "cam": 1796749847142
   },
+  "ciclo": null,
   "cooldown": {
    "lat": 1795590067651,
    "eng": 1795600540122,
    "spa": 1795585949785,
    "bra": 1795611272062,
    "mnd": 1795615533128,
-   "cam": 1796564991839,
+   "cam": 1796749847142,
    "cop": 1796298213848,
    "ame": 1795616108806,
    "ita": 1795608751021
@@ -7879,7 +7849,8 @@
    "2026-11-24": -32.6,
    "2026-11-25": -12.2,
    "2026-12-03": 0.8,
-   "2026-12-06": 1
+   "2026-12-06": 1,
+   "2026-12-08": 1
   },
   "_obs": {}
  }
