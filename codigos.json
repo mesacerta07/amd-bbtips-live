@@ -15,19 +15,19 @@
   "expira": 1797612660000,
   "usos": 0,
   "primeiroUso": 1795144176058,
-  "visto": 1796558825911,
-  "ultimoUso": 1796558825911,
-  "tempoUso": 88057225
+  "visto": 1796745678259,
+  "ultimoUso": 1796745678259,
+  "tempoUso": 134012171
  },
  "AMD-01C9307D6EB94DF3D387BD65": {
   "nome": "gleyson",
   "criado": 1795149908931,
   "expira": 1797741900000,
   "usos": 2,
-  "ultimoUso": 1796530156237,
+  "ultimoUso": 1796705392400,
   "primeiroUso": 1795387684725,
-  "visto": 1796530156237,
-  "tempoUso": 167249498
+  "visto": 1796705392400,
+  "tempoUso": 198356611
  },
  "AMD-01C92813699FEABFE073E334": {
   "nome": "",
@@ -35,9 +35,9 @@
   "expira": 1797612660000,
   "usos": 2,
   "primeiroUso": 1795187870336,
-  "visto": 1796521465350,
-  "ultimoUso": 1796521465350,
-  "tempoUso": 120418311
+  "visto": 1796742496448,
+  "ultimoUso": 1796742496448,
+  "tempoUso": 128972667
  },
  "AMD-01C9416D58D3FFEEA0B57344": {
   "nome": "mauro 3",
@@ -71,11 +71,11 @@
   "nome": "Marcos",
   "criado": 1795957230158,
   "expira": 1797253200000,
-  "usos": 9,
+  "usos": 11,
   "primeiroUso": 1796034684208,
-  "visto": 1796514632203,
-  "ultimoUso": 1796514632203,
-  "tempoUso": 57715339
+  "visto": 1796740905374,
+  "ultimoUso": 1796740905374,
+  "tempoUso": 60514583
  },
  "AMD-01C9169E54FB2B61F7EDC614": {
   "nome": "igor",
@@ -87,11 +87,11 @@
   "nome": "MARCIO",
   "criado": 1796415702782,
   "expira": 1799007660000,
-  "usos": 1,
-  "ultimoUso": 1796525180563,
+  "usos": 5,
+  "ultimoUso": 1796746437449,
   "primeiroUso": 1796415766976,
-  "visto": 1796525180563,
-  "tempoUso": 19296600
+  "visto": 1796746437449,
+  "tempoUso": 34034589
  },
  "AMD-01C9834726F07E258A88781E": {
   "nome": "ana paula",
@@ -107,6 +107,16 @@
   "nome": "Everton",
   "criado": 1796559217138,
   "expira": 1799151180000,
+  "usos": 7,
+  "primeiroUso": 1796628561761,
+  "visto": 1796747875806,
+  "ultimoUso": 1796747875806,
+  "tempoUso": 11654989
+ },
+ "AMD-01C99896735657D646EDA3EE": {
+  "nome": "KADU",
+  "criado": 1796748895390,
+  "expira": 1799340840000,
   "usos": 0
  }
 }
