@@ -5243,7 +5243,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "ame",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "14:13",
+     "jogo": "Buenos Aires x La Boca",
+     "odd": 2.12
+    },
+    {
+     "h": "14:16",
+     "jogo": "Asuncion x Agua Branca",
+     "odd": 2.04
+    },
+    {
+     "h": "14:19",
+     "jogo": "Rio de Janeiro x Lima",
+     "odd": 2.02
+    }
+   ],
+   "gatilho": "coluna :16",
+   "alvo": {
+    "h": "14:13",
+    "jogo": "Buenos Aires x La Boca",
+    "odd": 2.12,
+    "unidades": 1,
+    "desde": 1796749384429
+   },
+   "iniciadoEm": 1796749384429
+  },
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5256,10 +5286,10 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "seq",
-   "chave": "GRRRG",
-   "n": 11,
-   "start": 1
+   "tipo": "coluna",
+   "chave": ":16",
+   "n": 14,
+   "start": 3
   },
   "dias": {
    "2026-11-19": -7,
@@ -5425,7 +5455,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "ame",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "14:13",
+     "jogo": "Buenos Aires x La Boca",
+     "odd": 2.12
+    },
+    {
+     "h": "14:16",
+     "jogo": "Asuncion x Agua Branca",
+     "odd": 2.04
+    },
+    {
+     "h": "14:19",
+     "jogo": "Rio de Janeiro x Lima",
+     "odd": 2.02
+    }
+   ],
+   "gatilho": "coluna :16",
+   "alvo": {
+    "h": "14:13",
+    "jogo": "Buenos Aires x La Boca",
+    "odd": 2.12,
+    "unidades": 1,
+    "desde": 1796749384461
+   },
+   "iniciadoEm": 1796749384461
+  },
   "cooldown": {
    "cam": 1796256470074,
    "eng": 1796492254738,
@@ -5438,10 +5498,10 @@
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
-   "tipo": "seq",
-   "chave": "GRRRG",
-   "n": 11,
-   "start": 1
+   "tipo": "coluna",
+   "chave": ":16",
+   "n": 14,
+   "start": 3
   },
   "dias": {
    "2026-11-19": -7,
@@ -7801,7 +7861,7 @@
    "tipo": "coluna",
    "chave": ":09",
    "n": 14,
-   "start": 3
+   "start": 1
   },
   "dias": {
    "2026-11-20": 0,
