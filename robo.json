@@ -1609,9 +1609,9 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":26",
-   "n": 10,
+   "tipo": "odd",
+   "chave": "3.35",
+   "n": 11,
    "start": 1
   },
   "dias": {
@@ -5243,7 +5243,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "ame",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "17:25",
+     "jogo": "Sao Paulo x La Boca",
+     "odd": 2
+    },
+    {
+     "h": "17:28",
+     "jogo": "Itaquera x Rio de Janeiro",
+     "odd": 2.18
+    },
+    {
+     "h": "17:31",
+     "jogo": "Montevideo x Guayaquil",
+     "odd": 2.45
+    }
+   ],
+   "gatilho": "coluna :28",
+   "alvo": {
+    "h": "17:25",
+    "jogo": "Sao Paulo x La Boca",
+    "odd": 2,
+    "unidades": 1,
+    "desde": 1796761255486
+   },
+   "iniciadoEm": 1796761255486
+  },
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5257,8 +5287,8 @@
   },
   "_gatilhoAtual": {
    "tipo": "coluna",
-   "chave": ":16",
-   "n": 14,
+   "chave": ":28",
+   "n": 17,
    "start": 1
   },
   "dias": {
