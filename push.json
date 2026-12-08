@@ -298,6 +298,16 @@
    "keys": {
     "p256dh": "BNdrcCVdDGYuMAXuD7I9Vxecznn1R8k3aPypeTTJUtdchQ_Rw88ShdHNFVpzeCf5lPx6Bsjt5WC1G-zDqmjHNm0",
     "auth": "3QhmO_jH295OBSgMYmbpmQ"
+   },
+   "prefs": {
+    "gd": true,
+    "liga": "cam",
+    "mercado": "Over 2.5",
+    "modo": "janela",
+    "janela": 240,
+    "mm1": 9,
+    "mm2": 21,
+    "ts": 1796749143170
    }
   }
  ]
