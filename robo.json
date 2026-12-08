@@ -5242,9 +5242,7 @@
     "detalhe": "spa · green OBSERVADO no papel (gatilho coluna :41) — liga REARMADA"
    }
   ],
-  "consumidas": {
-   "ame": 1796750273132
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "cam": 1796256470061,
@@ -5433,9 +5431,7 @@
     "detalhe": "cam · ciclo perdido (3 tiros) · gatilho: placar 0-0"
    }
   ],
-  "consumidas": {
-   "ame": 1796750273155
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "cam": 1796256470074,
