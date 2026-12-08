@@ -1609,10 +1609,10 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "BOL",
+   "tipo": "coluna",
+   "chave": ":35",
    "n": 11,
-   "start": 5
+   "start": 1
   },
   "dias": {
    "2026-11-20": 4.3,
@@ -7755,7 +7755,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cam",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "14:06",
+     "jogo": "Liverpool x Munich",
+     "odd": 1.89
+    },
+    {
+     "h": "14:09",
+     "jogo": "Chelsea x Madrid",
+     "odd": 2.01
+    },
+    {
+     "h": "14:12",
+     "jogo": "Dortmund x Porto",
+     "odd": 2.28
+    }
+   ],
+   "gatilho": "coluna :09",
+   "alvo": {
+    "h": "14:06",
+    "jogo": "Liverpool x Munich",
+    "odd": 1.89,
+    "unidades": 1,
+    "desde": 1796748932110
+   },
+   "iniciadoEm": 1796748932110
+  },
   "cooldown": {
    "lat": 1795590067651,
    "eng": 1795600540122,
@@ -7769,8 +7799,8 @@
   },
   "_gatilhoAtual": {
    "tipo": "coluna",
-   "chave": ":21",
-   "n": 15,
+   "chave": ":09",
+   "n": 14,
    "start": 3
   },
   "dias": {
