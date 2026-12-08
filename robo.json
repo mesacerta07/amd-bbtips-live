@@ -5245,8 +5245,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "ame",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 1,
+   "apostado": 1,
    "plano": [
     {
      "h": "14:13",
@@ -5266,13 +5266,21 @@
    ],
    "gatilho": "coluna :16",
    "alvo": {
-    "h": "14:13",
-    "jogo": "Buenos Aires x La Boca",
-    "odd": 2.12,
-    "unidades": 1,
-    "desde": 1796749384429
+    "h": "14:16",
+    "jogo": "Asuncion x Agua Branca",
+    "odd": 2.04,
+    "unidades": 2,
+    "desde": 1796750096183
    },
-   "iniciadoEm": 1796749384429
+   "iniciadoEm": 1796749384429,
+   "tiros": [
+    {
+     "h": "14:13",
+     "jogo": "Buenos Aires x La Boca",
+     "odd": 2.12,
+     "unidades": 1
+    }
+   ]
   },
   "cooldown": {
    "cam": 1796256470061,
@@ -5457,8 +5465,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "ame",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 1,
+   "apostado": 1,
    "plano": [
     {
      "h": "14:13",
@@ -5478,13 +5486,21 @@
    ],
    "gatilho": "coluna :16",
    "alvo": {
-    "h": "14:13",
-    "jogo": "Buenos Aires x La Boca",
-    "odd": 2.12,
-    "unidades": 1,
-    "desde": 1796749384461
+    "h": "14:16",
+    "jogo": "Asuncion x Agua Branca",
+    "odd": 2.04,
+    "unidades": 2,
+    "desde": 1796750096211
    },
-   "iniciadoEm": 1796749384461
+   "iniciadoEm": 1796749384461,
+   "tiros": [
+    {
+     "h": "14:13",
+     "jogo": "Buenos Aires x La Boca",
+     "odd": 2.12,
+     "unidades": 1
+    }
+   ]
   },
   "cooldown": {
    "cam": 1796256470074,
