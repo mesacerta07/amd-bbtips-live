@@ -1,12 +1,18 @@
 {
  "o35": {
-  "saldo": 65.9,
-  "ciclos": 264,
-  "greens": 102,
+  "saldo": 68.3,
+  "ciclos": 265,
+  "greens": 103,
   "redsCiclo": 42,
   "aborts": 0,
   "descartes": 120,
   "historico": [
+   {
+    "quando": "2026-12-08T08:42:28.066Z",
+    "resultado": "GREEN",
+    "unidades": 2.4,
+    "detalhe": "ita · TOR x MON @3.35 (tiro 1) · gatilho: time BOL"
+   },
    {
     "quando": "2026-12-04T15:35:36.495Z",
     "resultado": "GREEN",
@@ -1593,50 +1599,20 @@
    }
   ],
   "consumidas": {},
-  "ciclo": {
-   "liga": "ita",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "05:41",
-     "jogo": "TOR x MON",
-     "odd": 3.35
-    },
-    {
-     "h": "05:43",
-     "jogo": "LAZ x BOL",
-     "odd": 3.36
-    },
-    {
-     "h": "05:45",
-     "jogo": "NAP x VEN",
-     "odd": 2.75
-    }
-   ],
-   "gatilho": "time BOL",
-   "alvo": {
-    "h": "05:41",
-    "jogo": "TOR x MON",
-    "odd": 3.35,
-    "unidades": 1,
-    "desde": 1796719117337
-   },
-   "iniciadoEm": 1796719117337
-  },
+  "ciclo": null,
   "cooldown": {
    "mnd": 1796398536492,
    "lat": 1795613616549,
    "eng": 1796145239239,
    "spa": 1795598948455,
-   "ita": 1796222912923,
+   "ita": 1796719348047,
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
    "tipo": "time",
    "chave": "BOL",
    "n": 11,
-   "start": 1
+   "start": 5
   },
   "dias": {
    "2026-11-20": 4.3,
@@ -1647,7 +1623,8 @@
    "2026-11-25": 10.3,
    "2026-12-01": -4.3,
    "2026-12-02": -7,
-   "2026-12-04": 3.7
+   "2026-12-04": 3.7,
+   "2026-12-08": 2.4
   },
   "_obs": {
    "cam": {
