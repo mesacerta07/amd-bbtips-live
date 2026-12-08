@@ -5242,9 +5242,7 @@
     "detalhe": "mnd · green OBSERVADO no papel (gatilho coluna :46) — liga REARMADA"
    }
   ],
-  "consumidas": {
-   "ame": 1796761973441
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "cam": 1796256470061,
@@ -5281,13 +5279,19 @@
   "_obs": {}
  },
  "o25b": {
-  "saldo": -12.9,
-  "ciclos": 24,
+  "saldo": -19.9,
+  "ciclos": 25,
   "greens": 15,
-  "redsCiclo": 4,
+  "redsCiclo": 5,
   "aborts": 0,
   "descartes": 5,
   "historico": [
+   {
+    "quando": "2026-12-08T20:32:53.473Z",
+    "resultado": "RED_CICLO",
+    "unidades": -7,
+    "detalhe": "ame · ciclo perdido (3 tiros) · gatilho: coluna :28"
+   },
    {
     "quando": "2026-12-08T17:17:53.158Z",
     "resultado": "GREEN",
@@ -5433,52 +5437,10 @@
     "detalhe": "cam · ciclo perdido (3 tiros) · gatilho: placar 0-0"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "ame",
-   "degrau": 2,
-   "apostado": 3,
-   "plano": [
-    {
-     "h": "17:25",
-     "jogo": "Sao Paulo x La Boca",
-     "odd": 2
-    },
-    {
-     "h": "17:28",
-     "jogo": "Itaquera x Rio de Janeiro",
-     "odd": 2.18
-    },
-    {
-     "h": "17:31",
-     "jogo": "Montevideo x Guayaquil",
-     "odd": 2.45
-    }
-   ],
-   "gatilho": "coluna :28",
-   "alvo": {
-    "h": "17:31",
-    "jogo": "Montevideo x Guayaquil",
-    "odd": 2.45,
-    "unidades": 4,
-    "desde": 1796761814864
-   },
-   "iniciadoEm": 1796761255528,
-   "tiros": [
-    {
-     "h": "17:25",
-     "jogo": "Sao Paulo x La Boca",
-     "odd": 2,
-     "unidades": 1
-    },
-    {
-     "h": "17:28",
-     "jogo": "Itaquera x Rio de Janeiro",
-     "odd": 2.18,
-     "unidades": 2
-    }
-   ]
+  "consumidas": {
+   "ame": 1796761973470
   },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470074,
    "eng": 1796492254738,
@@ -5487,7 +5449,7 @@
    "lat": 1795151235764,
    "bra": 1796139574745,
    "mnd": 1795337015063,
-   "ame": 1796750273155,
+   "ame": 1796761973470,
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
@@ -5506,7 +5468,7 @@
    "2026-12-01": 0.9,
    "2026-12-02": 1.1,
    "2026-12-05": 0.9,
-   "2026-12-08": 1.1
+   "2026-12-08": -5.9
   },
   "_obs": {
    "ame": {
