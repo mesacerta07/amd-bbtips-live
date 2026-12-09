@@ -109,7 +109,7 @@
     "janela": 40,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796829614004
+    "ts": 1796829971312
    }
   },
   {
@@ -175,13 +175,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "ame",
+    "liga": "cam",
     "mercado": "5+ Gols",
     "modo": "janela",
-    "janela": 240,
+    "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796829970886
+    "ts": 1796830140562
    }
   },
   {
@@ -229,13 +229,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "cam",
+    "liga": "ame",
     "mercado": "5+ Gols",
     "modo": "janela",
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796829882389
+    "ts": 1796830137339
    }
   },
   {
