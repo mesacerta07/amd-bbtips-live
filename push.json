@@ -177,11 +177,11 @@
     "gd": true,
     "liga": "cop",
     "mercado": "5+ Gols",
-    "modo": "acum",
+    "modo": "janela",
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1796859929593
+    "ts": 1796859934826
    }
   },
   {
