@@ -1609,9 +1609,9 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":37",
-   "n": 20,
+   "tipo": "time",
+   "chave": "CRO",
+   "n": 10,
    "start": 1
   },
   "dias": {
@@ -5444,9 +5444,7 @@
     "detalhe": "cam · ciclo perdido (3 tiros) · gatilho: placar 0-0"
    }
   ],
-  "consumidas": {
-   "ame": 1796863310809
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "cam": 1796256470074,
@@ -7785,7 +7783,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cop",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "06:57",
+     "jogo": "Belgium x Switzerland",
+     "odd": 2.19
+    },
+    {
+     "h": "07:00",
+     "jogo": "Wales x Portugal",
+     "odd": 2.05
+    },
+    {
+     "h": "07:03",
+     "jogo": "Mexico x USA",
+     "odd": 1.85
+    }
+   ],
+   "gatilho": "time Belgium",
+   "alvo": {
+    "h": "06:57",
+    "jogo": "Belgium x Switzerland",
+    "odd": 2.19,
+    "unidades": 1,
+    "desde": 1796896360603
+   },
+   "iniciadoEm": 1796896360603
+  },
   "cooldown": {
    "lat": 1795590067651,
    "eng": 1795600540122,
@@ -7798,9 +7826,9 @@
    "ita": 1795608751021
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":09",
-   "n": 14,
+   "tipo": "time",
+   "chave": "Belgium",
+   "n": 15,
    "start": 1
   },
   "dias": {
