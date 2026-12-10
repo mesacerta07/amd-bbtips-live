@@ -1609,10 +1609,10 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "3.35",
-   "n": 11,
-   "start": 1
+   "tipo": "coluna",
+   "chave": ":37",
+   "n": 20,
+   "start": 3
   },
   "dias": {
    "2026-11-20": 4.3,
@@ -5243,7 +5243,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "ame",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "21:34",
+     "jogo": "Belo Horizonte x La Plata",
+     "odd": 2.2
+    },
+    {
+     "h": "21:37",
+     "jogo": "Avellaneda x Bogota",
+     "odd": 2.11
+    },
+    {
+     "h": "21:40",
+     "jogo": "Rio de Janeiro x Buenos Aires",
+     "odd": 2.13
+    }
+   ],
+   "gatilho": "coluna :34",
+   "alvo": {
+    "h": "21:34",
+    "jogo": "Belo Horizonte x La Plata",
+    "odd": 2.2,
+    "unidades": 1,
+    "desde": 1796862590705
+   },
+   "iniciadoEm": 1796862590705
+  },
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5257,8 +5287,8 @@
   },
   "_gatilhoAtual": {
    "tipo": "coluna",
-   "chave": ":28",
-   "n": 17,
+   "chave": ":34",
+   "n": 21,
    "start": 1
   },
   "dias": {
@@ -5437,9 +5467,7 @@
     "detalhe": "cam · ciclo perdido (3 tiros) · gatilho: placar 0-0"
    }
   ],
-  "consumidas": {
-   "ame": 1796761973470
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "cam": 1796256470074,
@@ -5454,8 +5482,8 @@
   },
   "_gatilhoAtual": {
    "tipo": "coluna",
-   "chave": ":28",
-   "n": 17,
+   "chave": ":31",
+   "n": 21,
    "start": 1
   },
   "dias": {
