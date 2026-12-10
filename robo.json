@@ -5488,13 +5488,19 @@
   }
  },
  "ambas": {
-  "saldo": -40.6,
-  "ciclos": 381,
-  "greens": 163,
+  "saldo": -40.2,
+  "ciclos": 382,
+  "greens": 164,
   "redsCiclo": 23,
   "aborts": 0,
   "descartes": 195,
   "historico": [
+   {
+    "quando": "2026-12-10T10:04:29.584Z",
+    "resultado": "GREEN",
+    "unidades": 0.4,
+    "detalhe": "cop · Mexico x USA @1.85 (tiro 3) · gatilho: time Belgium"
+   },
    {
     "quando": "2026-12-08T17:10:47.154Z",
     "resultado": "GREEN",
@@ -7782,52 +7788,10 @@
     "detalhe": "cam · alvo sem fechamento em 15min antes da 1a aposta"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "cop",
-   "degrau": 2,
-   "apostado": 3,
-   "plano": [
-    {
-     "h": "06:57",
-     "jogo": "Belgium x Switzerland",
-     "odd": 2.19
-    },
-    {
-     "h": "07:00",
-     "jogo": "Wales x Portugal",
-     "odd": 2.05
-    },
-    {
-     "h": "07:03",
-     "jogo": "Mexico x USA",
-     "odd": 1.85
-    }
-   ],
-   "gatilho": "time Belgium",
-   "alvo": {
-    "h": "07:03",
-    "jogo": "Mexico x USA",
-    "odd": 1.85,
-    "unidades": 4,
-    "desde": 1796896904222
-   },
-   "iniciadoEm": 1796896360603,
-   "tiros": [
-    {
-     "h": "06:57",
-     "jogo": "Belgium x Switzerland",
-     "odd": 2.19,
-     "unidades": 1
-    },
-    {
-     "h": "07:00",
-     "jogo": "Wales x Portugal",
-     "odd": 2.05,
-     "unidades": 2
-    }
-   ]
+  "consumidas": {
+   "cop": 1796897069567
   },
+  "ciclo": null,
   "cooldown": {
    "lat": 1795590067651,
    "eng": 1795600540122,
@@ -7835,7 +7799,7 @@
    "bra": 1795611272062,
    "mnd": 1795615533128,
    "cam": 1796749847142,
-   "cop": 1796298213848,
+   "cop": 1796897069567,
    "ame": 1795616108806,
    "ita": 1795608751021
   },
@@ -7854,7 +7818,8 @@
    "2026-11-25": -12.2,
    "2026-12-03": 0.8,
    "2026-12-06": 1,
-   "2026-12-08": 1
+   "2026-12-08": 1,
+   "2026-12-10": 0.4
   },
   "_obs": {}
  }
