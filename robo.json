@@ -1634,13 +1634,19 @@
   }
  },
  "o25": {
-  "saldo": -10.7,
-  "ciclos": 108902,
-  "greens": 299,
+  "saldo": -9.2,
+  "ciclos": 108903,
+  "greens": 300,
   "redsCiclo": 42,
   "aborts": 0,
   "descartes": 108561,
   "historico": [
+   {
+    "quando": "2026-12-10T00:41:50.792Z",
+    "resultado": "GREEN",
+    "unidades": 1.5,
+    "detalhe": "ame · Rio de Janeiro x Buenos Aires @2.13 (tiro 3) · gatilho: coluna :34"
+   },
    {
     "quando": "2026-12-08T20:32:53.451Z",
     "resultado": "RED_CICLO",
@@ -5234,60 +5240,12 @@
     "resultado": "GREEN_OBS",
     "unidades": 0,
     "detalhe": "bra · green OBSERVADO no papel (gatilho odd 1.91) — liga REARMADA"
-   },
-   {
-    "quando": "2026-11-25T14:35:11.975Z",
-    "resultado": "GREEN_OBS",
-    "unidades": 0,
-    "detalhe": "mnd · green OBSERVADO no papel (gatilho coluna :46) — liga REARMADA"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "ame",
-   "degrau": 2,
-   "apostado": 3,
-   "plano": [
-    {
-     "h": "21:34",
-     "jogo": "Belo Horizonte x La Plata",
-     "odd": 2.2
-    },
-    {
-     "h": "21:37",
-     "jogo": "Avellaneda x Bogota",
-     "odd": 2.11
-    },
-    {
-     "h": "21:40",
-     "jogo": "Rio de Janeiro x Buenos Aires",
-     "odd": 2.13
-    }
-   ],
-   "gatilho": "coluna :34",
-   "alvo": {
-    "h": "21:40",
-    "jogo": "Rio de Janeiro x Buenos Aires",
-    "odd": 2.13,
-    "unidades": 4,
-    "desde": 1796863115373
-   },
-   "iniciadoEm": 1796862590705,
-   "tiros": [
-    {
-     "h": "21:34",
-     "jogo": "Belo Horizonte x La Plata",
-     "odd": 2.2,
-     "unidades": 1
-    },
-    {
-     "h": "21:37",
-     "jogo": "Avellaneda x Bogota",
-     "odd": 2.11,
-     "unidades": 2
-    }
-   ]
+  "consumidas": {
+   "ame": 1796863310781
   },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5296,7 +5254,7 @@
    "lat": 1795590752470,
    "bra": 1796139574725,
    "mnd": 1795618054726,
-   "ame": 1796761973441,
+   "ame": 1796863310781,
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
@@ -5318,18 +5276,25 @@
    "2026-12-01": 0.9,
    "2026-12-02": 1.1,
    "2026-12-05": 0.9,
-   "2026-12-08": -5.9
+   "2026-12-08": -5.9,
+   "2026-12-09": 1.5
   },
   "_obs": {}
  },
  "o25b": {
-  "saldo": -19.9,
-  "ciclos": 25,
-  "greens": 15,
+  "saldo": -18.4,
+  "ciclos": 26,
+  "greens": 16,
   "redsCiclo": 5,
   "aborts": 0,
   "descartes": 5,
   "historico": [
+   {
+    "quando": "2026-12-10T00:41:50.811Z",
+    "resultado": "GREEN",
+    "unidades": 1.5,
+    "detalhe": "ame · Rio de Janeiro x Buenos Aires @2.13 (tiro 3) · gatilho: coluna :34"
+   },
    {
     "quando": "2026-12-08T20:32:53.473Z",
     "resultado": "RED_CICLO",
@@ -5481,46 +5446,10 @@
     "detalhe": "cam · ciclo perdido (3 tiros) · gatilho: placar 0-0"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "ame",
-   "degrau": 1,
-   "apostado": 1,
-   "plano": [
-    {
-     "h": "21:34",
-     "jogo": "Belo Horizonte x La Plata",
-     "odd": 2.2
-    },
-    {
-     "h": "21:37",
-     "jogo": "Avellaneda x Bogota",
-     "odd": 2.11
-    },
-    {
-     "h": "21:40",
-     "jogo": "Rio de Janeiro x Buenos Aires",
-     "odd": 2.13
-    }
-   ],
-   "gatilho": "coluna :34",
-   "alvo": {
-    "h": "21:37",
-    "jogo": "Avellaneda x Bogota",
-    "odd": 2.11,
-    "unidades": 2,
-    "desde": 1796862934310
-   },
-   "iniciadoEm": 1796862590739,
-   "tiros": [
-    {
-     "h": "21:34",
-     "jogo": "Belo Horizonte x La Plata",
-     "odd": 2.2,
-     "unidades": 1
-    }
-   ]
+  "consumidas": {
+   "ame": 1796863310809
   },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470074,
    "eng": 1796492254738,
@@ -5529,7 +5458,7 @@
    "lat": 1795151235764,
    "bra": 1796139574745,
    "mnd": 1795337015063,
-   "ame": 1796761973470,
+   "ame": 1796863310809,
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
@@ -5548,7 +5477,8 @@
    "2026-12-01": 0.9,
    "2026-12-02": 1.1,
    "2026-12-05": 0.9,
-   "2026-12-08": -5.9
+   "2026-12-08": -5.9,
+   "2026-12-09": 1.5
   },
   "_obs": {
    "ame": {
