@@ -1609,9 +1609,9 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":58",
-   "n": 11,
+   "tipo": "seq",
+   "chave": "GRGGR",
+   "n": 10,
    "start": 1
   },
   "dias": {
@@ -7800,9 +7800,7 @@
     "detalhe": "cam · alvo sem fechamento em 15min antes da 1a aposta"
    }
   ],
-  "consumidas": {
-   "cam": 1797041067040
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "lat": 1795590067651,
