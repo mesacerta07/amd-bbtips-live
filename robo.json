@@ -1607,14 +1607,9 @@
   "consumidas": {},
   "ciclo": {
    "liga": "lat",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 1,
+   "apostado": 1,
    "plano": [
-    {
-     "h": "08:02",
-     "jogo": "OLI x PAR",
-     "odd": 3.36
-    },
     {
      "h": "08:05",
      "jogo": "IND x ATL",
@@ -1624,17 +1619,30 @@
      "h": "08:08",
      "jogo": "RAC x VAL",
      "odd": 3.37
+    },
+    {
+     "h": "08:11",
+     "jogo": "RIV x COL",
+     "odd": 3.25
     }
    ],
    "gatilho": "time ATL",
    "alvo": {
-    "h": "08:02",
-    "jogo": "OLI x PAR",
-    "odd": 3.36,
-    "unidades": 1,
-    "desde": 1797072341430
+    "h": "08:08",
+    "jogo": "RAC x VAL",
+    "odd": 3.37,
+    "unidades": 2,
+    "desde": 1797073599939
    },
-   "iniciadoEm": 1797072341430
+   "iniciadoEm": 1797073249756,
+   "tiros": [
+    {
+     "h": "08:05",
+     "jogo": "IND x ATL",
+     "odd": 3.36,
+     "unidades": 1
+    }
+   ]
   },
   "cooldown": {
    "mnd": 1796398536492,
