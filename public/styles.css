@@ -854,3 +854,7 @@ td.num{font-family:var(--mono)}
 .cm-float #macd{height:48px;margin-top:2px;flex:0 0 auto}
 .cm-float .tip{min-height:20px;padding:2px 8px;gap:4px 10px;font-size:10px;flex:0 0 auto}
 .cm-float .infobar,.cm-float #acumBar{flex:0 0 auto}
+.gf-btn.on{border-color:#32a4ff;color:#fff;background:rgba(50,164,255,.25)}
+.gf-janela.gf-dock{border-radius:0;box-shadow:0 -6px 24px rgba(0,0,0,.6)}
+.gf-janela.gf-dock .gf-bar{cursor:default}
+.gf-janela.gf-dock .gf-grip{display:none}

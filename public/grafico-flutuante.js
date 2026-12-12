@@ -7,13 +7,50 @@
   'use strict';
   var LS = 'amd_grafico_flutuante', LS_POS = 'amd_grafico_pos';
   var alvo = null, lugar = null, janela = null, obs = null, t = null;
+  /* Encaixe: 'livre' (janela solta), 'baixo' (faixa no rodape) ou 'lado'
+     (coluna na direita). Encaixado, o site ganha uma margem do mesmo tamanho,
+     entao a grade continua visivel e rola normalmente ao lado do grafico. */
+  var LS_DOCK = 'amd_grafico_dock', LS_DOCK_TAM = 'amd_grafico_dock_tam';
+  var dock = 'livre', dockTam = {};
+  try { dock = localStorage.getItem(LS_DOCK) || 'livre'; dockTam = JSON.parse(localStorage.getItem(LS_DOCK_TAM) || '{}') || {}; } catch (e) {}
+
+  function limpaMargem() { document.body.style.paddingBottom = ''; document.body.style.paddingRight = ''; }
+  function aplicaDock() {
+    if (!janela) return;
+    limpaMargem();
+    janela.classList.toggle('gf-dock', dock !== 'livre');
+    janela.querySelectorAll('[data-dock]').forEach(function (b) { b.classList.toggle('on', b.dataset.dock === dock); });
+    var W = window.innerWidth, H = window.innerHeight;
+    if (dock === 'baixo') {
+      var h = Math.round(Math.min(Math.max(220, dockTam.baixo || H * 0.42), H - 140));
+      janela.style.left = '0px'; janela.style.top = (H - h) + 'px';
+      janela.style.width = W + 'px'; janela.style.height = h + 'px';
+      document.body.style.paddingBottom = h + 'px';
+    } else if (dock === 'lado') {
+      var w = Math.round(Math.min(Math.max(380, dockTam.lado || W * 0.42), W - 320));
+      janela.style.left = (W - w) + 'px'; janela.style.top = '0px';
+      janela.style.width = w + 'px'; janela.style.height = H + 'px';
+      document.body.style.paddingRight = w + 'px';
+    } else {
+      var pos = null; try { pos = JSON.parse(localStorage.getItem(LS_POS) || 'null'); } catch (e) {}
+      var p = limita(pos ? pos.x : 40, pos ? pos.y : 50, pos ? pos.w : Math.min(1300, W - 80), pos ? pos.h : Math.min(720, H - 100));
+      janela.style.left = p.x + 'px'; janela.style.top = p.y + 'px';
+      janela.style.width = p.w + 'px'; janela.style.height = p.h + 'px';
+    }
+    redesenha();
+  }
+  function mudaDock(novo) {
+    dock = novo;
+    try { localStorage.setItem(LS_DOCK, dock); } catch (e) {}
+    aplicaDock();
+  }
 
   function redesenha() {
     clearTimeout(t);
     t = setTimeout(function () { try { if (typeof window.renderChart === 'function') window.renderChart(); } catch (e) {} }, 120);
   }
   function salva() {
-    if (!janela) return;
+    if (!janela || dock !== 'livre') return;
     try {
       localStorage.setItem(LS_POS, JSON.stringify({ x: parseInt(janela.style.left, 10), y: parseInt(janela.style.top, 10),
         w: janela.offsetWidth, h: janela.offsetHeight }));
@@ -41,13 +78,22 @@
     janela.innerHTML = '<div class="gf-bar"><span class="gf-sel">📈 <select class="gf-liga" title="Liga"></select><select class="gf-merc" title="Mercado"></select></span><span class="gf-acoes">' +
       '<button type="button" class="gf-btn" data-t="-" title="Diminuir janela">－ menor</button>' +
       '<button type="button" class="gf-btn" data-t="+" title="Aumentar janela">＋ maior</button>' +
-      '<button type="button" class="gf-btn" data-t="max" title="Ocupar quase a tela toda">⛶ tela</button>' +
+      '<button type="button" class="gf-btn" data-dock="baixo" title="Grafico embaixo, grade em cima">▁ embaixo</button>' +
+      '<button type="button" class="gf-btn" data-dock="lado" title="Grafico na direita, grade na esquerda">▕ lado</button>' +
+      '<button type="button" class="gf-btn" data-dock="livre" title="Janela solta para arrastar">⧉ solta</button>' +
       '<button type="button" class="gf-btn" data-t="fixar">⤓ fixar</button></span></div>' +
       '<div class="gf-corpo"></div><div class="gf-grip" title="Arraste para mudar o tamanho">◢</div>';
     janela.querySelectorAll('[data-t]').forEach(function (b) {
       b.addEventListener('click', function () {
         var t = b.dataset.t;
         if (t === 'fixar') return fixar();
+        if (dock !== 'livre') {
+          var f2 = t === '+' ? 1.15 : 1 / 1.15;
+          var atual = dock === 'baixo' ? janela.offsetHeight : janela.offsetWidth;
+          dockTam[dock] = Math.round(atual * f2);
+          try { localStorage.setItem(LS_DOCK_TAM, JSON.stringify(dockTam)); } catch (e) {}
+          return aplicaDock();
+        }
         var w = janela.offsetWidth, h = janela.offsetHeight, x = parseInt(janela.style.left, 10) || 0, y = parseInt(janela.style.top, 10) || 0;
         if (t === 'max') { w = window.innerWidth - 40; h = window.innerHeight - 40; x = 20; y = 20; }
         else { var f = t === '+' ? 1.15 : 1 / 1.15; w = Math.round(w * f); h = Math.round(h * f); }
@@ -56,16 +102,16 @@
         redesenha(); salva();
       });
     });
+    janela.querySelectorAll('[data-dock]').forEach(function (b) {
+      b.addEventListener('click', function () { mudaDock(b.dataset.dock); });
+    });
     grip();
     seletores();
     janela.querySelector('.gf-corpo').appendChild(alvo);
     document.body.appendChild(janela);
     alvo.classList.add('cm-float');
 
-    var pos = null; try { pos = JSON.parse(localStorage.getItem(LS_POS) || 'null'); } catch (e) {}
-    var p = limita(pos ? pos.x : 40, pos ? pos.y : 50, pos ? pos.w : Math.min(1300, window.innerWidth - 80), pos ? pos.h : Math.min(720, window.innerHeight - 100));
-    janela.style.left = p.x + 'px'; janela.style.top = p.y + 'px';
-    janela.style.width = p.w + 'px'; janela.style.height = p.h + 'px';
+    aplicaDock();
     arraste();
     if ('ResizeObserver' in window) { obs = new ResizeObserver(function () { redesenha(); salva(); }); obs.observe(janela); }
     try { localStorage.setItem(LS, '1'); } catch (e) {}
@@ -76,6 +122,7 @@
   function fixar() {
     if (!janela || !alvo || !lugar) return;
     if (obs) { obs.disconnect(); obs = null; }
+    limpaMargem();
     alvo.classList.remove('cm-float');
     lugar.parentNode.insertBefore(alvo, lugar);
     lugar.remove(); janela.remove();
@@ -90,6 +137,7 @@
   function grip() {
     var g = janela.querySelector('.gf-grip'), ini = null;
     var down = function (e) {
+      if (dock !== 'livre') return;
       var q = e.touches ? e.touches[0] : e;
       ini = { x: q.clientX, y: q.clientY, w: janela.offsetWidth, h: janela.offsetHeight }; e.preventDefault(); e.stopPropagation();
     };
@@ -142,7 +190,8 @@
   function arraste() {
     var bar = janela.querySelector('.gf-bar'), ini = null;
     var down = function (e) {
-      if (e.target.closest && e.target.closest('button')) return;
+      if (e.target.closest && e.target.closest('button, select')) return;
+      if (dock !== 'livre') return;
       var q = e.touches ? e.touches[0] : e, r = janela.getBoundingClientRect();
       ini = { dx: q.clientX - r.left, dy: q.clientY - r.top }; e.preventDefault();
     };
@@ -175,6 +224,7 @@
 
   window.addEventListener('resize', function () {
     if (!janela) return;
+    if (dock !== 'livre') return aplicaDock();
     var p = limita(parseInt(janela.style.left, 10) || 0, parseInt(janela.style.top, 10) || 0, janela.offsetWidth, janela.offsetHeight);
     janela.style.left = p.x + 'px'; janela.style.top = p.y + 'px';
   });
