@@ -1,12 +1,18 @@
 {
  "o35": {
-  "saldo": 68.3,
-  "ciclos": 266,
-  "greens": 103,
+  "saldo": 72,
+  "ciclos": 267,
+  "greens": 104,
   "redsCiclo": 42,
   "aborts": 0,
   "descartes": 121,
   "historico": [
+   {
+    "quando": "2026-12-12T11:09:43.025Z",
+    "resultado": "GREEN",
+    "unidades": 3.7,
+    "detalhe": "lat · RAC x VAL @3.37 (tiro 2) · gatilho: time ATL"
+   },
    {
     "quando": "2026-12-12T11:00:48.795Z",
     "resultado": "DESCARTADO",
@@ -1604,49 +1610,13 @@
     "detalhe": "mnd · POL x ENG @3.07 (tiro 2) · gatilho: placar 1-0 / 0-1"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "lat",
-   "degrau": 1,
-   "apostado": 1,
-   "plano": [
-    {
-     "h": "08:05",
-     "jogo": "IND x ATL",
-     "odd": 3.36
-    },
-    {
-     "h": "08:08",
-     "jogo": "RAC x VAL",
-     "odd": 3.37
-    },
-    {
-     "h": "08:11",
-     "jogo": "RIV x COL",
-     "odd": 3.25
-    }
-   ],
-   "gatilho": "time ATL",
-   "alvo": {
-    "h": "08:08",
-    "jogo": "RAC x VAL",
-    "odd": 3.37,
-    "unidades": 2,
-    "desde": 1797073599939
-   },
-   "iniciadoEm": 1797073249756,
-   "tiros": [
-    {
-     "h": "08:05",
-     "jogo": "IND x ATL",
-     "odd": 3.36,
-     "unidades": 1
-    }
-   ]
+  "consumidas": {
+   "lat": 1797073783014
   },
+  "ciclo": null,
   "cooldown": {
    "mnd": 1796398536492,
-   "lat": 1795613616549,
+   "lat": 1797073783014,
    "eng": 1796145239239,
    "spa": 1795598948455,
    "ita": 1796719348047,
@@ -1669,7 +1639,7 @@
    "2026-12-02": -7,
    "2026-12-04": 3.7,
    "2026-12-08": 2.4,
-   "2026-12-12": 0
+   "2026-12-12": 3.7
   },
   "_obs": {
    "cam": {
