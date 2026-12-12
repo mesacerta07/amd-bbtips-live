@@ -5489,12 +5489,18 @@
  },
  "ambas": {
   "saldo": -40.2,
-  "ciclos": 382,
+  "ciclos": 383,
   "greens": 164,
   "redsCiclo": 23,
   "aborts": 0,
-  "descartes": 195,
+  "descartes": 196,
   "historico": [
+   {
+    "quando": "2026-12-12T01:52:36.404Z",
+    "resultado": "DESCARTADO",
+    "unidades": 0,
+    "detalhe": "cam · alvo sem fechamento em 15min antes da 1a aposta"
+   },
    {
     "quando": "2026-12-10T10:04:29.584Z",
     "resultado": "GREEN",
@@ -7835,7 +7841,7 @@
    "tipo": "odd",
    "chave": "2.07",
    "n": 17,
-   "start": 7
+   "start": 5
   },
   "dias": {
    "2026-11-20": 0,
@@ -7847,7 +7853,8 @@
    "2026-12-03": 0.8,
    "2026-12-06": 1,
    "2026-12-08": 1,
-   "2026-12-10": 0.4
+   "2026-12-10": 0.4,
+   "2026-12-11": 0
   },
   "_obs": {}
  }
