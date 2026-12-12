@@ -7801,11 +7801,6 @@
    "apostado": 0,
    "plano": [
     {
-     "h": "23:00",
-     "jogo": "Paris x Dortmund",
-     "odd": 1.99
-    },
-    {
      "h": "23:03",
      "jogo": "Turin x Amsterdam",
      "odd": 2.07
@@ -7814,17 +7809,22 @@
      "h": "23:06",
      "jogo": "Madrid x Rome",
      "odd": 1.92
+    },
+    {
+     "h": "23:09",
+     "jogo": "Munich x Dortmund",
+     "odd": 2.05
     }
    ],
    "gatilho": "odd 2.07",
    "alvo": {
-    "h": "23:00",
-    "jogo": "Paris x Dortmund",
-    "odd": 1.99,
+    "h": "23:03",
+    "jogo": "Turin x Amsterdam",
+    "odd": 2.07,
     "unidades": 1,
-    "desde": 1797039454929
+    "desde": 1797040721231
    },
-   "iniciadoEm": 1797039454929
+   "iniciadoEm": 1797040721231
   },
   "cooldown": {
    "lat": 1795590067651,
@@ -7841,7 +7841,7 @@
    "tipo": "odd",
    "chave": "2.07",
    "n": 17,
-   "start": 5
+   "start": 1
   },
   "dias": {
    "2026-11-20": 0,
