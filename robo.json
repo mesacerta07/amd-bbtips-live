@@ -1599,7 +1599,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "lat",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "08:02",
+     "jogo": "OLI x PAR",
+     "odd": 3.36
+    },
+    {
+     "h": "08:05",
+     "jogo": "IND x ATL",
+     "odd": 3.36
+    },
+    {
+     "h": "08:08",
+     "jogo": "RAC x VAL",
+     "odd": 3.37
+    }
+   ],
+   "gatilho": "time ATL",
+   "alvo": {
+    "h": "08:02",
+    "jogo": "OLI x PAR",
+    "odd": 3.36,
+    "unidades": 1,
+    "desde": 1797072341430
+   },
+   "iniciadoEm": 1797072341430
+  },
   "cooldown": {
    "mnd": 1796398536492,
    "lat": 1795613616549,
@@ -1609,10 +1639,10 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "seq",
-   "chave": "GRGGR",
-   "n": 10,
-   "start": 1
+   "tipo": "time",
+   "chave": "ATL",
+   "n": 11,
+   "start": 5
   },
   "dias": {
    "2026-11-20": 4.3,
@@ -7814,9 +7844,9 @@
    "ita": 1795608751021
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "2.07",
-   "n": 17,
+   "tipo": "time",
+   "chave": "Rome",
+   "n": 18,
    "start": 1
   },
   "dias": {
