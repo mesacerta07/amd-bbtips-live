@@ -63,7 +63,7 @@
     alvo.classList.add('cm-float');
 
     var pos = null; try { pos = JSON.parse(localStorage.getItem(LS_POS) || 'null'); } catch (e) {}
-    var p = limita(pos ? pos.x : 60, pos ? pos.y : 70, pos ? pos.w : Math.min(980, window.innerWidth - 120), pos ? pos.h : 560);
+    var p = limita(pos ? pos.x : 40, pos ? pos.y : 50, pos ? pos.w : Math.min(1300, window.innerWidth - 80), pos ? pos.h : Math.min(720, window.innerHeight - 100));
     janela.style.left = p.x + 'px'; janela.style.top = p.y + 'px';
     janela.style.width = p.w + 'px'; janela.style.height = p.h + 'px';
     arraste();
