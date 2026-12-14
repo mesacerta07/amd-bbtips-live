@@ -316,6 +316,16 @@
    "keys": {
     "auth": "6S5LNMIi4i_UAI36_Mos1A",
     "p256dh": "BBNKpPvENS_NPz7-ODGPbXF-sLNDUlz6EVfw7JHebSOhJlqRnv0jbQK8gkOixIZ6kVvtiPBkFE-srU-i4J-vr4c"
+   },
+   "prefs": {
+    "gd": true,
+    "liga": "ame",
+    "mercado": "5+ Gols",
+    "modo": "janela",
+    "janela": 240,
+    "mm1": 9,
+    "mm2": 21,
+    "ts": 1797279029431
    }
   }
  ]
