@@ -15,19 +15,19 @@
   "expira": 1797612660000,
   "usos": 0,
   "primeiroUso": 1795144176058,
-  "visto": 1797272627681,
-  "ultimoUso": 1797272627681,
-  "tempoUso": 198608368
+  "visto": 1797288974130,
+  "ultimoUso": 1797288974130,
+  "tempoUso": 199685535
  },
  "AMD-01C9307D6EB94DF3D387BD65": {
   "nome": "gleyson",
   "criado": 1795149908931,
   "expira": 1797741900000,
   "usos": 2,
-  "ultimoUso": 1797274684117,
+  "ultimoUso": 1797286057457,
   "primeiroUso": 1795387684725,
-  "visto": 1797274684117,
-  "tempoUso": 201485160
+  "visto": 1797286057457,
+  "tempoUso": 206280389
  },
  "AMD-01C92813699FEABFE073E334": {
   "nome": "",
@@ -65,12 +65,6 @@
   "ultimoUso": 1797135515532,
   "tempoUso": 488482
  },
- "AMD-01C910ACBB1997134F0D0D4A": {
-  "nome": "fabiano",
-  "criado": 1795957216713,
-  "expira": 1797253200000,
-  "usos": 0
- },
  "AMD-01C910AC054F8582E1160FD5": {
   "nome": "Marcos",
   "criado": 1795957230158,
@@ -92,30 +86,30 @@
   "criado": 1796415702782,
   "expira": 1799007660000,
   "usos": 5,
-  "ultimoUso": 1797264539759,
+  "ultimoUso": 1797289086823,
   "primeiroUso": 1796415766976,
-  "visto": 1797264539759,
-  "tempoUso": 58013456
+  "visto": 1797289086823,
+  "tempoUso": 67105248
  },
  "AMD-01C9834726F07E258A88781E": {
   "nome": "ana paula",
   "criado": 1796421564555,
   "expira": 1799013540000,
-  "usos": 3,
-  "ultimoUso": 1797274726100,
+  "usos": 4,
+  "ultimoUso": 1797282431482,
   "primeiroUso": 1796512555134,
-  "visto": 1797274726100,
-  "tempoUso": 14634764
+  "visto": 1797282431482,
+  "tempoUso": 18608474
  },
  "AMD-01C98C3D702476DD6C9F2DF2": {
   "nome": "Everton",
   "criado": 1796559217138,
   "expira": 1799151180000,
-  "usos": 17,
+  "usos": 19,
   "primeiroUso": 1796628561761,
-  "visto": 1797259743038,
-  "ultimoUso": 1797259743038,
-  "tempoUso": 22480926
+  "visto": 1797287641899,
+  "ultimoUso": 1797287641899,
+  "tempoUso": 22617975
  },
  "AMD-01C99896735657D646EDA3EE": {
   "nome": "KADU",
@@ -123,14 +117,18 @@
   "expira": 1799340840000,
   "usos": 2,
   "primeiroUso": 1797108105501,
-  "visto": 1797271357563,
-  "ultimoUso": 1797271357563,
-  "tempoUso": 34307508
+  "visto": 1797280031212,
+  "ultimoUso": 1797280031212,
+  "tempoUso": 34339333
  },
  "AMD-01C9BAD2E0D13B609C120383": {
   "nome": "fabiano2",
   "criado": 1797274726560,
   "expira": 1799866680000,
-  "usos": 0
+  "usos": 1,
+  "ultimoUso": 1797279942308,
+  "primeiroUso": 1797275282133,
+  "visto": 1797279942308,
+  "tempoUso": 3784591
  }
 }
