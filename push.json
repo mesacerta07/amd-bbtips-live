@@ -309,6 +309,14 @@
     "mm2": 21,
     "ts": 1797260811322
    }
+  },
+  {
+   "endpoint": "https://updates.push.services.mozilla.com/wpush/v2/gAAAAABrIE0vI8X6CJSqCXIoNsMmP62GrD7Mm2OeADHk-l4tued-rsoOnD1_mv2qmbigxD4uH3OldXEuVGfyJKVXiIY7I7T0TwRmVY3JwH3FUxR3IfKll7CNA4vImf8tQhHJDLV8lhU8Mp28tUAH-bSBOn3uQUGZwEtEctV_gWQQ3FhSoajZwz4",
+   "expirationTime": null,
+   "keys": {
+    "auth": "6S5LNMIi4i_UAI36_Mos1A",
+    "p256dh": "BBNKpPvENS_NPz7-ODGPbXF-sLNDUlz6EVfw7JHebSOhJlqRnv0jbQK8gkOixIZ6kVvtiPBkFE-srU-i4J-vr4c"
+   }
   }
  ]
 }
