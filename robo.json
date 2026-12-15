@@ -1622,9 +1622,9 @@
   },
   "_gatilhoAtual": {
    "tipo": "time",
-   "chave": "ATL",
+   "chave": "PAU",
    "n": 11,
-   "start": 1
+   "start": 5
   },
   "dias": {
    "2026-11-20": 4.3,
@@ -5256,7 +5256,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "ita",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "05:19",
+     "jogo": "SAS x INT",
+     "odd": 1.8
+    },
+    {
+     "h": "05:21",
+     "jogo": "LAZ x ATA",
+     "odd": 1.93
+    },
+    {
+     "h": "05:23",
+     "jogo": "BOL x TOR",
+     "odd": 1.94
+    }
+   ],
+   "gatilho": "time LAZ",
+   "alvo": {
+    "h": "05:19",
+    "jogo": "SAS x INT",
+    "odd": 1.8,
+    "unidades": 1,
+    "desde": 1797322111363
+   },
+   "iniciadoEm": 1797322111363
+  },
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5269,10 +5299,10 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":34",
-   "n": 21,
-   "start": 1
+   "tipo": "time",
+   "chave": "LAZ",
+   "n": 14,
+   "start": 5
   },
   "dias": {
    "2026-11-19": -7,
@@ -5458,7 +5488,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "ita",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "05:19",
+     "jogo": "SAS x INT",
+     "odd": 1.8
+    },
+    {
+     "h": "05:21",
+     "jogo": "LAZ x ATA",
+     "odd": 1.93
+    },
+    {
+     "h": "05:23",
+     "jogo": "BOL x TOR",
+     "odd": 1.94
+    }
+   ],
+   "gatilho": "time LAZ",
+   "alvo": {
+    "h": "05:19",
+    "jogo": "SAS x INT",
+    "odd": 1.8,
+    "unidades": 1,
+    "desde": 1797322111404
+   },
+   "iniciadoEm": 1797322111404
+  },
   "cooldown": {
    "cam": 1796256470074,
    "eng": 1796492254738,
@@ -5471,10 +5531,10 @@
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":34",
-   "n": 21,
-   "start": 1
+   "tipo": "time",
+   "chave": "LAZ",
+   "n": 14,
+   "start": 5
   },
   "dias": {
    "2026-11-19": -7,
@@ -7827,9 +7887,9 @@
    "ita": 1795608751021
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "Rome",
-   "n": 18,
+   "tipo": "coluna",
+   "chave": ":57",
+   "n": 13,
    "start": 1
   },
   "dias": {
