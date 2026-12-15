@@ -176,12 +176,12 @@
    "prefs": {
     "gd": true,
     "liga": "ame",
-    "mercado": "Under 3.5",
+    "mercado": "Under 0.5",
     "modo": "janela",
-    "janela": 120,
+    "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797307267842
+    "ts": 1797307334638
    }
   },
   {
