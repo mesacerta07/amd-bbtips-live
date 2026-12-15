@@ -175,13 +175,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "cam",
-    "mercado": "Under 0.5",
+    "liga": "ame",
+    "mercado": "5+ Gols",
     "modo": "janela",
     "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797334040055
+    "ts": 1797334065448
    }
   },
   {
@@ -301,13 +301,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "cam",
+    "liga": "cop",
     "mercado": "Over 3.5",
     "modo": "janela",
     "janela": 120,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797334022231
+    "ts": 1797334041982
    }
   },
   {
