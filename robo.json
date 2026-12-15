@@ -5256,7 +5256,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "ita",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "07:05",
+     "jogo": "NAP x BOL",
+     "odd": 1.91
+    },
+    {
+     "h": "07:07",
+     "jogo": "SAS x PAR",
+     "odd": 1.95
+    },
+    {
+     "h": "07:09",
+     "jogo": "MIL x LAZ",
+     "odd": 1.92
+    }
+   ],
+   "gatilho": "odd 1.95",
+   "alvo": {
+    "h": "07:05",
+    "jogo": "NAP x BOL",
+    "odd": 1.91,
+    "unidades": 1,
+    "desde": 1797328149889
+   },
+   "iniciadoEm": 1797328149889
+  },
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5269,10 +5299,10 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "FUL",
-   "n": 16,
-   "start": 1
+   "tipo": "odd",
+   "chave": "1.95",
+   "n": 15,
+   "start": 8
   },
   "dias": {
    "2026-11-19": -7,
