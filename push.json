@@ -176,12 +176,12 @@
    "prefs": {
     "gd": true,
     "liga": "ame",
-    "mercado": "5+ Gols",
+    "mercado": "Over 3.5",
     "modo": "janela",
-    "janela": 240,
+    "janela": 480,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797307076620
+    "ts": 1797307087420
    }
   },
   {
