@@ -1647,13 +1647,19 @@
   }
  },
  "o25": {
-  "saldo": -9.2,
-  "ciclos": 108903,
-  "greens": 300,
+  "saldo": -8.4,
+  "ciclos": 108904,
+  "greens": 301,
   "redsCiclo": 42,
   "aborts": 0,
   "descartes": 108561,
   "historico": [
+   {
+    "quando": "2026-12-15T08:20:34.602Z",
+    "resultado": "GREEN",
+    "unidades": 0.8,
+    "detalhe": "ita · SAS x INT @1.8 (tiro 1) · gatilho: time LAZ"
+   },
    {
     "quando": "2026-12-10T00:41:50.792Z",
     "resultado": "GREEN",
@@ -5247,50 +5253,16 @@
     "resultado": "GREEN_OBS",
     "unidades": 0,
     "detalhe": "cam · green OBSERVADO no papel (gatilho odd 2.31) — liga REARMADA"
-   },
-   {
-    "quando": "2026-11-25T14:35:11.980Z",
-    "resultado": "GREEN_OBS",
-    "unidades": 0,
-    "detalhe": "bra · green OBSERVADO no papel (gatilho odd 1.91) — liga REARMADA"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "ita",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "05:19",
-     "jogo": "SAS x INT",
-     "odd": 1.8
-    },
-    {
-     "h": "05:21",
-     "jogo": "LAZ x ATA",
-     "odd": 1.93
-    },
-    {
-     "h": "05:23",
-     "jogo": "BOL x TOR",
-     "odd": 1.94
-    }
-   ],
-   "gatilho": "time LAZ",
-   "alvo": {
-    "h": "05:19",
-    "jogo": "SAS x INT",
-    "odd": 1.8,
-    "unidades": 1,
-    "desde": 1797322111363
-   },
-   "iniciadoEm": 1797322111363
+  "consumidas": {
+   "ita": 1797322834589
   },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
-   "ita": 1795595437825,
+   "ita": 1797322834589,
    "spa": 1795617869575,
    "lat": 1795590752470,
    "bra": 1796139574725,
@@ -5302,7 +5274,7 @@
    "tipo": "time",
    "chave": "LAZ",
    "n": 14,
-   "start": 5
+   "start": 3
   },
   "dias": {
    "2026-11-19": -7,
@@ -5318,7 +5290,8 @@
    "2026-12-02": 1.1,
    "2026-12-05": 0.9,
    "2026-12-08": -5.9,
-   "2026-12-09": 1.5
+   "2026-12-09": 1.5,
+   "2026-12-15": 0.8
   },
   "_obs": {}
  },
@@ -5534,7 +5507,7 @@
    "tipo": "time",
    "chave": "LAZ",
    "n": 14,
-   "start": 5
+   "start": 3
   },
   "dias": {
    "2026-11-19": -7,
