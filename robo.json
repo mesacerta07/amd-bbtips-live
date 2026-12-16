@@ -5296,12 +5296,18 @@
  },
  "o25b": {
   "saldo": -17.6,
-  "ciclos": 29,
+  "ciclos": 30,
   "greens": 17,
   "redsCiclo": 5,
   "aborts": 0,
-  "descartes": 7,
+  "descartes": 8,
   "historico": [
+   {
+    "quando": "2026-12-16T13:22:59.382Z",
+    "resultado": "DESCARTADO",
+    "unidades": 0,
+    "detalhe": "ita · alvo sem fechamento em 15min antes da 1a aposta"
+   },
    {
     "quando": "2026-12-16T12:20:05.649Z",
     "resultado": "DESCARTADO",
