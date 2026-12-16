@@ -35,9 +35,9 @@
   "expira": 1797612660000,
   "usos": 2,
   "primeiroUso": 1795187870336,
-  "visto": 1797445392085,
-  "ultimoUso": 1797445392085,
-  "tempoUso": 163039433
+  "visto": 1797445406232,
+  "ultimoUso": 1797445406232,
+  "tempoUso": 163053580
  },
  "AMD-01C9416D58D3FFEEA0B57344": {
   "nome": "mauro 3",
@@ -45,9 +45,9 @@
   "expira": 1798002060000,
   "usos": 0,
   "primeiroUso": 1797427367287,
-  "visto": 1797445390846,
-  "ultimoUso": 1797445390846,
-  "tempoUso": 18023559
+  "visto": 1797445405830,
+  "ultimoUso": 1797445405830,
+  "tempoUso": 18038543
  },
  "AMD-01C9416D5CE765358C8248BC": {
   "nome": "",
@@ -128,5 +128,11 @@
   "primeiroUso": 1797275282133,
   "visto": 1797432753702,
   "tempoUso": 3787365
+ },
+ "AMD-01C9C5EF69DA0B9AD3B7208F": {
+  "nome": "mauro 2",
+  "criado": 1797445406588,
+  "expira": 1800037380000,
+  "usos": 0
  }
 }
