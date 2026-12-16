@@ -24,10 +24,10 @@
   "criado": 1795149908931,
   "expira": 1797741900000,
   "usos": 2,
-  "ultimoUso": 1797286057457,
+  "ultimoUso": 1797436068719,
   "primeiroUso": 1795387684725,
-  "visto": 1797286057457,
-  "tempoUso": 206280389
+  "visto": 1797436068719,
+  "tempoUso": 210592597
  },
  "AMD-01C92813699FEABFE073E334": {
   "nome": "",
@@ -35,15 +35,19 @@
   "expira": 1797612660000,
   "usos": 2,
   "primeiroUso": 1795187870336,
-  "visto": 1797229638623,
-  "ultimoUso": 1797229638623,
-  "tempoUso": 145014908
+  "visto": 1797445392085,
+  "ultimoUso": 1797445392085,
+  "tempoUso": 163039433
  },
  "AMD-01C9416D58D3FFEEA0B57344": {
   "nome": "mauro 3",
   "criado": 1795410097932,
   "expira": 1798002060000,
-  "usos": 0
+  "usos": 0,
+  "primeiroUso": 1797427367287,
+  "visto": 1797445390846,
+  "ultimoUso": 1797445390846,
+  "tempoUso": 18023559
  },
  "AMD-01C9416D5CE765358C8248BC": {
   "nome": "",
@@ -75,12 +79,6 @@
   "ultimoUso": 1797206261397,
   "tempoUso": 80881653
  },
- "AMD-01C9169E54FB2B61F7EDC614": {
-  "nome": "igor",
-  "criado": 1796048576149,
-  "expira": 1797344520000,
-  "usos": 0
- },
  "AMD-01C982E588465CDDACA71B0C": {
   "nome": "MARCIO",
   "criado": 1796415702782,
@@ -95,11 +93,11 @@
   "nome": "ana paula",
   "criado": 1796421564555,
   "expira": 1799013540000,
-  "usos": 4,
-  "ultimoUso": 1797282431482,
+  "usos": 5,
+  "ultimoUso": 1797442037515,
   "primeiroUso": 1796512555134,
-  "visto": 1797282431482,
-  "tempoUso": 18608474
+  "visto": 1797442037515,
+  "tempoUso": 18891803
  },
  "AMD-01C98C3D702476DD6C9F2DF2": {
   "nome": "Everton",
@@ -115,20 +113,20 @@
   "nome": "KADU",
   "criado": 1796748895390,
   "expira": 1799340840000,
-  "usos": 2,
+  "usos": 3,
   "primeiroUso": 1797108105501,
-  "visto": 1797280031212,
-  "ultimoUso": 1797280031212,
-  "tempoUso": 34339333
+  "visto": 1797444910469,
+  "ultimoUso": 1797444910469,
+  "tempoUso": 40726392
  },
  "AMD-01C9BAD2E0D13B609C120383": {
   "nome": "fabiano2",
   "criado": 1797274726560,
   "expira": 1799866680000,
   "usos": 1,
-  "ultimoUso": 1797279942308,
+  "ultimoUso": 1797432753702,
   "primeiroUso": 1797275282133,
-  "visto": 1797279942308,
-  "tempoUso": 3784591
+  "visto": 1797432753702,
+  "tempoUso": 3787365
  }
 }
