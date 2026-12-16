@@ -375,11 +375,11 @@
     "gd": true,
     "liga": "spa",
     "mercado": "Over 3.5",
-    "modo": "janela",
+    "modo": "acum",
     "janela": 60,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797462237274
+    "ts": 1797462252643
    }
   }
  ]
