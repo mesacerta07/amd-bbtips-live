@@ -375,11 +375,11 @@
     "gd": true,
     "liga": "ita",
     "mercado": "5+ Gols",
-    "modo": "janela",
+    "modo": "acum",
     "janela": 120,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797457528663
+    "ts": 1797457535759
    }
   }
  ]
