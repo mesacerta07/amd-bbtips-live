@@ -3367,7 +3367,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-const APP_VERSAO = '20261207-mira';
+const APP_VERSAO = '20261216-auto';
 function iniciarCanalGDCross() {
   if (!('EventSource' in window) || canalEventosGDCross) return;
   try {
@@ -3992,19 +3992,52 @@ function reguasAutomaticas() {
   if (!reguaAutomatica || !geo || geo.comparativo || !Array.isArray(geo.pts) || geo.pts.length < 7) return [];
   const pts = geo.pts;
   const janela = pts.length >= 100 ? 3 : 2;
-  const extremos = zigzag(pts, janela);
-  if (extremos.length < 2) return [];
   const faixa = Math.max(...pts) - Math.min(...pts);
-  const minimo = Math.max(faixa * .06, 0.05);
+  /* degrau de um jogo (menor variacao) — repique precisa de uns 3 jogos */
+  let degrau = Infinity;
+  for (let i = 1; i < pts.length; i++) { const d = Math.abs(pts[i] - pts[i - 1]); if (d > 1e-9 && d < degrau) degrau = d; }
+  if (!isFinite(degrau)) degrau = 0;
+  const minimo = Math.max(faixa * .15, degrau * 2.5, 0.05);
   const inicio = geo.viewport ? Number(geo.viewport.inicio) || 0 : 0;
+  /* Zigue-zague por reversão: segue o extremo do movimento atual e só fecha
+     um topo/fundo quando a linha volta pelo menos "minimo" a partir dele.
+     Funciona com patamares (valores repetidos), que antes nunca viravam
+     pivô e faziam a régua atravessar o gráfico de um topo até um fundo
+     distante. Em patamar o pivô fica no meio do trecho reto. */
+  const fil = [];
+  let dir = 0, ext = null, hi = { i: 0, f: 0, v: pts[0] }, lo = { i: 0, f: 0, v: pts[0] };
+  for (let i = 1; i < pts.length; i++) {
+    const v = pts[i];
+    if (dir === 0) {
+      if (v > hi.v) hi = { i, f: i, v }; else if (v === hi.v && hi.f === i - 1) hi.f = i;
+      if (v < lo.v) lo = { i, f: i, v }; else if (v === lo.v && lo.f === i - 1) lo.f = i;
+      if (v - lo.v >= minimo && lo.i <= hi.i) { fil.push({ i: Math.round((lo.i + lo.f) / 2), v: lo.v, t: 'L' }); dir = 1; ext = hi; }
+      else if (hi.v - v >= minimo && hi.i <= lo.i) { fil.push({ i: Math.round((hi.i + hi.f) / 2), v: hi.v, t: 'H' }); dir = -1; ext = lo; }
+      continue;
+    }
+    if (dir > 0) {
+      if (v > ext.v) ext = { i, f: i, v };
+      else if (v === ext.v && ext.f === i - 1) ext.f = i;
+      else if (ext.v - v >= minimo) {
+        fil.push({ i: Math.round((ext.i + ext.f) / 2), v: ext.v, t: 'H' }); dir = -1; ext = { i, f: i, v };
+      }
+    } else {
+      if (v < ext.v) ext = { i, f: i, v };
+      else if (v === ext.v && ext.f === i - 1) ext.f = i;
+      else if (v - ext.v >= minimo) {
+        fil.push({ i: Math.round((ext.i + ext.f) / 2), v: ext.v, t: 'L' }); dir = 1; ext = { i, f: i, v };
+      }
+    }
+  }
+  /* extremo do movimento atual: so entra se ja tem alguns jogos depois dele */
+  if (dir !== 0 && pts.length - 1 - ext.f >= janela) fil.push({ i: Math.round((ext.i + ext.f) / 2), v: ext.v, t: dir > 0 ? 'H' : 'L' });
   const movimentos = [];
-  for (let i = 1; i < extremos.length; i++) {
-    const a = extremos[i - 1], b = extremos[i];
-    if (Math.abs(b.v - a.v) < minimo) continue;
+  for (let i = 1; i < fil.length; i++) {
+    const a = fil[i - 1], b = fil[i];
     movimentos.push({ tipo: 'regua', automatico: true,
       i1: inicio + a.i, v1: a.v, i2: inicio + b.i, v2: b.v });
   }
-  return movimentos.slice(-14);
+  return movimentos.slice(-20);
 }
 function pontoDados(ev) {
   const svg = document.getElementById('chart'), r = svg.getBoundingClientRect();
