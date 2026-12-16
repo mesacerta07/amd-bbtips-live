@@ -1622,9 +1622,9 @@
   },
   "_gatilhoAtual": {
    "tipo": "time",
-   "chave": "PAU",
-   "n": 11,
-   "start": 5
+   "chave": "PER",
+   "n": 24,
+   "start": 3
   },
   "dias": {
    "2026-11-20": 4.3,
@@ -5256,7 +5256,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cop",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "14:00",
+     "jogo": "France x Italy",
+     "odd": 2.49
+    },
+    {
+     "h": "14:03",
+     "jogo": "USA x Argentina",
+     "odd": 2.05
+    },
+    {
+     "h": "14:06",
+     "jogo": "Belgium x Portugal",
+     "odd": 2.25
+    }
+   ],
+   "gatilho": "time Argentina",
+   "alvo": {
+    "h": "14:00",
+    "jogo": "France x Italy",
+    "odd": 2.49,
+    "unidades": 1,
+    "desde": 1797439080785
+   },
+   "iniciadoEm": 1797439080785
+  },
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5269,10 +5299,10 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "1.95",
-   "n": 15,
-   "start": 1
+   "tipo": "time",
+   "chave": "Argentina",
+   "n": 28,
+   "start": 7
   },
   "dias": {
    "2026-11-19": -7,
@@ -5484,37 +5514,7 @@
    }
   ],
   "consumidas": {},
-  "ciclo": {
-   "liga": "ita",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "07:05",
-     "jogo": "NAP x BOL",
-     "odd": 1.91
-    },
-    {
-     "h": "07:07",
-     "jogo": "SAS x PAR",
-     "odd": 1.95
-    },
-    {
-     "h": "07:09",
-     "jogo": "MIL x LAZ",
-     "odd": 1.92
-    }
-   ],
-   "gatilho": "odd 1.95",
-   "alvo": {
-    "h": "07:05",
-    "jogo": "NAP x BOL",
-    "odd": 1.91,
-    "unidades": 1,
-    "desde": 1797328149931
-   },
-   "iniciadoEm": 1797328149931
-  },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470074,
    "eng": 1796492254738,
@@ -5527,9 +5527,9 @@
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
-   "tipo": "odd",
-   "chave": "1.95",
-   "n": 15,
+   "tipo": "time",
+   "chave": "Argentina",
+   "n": 28,
    "start": 1
   },
   "dias": {
