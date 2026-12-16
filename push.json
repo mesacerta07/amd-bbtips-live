@@ -210,14 +210,14 @@
     "auth": "UQ0RwwLwfeJe_mQcBKlxZg"
    },
    "prefs": {
-    "gd": false,
+    "gd": true,
     "liga": "bra",
     "mercado": "Total Gols (FT)",
     "modo": "acum",
     "janela": 120,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797429703062
+    "ts": 1797429889754
    }
   },
   {
