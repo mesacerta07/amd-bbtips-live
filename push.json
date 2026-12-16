@@ -376,10 +376,10 @@
     "liga": "ita",
     "mercado": "5+ Gols",
     "modo": "janela",
-    "janela": 60,
+    "janela": 120,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797457523865
+    "ts": 1797457528663
    }
   }
  ]
