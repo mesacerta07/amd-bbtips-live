@@ -1648,12 +1648,18 @@
  },
  "o25": {
   "saldo": -8.4,
-  "ciclos": 108910,
+  "ciclos": 108911,
   "greens": 301,
   "redsCiclo": 42,
   "aborts": 0,
-  "descartes": 108567,
+  "descartes": 108568,
   "historico": [
+   {
+    "quando": "2026-12-16T16:53:04.071Z",
+    "resultado": "DESCARTADO",
+    "unidades": 0,
+    "detalhe": "cop · alvo sem fechamento em 15min antes da 1a aposta"
+   },
    {
     "quando": "2026-12-16T04:29:43.506Z",
     "resultado": "DESCARTADO",
@@ -5247,12 +5253,6 @@
     "resultado": "GREEN_OBS",
     "unidades": 0,
     "detalhe": "spa · green OBSERVADO no papel (gatilho coluna :41) — liga REARMADA"
-   },
-   {
-    "quando": "2026-11-25T14:35:12.951Z",
-    "resultado": "GREEN_OBS",
-    "unidades": 0,
-    "detalhe": "cop · green OBSERVADO no papel (gatilho seq GGRR) — liga REARMADA"
    }
   ],
   "consumidas": {},
@@ -5514,7 +5514,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cop",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "14:00",
+     "jogo": "France x Italy",
+     "odd": 2.49
+    },
+    {
+     "h": "14:03",
+     "jogo": "USA x Argentina",
+     "odd": 2.05
+    },
+    {
+     "h": "14:06",
+     "jogo": "Belgium x Portugal",
+     "odd": 2.25
+    }
+   ],
+   "gatilho": "time Argentina",
+   "alvo": {
+    "h": "14:00",
+    "jogo": "France x Italy",
+    "odd": 2.49,
+    "unidades": 1,
+    "desde": 1797439080808
+   },
+   "iniciadoEm": 1797439080808
+  },
   "cooldown": {
    "cam": 1796256470074,
    "eng": 1796492254738,
@@ -5530,7 +5560,7 @@
    "tipo": "time",
    "chave": "Argentina",
    "n": 28,
-   "start": 1
+   "start": 7
   },
   "dias": {
    "2026-11-19": -7,
