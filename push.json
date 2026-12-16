@@ -352,6 +352,16 @@
    "keys": {
     "p256dh": "BBp8Ne6y03IrGGBR8-L31nUwmKRCrtgDNOZqezNkGgGOepuBGEwEh1rcoo_7f0ajmB35AmRtvVdMtl12AMzZxHA",
     "auth": "l1DmhOZWUBVsGGGAd9hgKg"
+   },
+   "prefs": {
+    "gd": true,
+    "liga": "eng",
+    "mercado": "Over 2.5",
+    "modo": "janela",
+    "janela": 240,
+    "mm1": 9,
+    "mm2": 21,
+    "ts": 1797441766945
    }
   }
  ]
