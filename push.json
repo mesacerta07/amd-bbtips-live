@@ -372,14 +372,14 @@
     "auth": "mRTzJTf8wxoWH8RUrj5XgA"
    },
    "prefs": {
-    "gd": false,
+    "gd": true,
     "liga": "eng",
     "mercado": "Over 3.5",
     "modo": "janela",
     "janela": 60,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797458830991
+    "ts": 1797458839021
    }
   }
  ]
