@@ -212,12 +212,12 @@
    "prefs": {
     "gd": true,
     "liga": "bra",
-    "mercado": "Over 3.5",
+    "mercado": "Total Gols (FT)",
     "modo": "acum",
     "janela": 120,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797536583833
+    "ts": 1797536589759
    }
   },
   {
