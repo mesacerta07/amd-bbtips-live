@@ -17,6 +17,8 @@ h1{font-size:20px;margin:0}.sub{color:var(--mut);font-size:12.5px}
 .btn.ghost{background:transparent}
 .btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
 .btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.btn.ok{color:var(--ok);border-color:rgba(34,197,94,.45)}
+.btn.ok:hover{background:rgba(34,197,94,.12)}
 input,select{background:#0e141c;border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font:inherit;outline:none;transition:.15s}
 input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px #3aa0ff22}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -185,6 +187,7 @@ function render() {
       '<div class="acts">' + (i.bloq
         ? '<button class="btn sm" onclick="bloquear(\'' + esc(i.c) + '\',false)">Desbloquear</button>'
         : '<button class="btn sm" onclick="bloquear(\'' + esc(i.c) + '\',true)">Bloquear</button>') +
+        '<button class="btn sm ok" onclick="renovar(\'' + esc(i.c) + '\')">Renovar 30d</button>' +
         '<button class="btn sm danger" onclick="excluir(\'' + esc(i.c) + '\')">Excluir</button></div>' +
       '</div>';
   }).join('');
@@ -220,6 +223,12 @@ async function bloquear(c, sim) {
   if (sim && !confirm('Bloquear o acesso de ' + nomeDe(c) + '?\nEle sai do site na hora. Você pode desbloquear depois.')) return;
   await api('/api/admin/bloquear', 'POST', { codigo: c, bloquear: sim });
   toast(sim ? 'Acesso bloqueado' : 'Acesso liberado'); await lista();
+}
+async function renovar(c) {
+  if (!confirm('Renovar ' + nomeDe(c) + ' por mais 30 dias?')) return;
+  const j = await api('/api/admin/renovar', 'POST', { codigo: c, dias: 30 });
+  toast('Renovado até ' + new Date(j.expira).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }));
+  await lista();
 }
 async function excluir(c) {
   if (!confirm('Excluir ' + nomeDe(c) + ' de vez?\nO código para de funcionar e some da lista.')) return;

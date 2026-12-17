@@ -191,9 +191,13 @@ function codigoAtivo(c) {
   if (revogados.has(cod)) return null;
   const assinado = leCodigoAssinado(cod);
   if (assinado) {
-    if (Date.now() > assinado.expira) return null;
-    const salvo = codigos[cod] || (codigos[cod] = { nome: "", criado: null, expira: assinado.expira, usos: 0 });
-    salvo.expira = assinado.expira;
+    /* renovacao pelo painel: o vencimento assinado no codigo nao muda, entao
+       a nova data fica guardada em renovadoAte e vale a maior das duas */
+    const reg = codigos[cod];
+    const fim = Math.max(assinado.expira, Number(reg && reg.renovadoAte) || 0);
+    if (Date.now() > fim) return null;
+    const salvo = reg || (codigos[cod] = { nome: "", criado: null, expira: fim, usos: 0 });
+    salvo.expira = fim;
     return salvo;
   }
   const d = codigos[cod];
@@ -748,6 +752,20 @@ app.post("/api/admin/bloquear", async (req, res) => {
   if (bloquear) revogados.add(cod); else revogados.delete(cod);
   await salvaCodigos(); kvSalva();
   res.json({ ok: true, bloqueado: bloquear });
+});
+app.post("/api/admin/renovar", async (req, res) => {
+  if (!isAdmin(req)) return res.status(401).json({ erro: "admin" });
+  const cod = String((req.body || {}).codigo || "").toUpperCase().trim();
+  const dias = Math.min(365, Math.max(1, parseFloat((req.body || {}).dias) || 30));
+  const a = leCodigoAssinado(cod);
+  if (!codigos[cod] && !a) return res.status(404).json({ erro: "codigo" });
+  const d = codigos[cod] || (codigos[cod] = { nome: "", criado: null, expira: a ? a.expira : 0, usos: 0 });
+  const atual = Math.max(Number(d.expira) || 0, a ? a.expira : 0, Number(d.renovadoAte) || 0);
+  /* soma a partir do vencimento atual; se ja venceu, a partir de agora */
+  const novo = Math.max(atual, Date.now()) + dias * 86400000;
+  d.renovadoAte = novo; d.expira = novo;
+  await salvaCodigos(); kvSalva();
+  res.json({ ok: true, expira: novo });
 });
 app.post("/api/admin/revogar", async (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ erro: "admin" });
