@@ -77,7 +77,55 @@
     } else {
       card.append(el("p", "rb-auto-watching", "Aguardando o próximo sinal válido. O painel atualiza automaticamente."));
     }
+    card.append(telegramRow(key, card));
     return card;
+  }
+
+  /* Telegram por robo: chave liga/desliga em cada card */
+  let tg = { conectado: false, configurado: true, ligados: {} };
+  async function carregaTg() {
+    try {
+      const r = await fetch("/api/robo/telegram", { credentials: "same-origin", cache: "no-store" });
+      if (r.ok) tg = await r.json();
+    } catch (e) {}
+  }
+  function aviso(card, texto) {
+    let a = card.querySelector(".rb-tg-aviso");
+    if (!a) { a = el("p", "rb-tg-aviso"); card.append(a); }
+    a.innerHTML = texto;
+  }
+  function telegramRow(key, card) {
+    const box = el("div", "rb-tg");
+    const lin = el("label", "rb-tg-linha");
+    const nome = el("span", "rb-tg-nome");
+    nome.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29a9eb"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg><b>Enviar para o Telegram</b>';
+    const chave = el("input", "rb-tg-chave");
+    chave.type = "checkbox";
+    chave.checked = !!(tg.ligados || {})[key];
+    chave.setAttribute("aria-label", "Enviar " + (FALLBACK_NAMES[key] || key) + " para o Telegram");
+    const trilho = el("span", "rb-tg-trilho");
+    lin.append(nome, chave, trilho);
+    box.append(lin, el("p", "rb-tg-desc", "Receba o início, os tiros e o resultado dos novos ciclos."));
+    chave.addEventListener("change", async () => {
+      const ligar = chave.checked;
+      if (ligar && !tg.conectado) {
+        chave.checked = false;
+        aviso(box, 'Conecte seu Telegram primeiro em <a href="robo-manual.html">Robôs manuais → Telegram</a>.');
+        return;
+      }
+      chave.disabled = true;
+      try {
+        const r = await fetch("/api/robo/telegram", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mkt: key, ligado: ligar }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.erro || "HTTP " + r.status);
+        tg.ligados = j.ligados || tg.ligados;
+        aviso(box, ligar ? "Ligado. Os próximos ciclos chegam no seu Telegram." : "Desligado.");
+      } catch (e) {
+        chave.checked = !ligar;
+        aviso(box, "Não deu para salvar agora. Tente de novo.");
+      } finally { chave.disabled = false; }
+    });
+    return box;
   }
 
   function renderHistory(items) {
@@ -130,6 +178,8 @@
   }
 
   async function refresh() {
+    if (document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("rb-tg-chave")) return;
+    await carregaTg();
     try {
       const response = await fetch("/api/robo?view=panel", { credentials: "same-origin", cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);

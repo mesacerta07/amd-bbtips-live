@@ -521,6 +521,25 @@ async function robosSalva(tentativa = 0) {
 }
 setInterval(() => robosSalva(), 60000);
 
+app.get("/api/robo/telegram", (req, res) => {
+  const dono = tgDono(req);
+  if (!dono) return res.status(401).json({ erro: "login necessario" });
+  const d = tgChats[dono] || {};
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ configurado: !!(TG_TOKEN && tgBot), conectado: !!d.chat, ligados: d.autoRobos || {} });
+});
+app.post("/api/robo/telegram", (req, res) => {
+  const dono = tgDono(req);
+  if (!dono) return res.status(401).json({ erro: "login necessario" });
+  const mkt = String((req.body || {}).mkt || "");
+  if (!["o35", "o25", "o25b", "ambas"].includes(mkt)) return res.status(400).json({ erro: "robo" });
+  const d = tgChats[dono] || (tgChats[dono] = { chat: null, nome: "", desde: Date.now() });
+  d.autoRobos = d.autoRobos || {};
+  d.autoRobos[mkt] = !!(req.body || {}).ligado;
+  tgSalva();
+  if (d.autoRobos[mkt] && d.chat && TG_TOKEN) tgApi("sendMessage", { chat_id: d.chat, text: `✅ Robô ${NMR[mkt] || mkt} ligado no Telegram. Você vai receber o início, os tiros e o resultado dos novos ciclos.` });
+  res.json({ ok: true, ligados: d.autoRobos, conectado: !!d.chat });
+});
 app.post("/api/robos/sync", (req, res) => {
   const dono = tgDono(req);
   if (!dono) return res.status(401).json({ erro: "login necessario" });
@@ -5563,7 +5582,21 @@ async function carregaPush() {
   }
 }
 carregaPush();
+/* Robos automaticos -> Telegram: cada usuario liga/desliga por robo
+   (tgChats[dono].autoRobos[mkt]). Vai para o chat privado conectado. */
+function enviaTelegramRobo(titulo, corpo, tag) {
+  if (!TG_TOKEN) return;
+  const mkt = String(tag || "").replace(/^robo-/, "");
+  if (!mkt) return;
+  const texto = titulo + "\n" + corpo;
+  for (const d of Object.values(tgChats)) {
+    if (!d || !d.chat || !d.autoRobos || !d.autoRobos[mkt]) continue;
+    tgApi("sendMessage", { chat_id: d.chat, text: texto, disable_web_page_preview: true })
+      .then(r => { if (!r.ok) console.log("[robo-tg] falhou:", r.description); });
+  }
+}
 function enviaPushRobo(titulo, corpo, tag) {
+  try { enviaTelegramRobo(titulo, corpo, tag); } catch (e) {}
   if (!webpush || !pushData.vapid || !pushData.subs.length) return;
   const payload = JSON.stringify({ t: titulo, b: corpo, tag: tag || "robo" });
   for (const s of [...pushData.subs]) {
