@@ -5549,13 +5549,19 @@
   }
  },
  "ambas": {
-  "saldo": -39.1,
-  "ciclos": 384,
-  "greens": 165,
+  "saldo": -38.2,
+  "ciclos": 385,
+  "greens": 166,
   "redsCiclo": 23,
   "aborts": 0,
   "descartes": 196,
   "historico": [
+   {
+    "quando": "2026-12-18T10:55:46.584Z",
+    "resultado": "GREEN",
+    "unidades": 0.9,
+    "detalhe": "cop · Belgium x England @1.94 (tiro 1) · gatilho: time Colombia"
+   },
    {
     "quando": "2026-12-12T02:04:27.050Z",
     "resultado": "GREEN",
@@ -7861,38 +7867,10 @@
     "detalhe": "cam · alvo sem fechamento em 15min antes da 1a aposta"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "cop",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "07:54",
-     "jogo": "Belgium x England",
-     "odd": 1.94
-    },
-    {
-     "h": "07:57",
-     "jogo": "Colombia x Mexico",
-     "odd": 2.05
-    },
-    {
-     "h": "08:00",
-     "jogo": "Wales x Denmark",
-     "odd": 2.1
-    }
-   ],
-   "gatilho": "time Colombia",
-   "alvo": {
-    "h": "07:54",
-    "jogo": "Belgium x England",
-    "odd": 1.94,
-    "unidades": 1,
-    "desde": 1797590981487
-   },
-   "iniciadoEm": 1797590981487
+  "consumidas": {
+   "cop": 1797591346583
   },
+  "ciclo": null,
   "cooldown": {
    "lat": 1795590067651,
    "eng": 1795600540122,
@@ -7900,7 +7878,7 @@
    "bra": 1795611272062,
    "mnd": 1795615533128,
    "cam": 1797041067040,
-   "cop": 1796897069567,
+   "cop": 1797591346583,
    "ame": 1795616108806,
    "ita": 1795608751021
   },
@@ -7921,8 +7899,15 @@
    "2026-12-06": 1,
    "2026-12-08": 1,
    "2026-12-10": 0.4,
-   "2026-12-11": 1.1
+   "2026-12-11": 1.1,
+   "2026-12-18": 0.9
   },
-  "_obs": {}
+  "_obs": {},
+  "diasN": {
+   "2026-12-18": {
+    "g": 1,
+    "r": 0
+   }
+  }
  }
 }
