@@ -103,13 +103,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "eng",
+    "liga": "spa",
     "mercado": "Over 2.5",
     "modo": "acum",
     "janela": 20,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797628746663
+    "ts": 1797628930477
    }
   },
   {
@@ -175,13 +175,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "ame",
+    "liga": "cop",
     "mercado": "5+ Gols",
     "modo": "janela",
     "janela": 240,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797628921251
+    "ts": 1797628922694
    }
   },
   {
