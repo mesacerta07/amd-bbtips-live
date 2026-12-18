@@ -45,15 +45,21 @@
     head.append(title, el("span", `rb-auto-state ${active ? "active" : "watching"}`, active ? "CICLO EM ANDAMENTO" : "EM VIGÍLIA"));
     card.append(head);
 
-    const reg = data.registro || {};
-    const stats = el("div", "rb-auto-card-stats");
-    stats.append(
-      stat("SALDO", units(reg.saldo), number(reg.saldo) >= 0 ? "positive" : "negative"),
-      stat("GREEN", String(number(reg.greens))),
-      stat("RED", String(number(reg.redsCiclo))),
-      stat("CICLOS", String(number(reg.ciclos)))
-    );
-    card.append(stats);
+    /* placar: SEMANA (zera toda segunda) e MÊS (zera no dia 1) */
+    const bloco = (rotulo, p) => {
+      p = p || {};
+      card.append(el("div", "rb-auto-periodo", rotulo));
+      const stats = el("div", "rb-auto-card-stats");
+      stats.append(
+        stat("SALDO", units(p.saldo), number(p.saldo) >= 0 ? "positive" : "negative"),
+        stat("GREEN", String(number(p.greens))),
+        stat("RED", String(number(p.reds))),
+        stat("CICLOS", String(number(p.ciclos)))
+      );
+      card.append(stats);
+    };
+    bloco("SEMANA", data.semana);
+    bloco("MÊS", data.mes);
 
     if (active) {
       const cycle = data.cicloView || {};
@@ -155,15 +161,17 @@
     let greens = 0;
     let reds = 0;
     let balance = 0;
+    let mG = 0, mR = 0, mS = 0;
     const history = [];
 
     ORDER.forEach(key => {
       const data = payload && payload[key] ? payload[key] : {};
-      const reg = data.registro || {};
+      const sem = data.semana || {}, mes = data.mes || {};
       if (data.cicloView) active += 1;
-      greens += number(reg.greens);
-      reds += number(reg.redsCiclo);
-      balance += number(reg.saldo);
+      greens += number(sem.greens);
+      reds += number(sem.reds);
+      balance += number(sem.saldo);
+      mG += number(mes.greens); mR += number(mes.reds); mS += number(mes.saldo);
       (Array.isArray(data.historico) ? data.historico : []).forEach(item => history.push({ ...item, nome: data.nome || FALLBACK_NAMES[key] }));
       cards.append(renderCard(key, data));
     });
@@ -174,6 +182,17 @@
     $("rbAutoReds").textContent = String(reds);
     $("rbAutoBalance").textContent = units(balance);
     $("rbAutoBalance").className = balance >= 0 ? "positive" : "negative";
+    const mesTxt = (id, txt) => {
+      const box = $(id).parentElement; let m = box.querySelector(".rb-auto-mes");
+      if (!m) { m = el("small", "rb-auto-mes"); box.append(m); }
+      m.textContent = txt;
+    };
+    mesTxt("rbAutoGreens", "mês: " + mG);
+    mesTxt("rbAutoReds", "mês: " + mR);
+    mesTxt("rbAutoBalance", "mês: " + units(mS));
+    document.querySelectorAll(".rb-auto-summary span").forEach(sp => {
+      if (/^(GREENS|REDS|SALDO)$/.test(sp.textContent.trim())) sp.textContent = sp.textContent.trim() + " · SEMANA";
+    });
     renderHistory(history);
   }
 

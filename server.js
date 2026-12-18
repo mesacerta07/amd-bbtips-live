@@ -3969,6 +3969,11 @@ function registraCiclo(mkt, resultado, unidades, detalhe) {
   const chaves = Object.keys(L.dias).sort();
   if (chaves.length > 60) for (const c of chaves.slice(0, chaves.length - 60)) delete L.dias[c];
   if (resultado === "GREEN") L.greens++; else if (resultado === "RED_CICLO") L.redsCiclo++; else if (resultado === "ABORT") L.aborts++; else L.descartes++;
+  /* contagem por dia (green/red) para o placar da semana e do mes */
+  L.diasN = L.diasN || {};
+  const cN = L.diasN[dh] || (L.diasN[dh] = { g: 0, r: 0 });
+  if (resultado === "GREEN") cN.g++; else if (resultado === "RED_CICLO") cN.r++;
+  for (const c of Object.keys(L.diasN).sort().slice(0, Math.max(0, Object.keys(L.diasN).length - 70))) delete L.diasN[c];
   L.saldo = Math.round((L.saldo + unidades) * 10) / 10;
   L.historico.unshift({ quando: new Date().toISOString(), resultado, unidades, detalhe });
   L.historico = L.historico.slice(0, 600); // guarda o suficiente para auditar acertos e erros
@@ -4334,6 +4339,23 @@ app.get("/api/robo", (req, res) => {
       melhor.travas = { consumidas: Object.fromEntries(Object.entries(L.consumidas || {}).map(([k, v]) => [k, typeof v === "number" ? Math.round((Date.now() - v) / 60000) + "min" : String(v)])), cooldown: Object.fromEntries(Object.entries(L.cooldown || {}).filter(([k, v]) => Date.now() - v < 30 * 60000).map(([k, v]) => [k, Math.round((30 * 60000 - (Date.now() - v)) / 60000) + "min restantes"])) };
       const _dec = L.greens + L.redsCiclo;
       melhor.empate = { precisa: empateNecessario(mkt), esta: _dec ? Math.round(L.greens / _dec * 1000) / 10 : null };
+      /* placar da SEMANA (zera toda segunda) e do MES (zera no dia 1) */
+      const periodo = ini => {
+        let saldo = 0, g = 0, r = 0;
+        for (const [k, v] of Object.entries(dias)) if (k >= ini) saldo += v || 0;
+        const comN = new Set();
+        for (const [k, v] of Object.entries(L.diasN || {})) if (k >= ini) { g += v.g || 0; r += v.r || 0; comN.add(k); }
+        for (const h of L.historico || []) { // dias de antes da contagem nova: usa o historico
+          const k = new Date(h.quando).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+          if (k < ini || comN.has(k)) continue;
+          if (h.resultado === "GREEN") g++; else if (h.resultado === "RED_CICLO") r++;
+        }
+        return { saldo: Math.round(saldo * 10) / 10, greens: g, reds: r, ciclos: g + r, desde: ini };
+      };
+      const hojeD = new Date(dh2 + "T12:00:00Z");
+      const segunda = new Date(hojeD.getTime() - ((hojeD.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
+      melhor.semana = periodo(segunda);
+      melhor.mes = periodo(dh2.slice(0, 8) + "01");
       melhor.registro = { saldo: L.saldo, hoje: Math.round((dias[dh2] || 0) * 10) / 10, semana7: somaDias(7), mes30: somaDias(30), ciclos: L.ciclos, greens: L.greens, redsCiclo: L.redsCiclo, aborts: L.aborts, descartes: L.descartes || 0 };
       if (req.query.view === "panel") {
         melhor.nome = NMR[mkt] || mkt.toUpperCase();
