@@ -211,13 +211,13 @@
    },
    "prefs": {
     "gd": true,
-    "liga": "bra",
+    "liga": "ita",
     "mercado": "5+ Gols",
     "modo": "acum",
     "janela": 120,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797634779694
+    "ts": 1797634783245
    }
   },
   {
@@ -376,10 +376,10 @@
     "liga": "cam",
     "mercado": "Over 3.5",
     "modo": "janela",
-    "janela": 60,
+    "janela": 40,
     "mm1": 9,
     "mm2": 21,
-    "ts": 1797634757160
+    "ts": 1797634801794
    }
   }
  ]
