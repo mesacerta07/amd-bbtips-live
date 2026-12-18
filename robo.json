@@ -1621,10 +1621,10 @@
    "bra": 1795614690723
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "PER",
-   "n": 24,
-   "start": 3
+   "tipo": "coluna",
+   "chave": ":56",
+   "n": 22,
+   "start": 1
   },
   "dias": {
    "2026-11-20": 4.3,
@@ -5269,10 +5269,10 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "Argentina",
-   "n": 28,
-   "start": 7
+   "tipo": "coluna",
+   "chave": ":40",
+   "n": 20,
+   "start": 2
   },
   "dias": {
    "2026-11-19": -7,
@@ -5497,37 +5497,7 @@
    }
   ],
   "consumidas": {},
-  "ciclo": {
-   "liga": "cop",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "14:00",
-     "jogo": "France x Italy",
-     "odd": 2.49
-    },
-    {
-     "h": "14:03",
-     "jogo": "USA x Argentina",
-     "odd": 2.05
-    },
-    {
-     "h": "14:06",
-     "jogo": "Belgium x Portugal",
-     "odd": 2.25
-    }
-   ],
-   "gatilho": "time Argentina",
-   "alvo": {
-    "h": "14:00",
-    "jogo": "France x Italy",
-    "odd": 2.49,
-    "unidades": 1,
-    "desde": 1797439080808
-   },
-   "iniciadoEm": 1797439080808
-  },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470074,
    "eng": 1796492254738,
@@ -5540,10 +5510,10 @@
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "Argentina",
-   "n": 28,
-   "start": 7
+   "tipo": "coluna",
+   "chave": ":40",
+   "n": 20,
+   "start": 2
   },
   "dias": {
    "2026-11-19": -7,
@@ -7892,7 +7862,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cop",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "07:54",
+     "jogo": "Belgium x England",
+     "odd": 1.94
+    },
+    {
+     "h": "07:57",
+     "jogo": "Colombia x Mexico",
+     "odd": 2.05
+    },
+    {
+     "h": "08:00",
+     "jogo": "Wales x Denmark",
+     "odd": 2.1
+    }
+   ],
+   "gatilho": "time Colombia",
+   "alvo": {
+    "h": "07:54",
+    "jogo": "Belgium x England",
+    "odd": 1.94,
+    "unidades": 1,
+    "desde": 1797590981487
+   },
+   "iniciadoEm": 1797590981487
+  },
   "cooldown": {
    "lat": 1795590067651,
    "eng": 1795600540122,
@@ -7905,9 +7905,9 @@
    "ita": 1795608751021
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":57",
-   "n": 13,
+   "tipo": "time",
+   "chave": "Colombia",
+   "n": 19,
    "start": 1
   },
   "dias": {
