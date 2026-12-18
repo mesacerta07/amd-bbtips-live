@@ -1648,12 +1648,18 @@
  },
  "o25": {
   "saldo": -8.4,
-  "ciclos": 108913,
+  "ciclos": 108914,
   "greens": 301,
   "redsCiclo": 42,
   "aborts": 0,
-  "descartes": 108570,
+  "descartes": 108571,
   "historico": [
+   {
+    "quando": "2026-12-18T01:09:08.198Z",
+    "resultado": "DESCARTADO",
+    "unidades": 0,
+    "detalhe": "cop · alvo sem fechamento em 15min antes da 1a aposta"
+   },
    {
     "quando": "2026-12-17T15:06:15.166Z",
     "resultado": "DESCARTADO",
@@ -5247,12 +5253,6 @@
     "resultado": "GREEN_OBS",
     "unidades": 0,
     "detalhe": "cam · green OBSERVADO no papel (gatilho odd 2.31) — liga REARMADA"
-   },
-   {
-    "quando": "2026-11-25T14:35:13.753Z",
-    "resultado": "GREEN_OBS",
-    "unidades": 0,
-    "detalhe": "bra · green OBSERVADO no papel (gatilho odd 1.91) — liga REARMADA"
    }
   ],
   "consumidas": {},
