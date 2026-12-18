@@ -35,9 +35,9 @@
   "expira": 1797612660000,
   "usos": 2,
   "primeiroUso": 1795187870336,
-  "visto": 1797555369689,
-  "ultimoUso": 1797555369689,
-  "tempoUso": 198455704
+  "visto": 1797555435657,
+  "ultimoUso": 1797555435657,
+  "tempoUso": 198521672
  },
  "AMD-01C9416D58D3FFEEA0B57344": {
   "nome": "mauro 3",
@@ -72,12 +72,13 @@
  "AMD-01C910AC054F8582E1160FD5": {
   "nome": "Marcos",
   "criado": 1795957230158,
-  "expira": 1797253200000,
+  "expira": 1800147436199,
   "usos": 19,
   "primeiroUso": 1796034684208,
   "visto": 1797206261397,
   "ultimoUso": 1797206261397,
-  "tempoUso": 80881653
+  "tempoUso": 80881653,
+  "renovadoAte": 1800147436199
  },
  "AMD-01C982E588465CDDACA71B0C": {
   "nome": "MARCIO",
@@ -94,10 +95,10 @@
   "criado": 1796421564555,
   "expira": 1799013540000,
   "usos": 6,
-  "ultimoUso": 1797555368463,
+  "ultimoUso": 1797555434365,
   "primeiroUso": 1796512555134,
-  "visto": 1797555368463,
-  "tempoUso": 28298985
+  "visto": 1797555434365,
+  "tempoUso": 28364887
  },
  "AMD-01C98C3D702476DD6C9F2DF2": {
   "nome": "Everton",
@@ -105,9 +106,9 @@
   "expira": 1799151180000,
   "usos": 22,
   "primeiroUso": 1796628561761,
-  "visto": 1797555368946,
-  "ultimoUso": 1797555368946,
-  "tempoUso": 24518096
+  "visto": 1797555419116,
+  "ultimoUso": 1797555419116,
+  "tempoUso": 24568266
  },
  "AMD-01C99896735657D646EDA3EE": {
   "nome": "KADU",
@@ -135,9 +136,9 @@
   "expira": 1800037380000,
   "usos": 0,
   "primeiroUso": 1797520025191,
-  "visto": 1797555365007,
-  "ultimoUso": 1797555365007,
-  "tempoUso": 35339816
+  "visto": 1797555432851,
+  "ultimoUso": 1797555432851,
+  "tempoUso": 35407660
  },
  "AMD-01C9CD18207C46F1C39B6445": {
   "nome": "Cristiano MG",
