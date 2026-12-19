@@ -22,12 +22,13 @@
  "AMD-01C9307D6EB94DF3D387BD65": {
   "nome": "gleyson",
   "criado": 1795149908931,
-  "expira": 1797741900000,
+  "expira": 1800333900000,
   "usos": 4,
   "ultimoUso": 1797541629200,
   "primeiroUso": 1795387684725,
   "visto": 1797541629200,
-  "tempoUso": 216058904
+  "tempoUso": 216058904,
+  "renovadoAte": 1800333900000
  },
  "AMD-01C92813699FEABFE073E334": {
   "nome": "",
@@ -95,10 +96,10 @@
   "criado": 1796421564555,
   "expira": 1799013540000,
   "usos": 6,
-  "ultimoUso": 1797555434365,
+  "ultimoUso": 1797655046757,
   "primeiroUso": 1796512555134,
-  "visto": 1797555434365,
-  "tempoUso": 28364887
+  "visto": 1797655046757,
+  "tempoUso": 38296419
  },
  "AMD-01C98C3D702476DD6C9F2DF2": {
   "nome": "Everton",
@@ -106,9 +107,9 @@
   "expira": 1799151180000,
   "usos": 22,
   "primeiroUso": 1796628561761,
-  "visto": 1797555419116,
-  "ultimoUso": 1797555419116,
-  "tempoUso": 24568266
+  "visto": 1797648820216,
+  "ultimoUso": 1797648820216,
+  "tempoUso": 25614608
  },
  "AMD-01C99896735657D646EDA3EE": {
   "nome": "KADU",
@@ -116,19 +117,19 @@
   "expira": 1799340840000,
   "usos": 3,
   "primeiroUso": 1797108105501,
-  "visto": 1797544007564,
-  "ultimoUso": 1797544007564,
-  "tempoUso": 45382704
+  "visto": 1797647709331,
+  "ultimoUso": 1797647709331,
+  "tempoUso": 47976550
  },
  "AMD-01C9BAD2E0D13B609C120383": {
   "nome": "fabiano2",
   "criado": 1797274726560,
   "expira": 1799866680000,
   "usos": 3,
-  "ultimoUso": 1797550568994,
+  "ultimoUso": 1797647100922,
   "primeiroUso": 1797275282133,
-  "visto": 1797550568994,
-  "tempoUso": 14548270
+  "visto": 1797647100922,
+  "tempoUso": 14881727
  },
  "AMD-01C9C5EF69DA0B9AD3B7208F": {
   "nome": "mauro 2",
@@ -136,14 +137,18 @@
   "expira": 1800037380000,
   "usos": 0,
   "primeiroUso": 1797520025191,
-  "visto": 1797555432851,
-  "ultimoUso": 1797555432851,
-  "tempoUso": 35407660
+  "visto": 1797655045932,
+  "ultimoUso": 1797655045932,
+  "tempoUso": 45335111
  },
  "AMD-01C9CD18207C46F1C39B6445": {
   "nome": "Cristiano MG",
   "criado": 1797555369692,
   "expira": 1800147360000,
-  "usos": 0
+  "usos": 0,
+  "primeiroUso": 1797645114605,
+  "visto": 1797649001711,
+  "ultimoUso": 1797649001711,
+  "tempoUso": 3183188
  }
 }
