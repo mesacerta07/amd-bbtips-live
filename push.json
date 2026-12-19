@@ -388,6 +388,16 @@
    "keys": {
     "p256dh": "BIgh6-4q0Q_ouG3oaMRkzU1btMP4oGyy0mMO_4reeAcKbYcybunB1RV5yt1O54CBcEsvoLNwYbZwaNWS28q3bTU",
     "auth": "mqwP1uEDbKXp_MvLqQiCYQ"
+   },
+   "prefs": {
+    "gd": true,
+    "liga": "cop",
+    "mercado": "Over 2.5",
+    "modo": "janela",
+    "janela": 240,
+    "mm1": 9,
+    "mm2": 21,
+    "ts": 1797711961496
    }
   }
  ]
