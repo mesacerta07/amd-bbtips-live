@@ -66,10 +66,10 @@
   "criado": 1796421564555,
   "expira": 1799013540000,
   "usos": 6,
-  "ultimoUso": 1797655075465,
+  "ultimoUso": 1797655155453,
   "primeiroUso": 1796512555134,
-  "visto": 1797655075465,
-  "tempoUso": 38325127
+  "visto": 1797655155453,
+  "tempoUso": 38405115
  },
  "AMD-01C98C3D702476DD6C9F2DF2": {
   "nome": "Everton",
@@ -107,9 +107,9 @@
   "expira": 1800037380000,
   "usos": 0,
   "primeiroUso": 1797520025191,
-  "visto": 1797655061259,
-  "ultimoUso": 1797655061259,
-  "tempoUso": 45350438
+  "visto": 1797656066144,
+  "ultimoUso": 1797656066144,
+  "tempoUso": 46355323
  },
  "AMD-01C9CD18207C46F1C39B6445": {
   "nome": "Cristiano MG",
@@ -120,5 +120,11 @@
   "visto": 1797649001711,
   "ultimoUso": 1797649001711,
   "tempoUso": 3183188
+ },
+ "AMD-01C9D3A6FC37127592256A4B": {
+  "nome": "DANILO RJ",
+  "criado": 1797656077251,
+  "expira": 1800248040000,
+  "usos": 0
  }
 }
