@@ -1,14 +1,4 @@
 {
- "AMD-01C928130F60E712524253A7": {
-  "nome": "",
-  "criado": null,
-  "expira": 1797612660000,
-  "usos": 0,
-  "primeiroUso": 1795144176058,
-  "visto": 1797532940314,
-  "ultimoUso": 1797532940314,
-  "tempoUso": 199686319
- },
  "AMD-01C9307D6EB94DF3D387BD65": {
   "nome": "gleyson",
   "criado": 1795149908931,
@@ -76,10 +66,10 @@
   "criado": 1796421564555,
   "expira": 1799013540000,
   "usos": 6,
-  "ultimoUso": 1797655070571,
+  "ultimoUso": 1797655075465,
   "primeiroUso": 1796512555134,
-  "visto": 1797655070571,
-  "tempoUso": 38320233
+  "visto": 1797655075465,
+  "tempoUso": 38325127
  },
  "AMD-01C98C3D702476DD6C9F2DF2": {
   "nome": "Everton",
