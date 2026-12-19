@@ -20,16 +20,6 @@
   "tempoUso": 216058904,
   "renovadoAte": 1800333900000
  },
- "AMD-01C92813699FEABFE073E334": {
-  "nome": "",
-  "criado": null,
-  "expira": 1797612660000,
-  "usos": 2,
-  "primeiroUso": 1795187870336,
-  "visto": 1797555435657,
-  "ultimoUso": 1797555435657,
-  "tempoUso": 198521672
- },
  "AMD-01C9416D58D3FFEEA0B57344": {
   "nome": "mauro 3",
   "criado": 1795410097932,
@@ -86,10 +76,10 @@
   "criado": 1796421564555,
   "expira": 1799013540000,
   "usos": 6,
-  "ultimoUso": 1797655065310,
+  "ultimoUso": 1797655070571,
   "primeiroUso": 1796512555134,
-  "visto": 1797655065310,
-  "tempoUso": 38314972
+  "visto": 1797655070571,
+  "tempoUso": 38320233
  },
  "AMD-01C98C3D702476DD6C9F2DF2": {
   "nome": "Everton",
