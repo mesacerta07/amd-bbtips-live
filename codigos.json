@@ -1,14 +1,4 @@
 {
- "AMD-01C928592EC673265ED617FC": {
-  "nome": "",
-  "criado": null,
-  "expira": 1797616860000,
-  "usos": 0,
-  "primeiroUso": 1795141811331,
-  "visto": 1795190708033,
-  "ultimoUso": 1795190708033,
-  "tempoUso": 13936227
- },
  "AMD-01C928130F60E712524253A7": {
   "nome": "",
   "criado": null,
@@ -96,10 +86,10 @@
   "criado": 1796421564555,
   "expira": 1799013540000,
   "usos": 6,
-  "ultimoUso": 1797655046757,
+  "ultimoUso": 1797655065310,
   "primeiroUso": 1796512555134,
-  "visto": 1797655046757,
-  "tempoUso": 38296419
+  "visto": 1797655065310,
+  "tempoUso": 38314972
  },
  "AMD-01C98C3D702476DD6C9F2DF2": {
   "nome": "Everton",
@@ -137,9 +127,9 @@
   "expira": 1800037380000,
   "usos": 0,
   "primeiroUso": 1797520025191,
-  "visto": 1797655045932,
-  "ultimoUso": 1797655045932,
-  "tempoUso": 45335111
+  "visto": 1797655061259,
+  "ultimoUso": 1797655061259,
+  "tempoUso": 45350438
  },
  "AMD-01C9CD18207C46F1C39B6445": {
   "nome": "Cristiano MG",
