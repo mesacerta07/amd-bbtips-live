@@ -1622,9 +1622,9 @@
   },
   "_gatilhoAtual": {
    "tipo": "coluna",
-   "chave": ":56",
-   "n": 22,
-   "start": 1
+   "chave": ":29",
+   "n": 20,
+   "start": 5
   },
   "dias": {
    "2026-11-20": 4.3,
@@ -5256,7 +5256,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cop",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "21:33",
+     "jogo": "Brazil x France",
+     "odd": 2.19
+    },
+    {
+     "h": "21:36",
+     "jogo": "Uruguay x England",
+     "odd": 2.46
+    },
+    {
+     "h": "21:39",
+     "jogo": "Portugal x Germany",
+     "odd": 2.32
+    }
+   ],
+   "gatilho": "odd 2.46",
+   "alvo": {
+    "h": "21:33",
+    "jogo": "Brazil x France",
+    "odd": 2.19,
+    "unidades": 1,
+    "desde": 1797725810263
+   },
+   "iniciadoEm": 1797725810263
+  },
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5269,10 +5299,10 @@
    "cop": 1795983411412
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":40",
-   "n": 20,
-   "start": 2
+   "tipo": "odd",
+   "chave": "2.46",
+   "n": 11,
+   "start": 5
   },
   "dias": {
    "2026-11-19": -7,
@@ -5511,9 +5541,9 @@
   },
   "_gatilhoAtual": {
    "tipo": "coluna",
-   "chave": ":40",
-   "n": 20,
-   "start": 2
+   "chave": ":15",
+   "n": 16,
+   "start": 4
   },
   "dias": {
    "2026-11-19": -7,
@@ -7881,9 +7911,9 @@
    "ita": 1795608751021
   },
   "_gatilhoAtual": {
-   "tipo": "time",
-   "chave": "Colombia",
-   "n": 19,
+   "tipo": "placar",
+   "chave": "goleada (3+)",
+   "n": 16,
    "start": 1
   },
   "dias": {
