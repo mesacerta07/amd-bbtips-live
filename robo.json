@@ -1624,7 +1624,7 @@
    "tipo": "coluna",
    "chave": ":29",
    "n": 20,
-   "start": 5
+   "start": 4
   },
   "dias": {
    "2026-11-20": 4.3,
@@ -1648,12 +1648,18 @@
  },
  "o25": {
   "saldo": -8.4,
-  "ciclos": 108915,
+  "ciclos": 108916,
   "greens": 301,
   "redsCiclo": 42,
   "aborts": 0,
-  "descartes": 108572,
+  "descartes": 108573,
   "historico": [
+   {
+    "quando": "2026-12-20T00:32:06.346Z",
+    "resultado": "DESCARTADO",
+    "unidades": 0,
+    "detalhe": "cop · alvo sem fechamento em 15min antes da 1a aposta"
+   },
    {
     "quando": "2026-12-18T01:11:02.096Z",
     "resultado": "DESCARTADO",
@@ -5247,46 +5253,10 @@
     "resultado": "GREEN_OBS",
     "unidades": 0,
     "detalhe": "spa · green OBSERVADO no papel (gatilho coluna :41) — liga REARMADA"
-   },
-   {
-    "quando": "2026-11-25T14:35:13.760Z",
-    "resultado": "GREEN_OBS",
-    "unidades": 0,
-    "detalhe": "cop · green OBSERVADO no papel (gatilho seq GGRR) — liga REARMADA"
    }
   ],
   "consumidas": {},
-  "ciclo": {
-   "liga": "cop",
-   "degrau": 0,
-   "apostado": 0,
-   "plano": [
-    {
-     "h": "21:33",
-     "jogo": "Brazil x France",
-     "odd": 2.19
-    },
-    {
-     "h": "21:36",
-     "jogo": "Uruguay x England",
-     "odd": 2.46
-    },
-    {
-     "h": "21:39",
-     "jogo": "Portugal x Germany",
-     "odd": 2.32
-    }
-   ],
-   "gatilho": "odd 2.46",
-   "alvo": {
-    "h": "21:33",
-    "jogo": "Brazil x France",
-    "odd": 2.19,
-    "unidades": 1,
-    "desde": 1797725810263
-   },
-   "iniciadoEm": 1797725810263
-  },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5302,7 +5272,7 @@
    "tipo": "odd",
    "chave": "2.46",
    "n": 11,
-   "start": 5
+   "start": 1
   },
   "dias": {
    "2026-11-19": -7,
@@ -5321,11 +5291,16 @@
    "2026-12-09": 1.5,
    "2026-12-15": 0.8,
    "2026-12-16": 0,
-   "2026-12-17": 0
+   "2026-12-17": 0,
+   "2026-12-19": 0
   },
   "_obs": {},
   "diasN": {
    "2026-12-17": {
+    "g": 0,
+    "r": 0
+   },
+   "2026-12-19": {
     "g": 0,
     "r": 0
    }
@@ -5333,12 +5308,18 @@
  },
  "o25b": {
   "saldo": -17.6,
-  "ciclos": 31,
+  "ciclos": 32,
   "greens": 17,
   "redsCiclo": 5,
   "aborts": 0,
-  "descartes": 9,
+  "descartes": 10,
   "historico": [
+   {
+    "quando": "2026-12-20T00:32:06.365Z",
+    "resultado": "DESCARTADO",
+    "unidades": 0,
+    "detalhe": "cop · alvo sem fechamento em 15min antes da 1a aposta"
+   },
    {
     "quando": "2026-12-18T01:11:02.116Z",
     "resultado": "DESCARTADO",
@@ -5527,7 +5508,37 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cop",
+   "degrau": 0,
+   "apostado": 0,
+   "plano": [
+    {
+     "h": "21:33",
+     "jogo": "Brazil x France",
+     "odd": 2.19
+    },
+    {
+     "h": "21:36",
+     "jogo": "Uruguay x England",
+     "odd": 2.46
+    },
+    {
+     "h": "21:39",
+     "jogo": "Portugal x Germany",
+     "odd": 2.32
+    }
+   ],
+   "gatilho": "odd 2.46",
+   "alvo": {
+    "h": "21:33",
+    "jogo": "Brazil x France",
+    "odd": 2.19,
+    "unidades": 1,
+    "desde": 1797725810284
+   },
+   "iniciadoEm": 1797725810284
+  },
   "cooldown": {
    "cam": 1796256470074,
    "eng": 1796492254738,
@@ -5540,10 +5551,10 @@
    "cop": 1795983411438
   },
   "_gatilhoAtual": {
-   "tipo": "coluna",
-   "chave": ":15",
-   "n": 16,
-   "start": 4
+   "tipo": "odd",
+   "chave": "2.46",
+   "n": 11,
+   "start": 1
   },
   "dias": {
    "2026-11-19": -7,
@@ -5559,7 +5570,8 @@
    "2026-12-09": 1.5,
    "2026-12-15": 0.8,
    "2026-12-16": 0,
-   "2026-12-17": 0
+   "2026-12-17": 0,
+   "2026-12-19": 0
   },
   "_obs": {
    "ame": {
@@ -5573,6 +5585,10 @@
   },
   "diasN": {
    "2026-12-17": {
+    "g": 0,
+    "r": 0
+   },
+   "2026-12-19": {
     "g": 0,
     "r": 0
    }
