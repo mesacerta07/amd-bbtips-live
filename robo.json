@@ -1647,13 +1647,19 @@
   }
  },
  "o25": {
-  "saldo": -8.4,
-  "ciclos": 108916,
-  "greens": 301,
+  "saldo": -6.5,
+  "ciclos": 108917,
+  "greens": 302,
   "redsCiclo": 42,
   "aborts": 0,
   "descartes": 108573,
   "historico": [
+   {
+    "quando": "2026-12-20T00:37:51.994Z",
+    "resultado": "GREEN",
+    "unidades": 1.9,
+    "detalhe": "cop · Uruguay x England @2.46 (tiro 2) · gatilho: odd 2.46"
+   },
    {
     "quando": "2026-12-20T00:32:06.346Z",
     "resultado": "DESCARTADO",
@@ -5247,54 +5253,12 @@
     "resultado": "GREEN_OBS",
     "unidades": 0,
     "detalhe": "mnd · green OBSERVADO no papel (gatilho seq RGGR) — liga REARMADA"
-   },
-   {
-    "quando": "2026-11-25T14:35:34.053Z",
-    "resultado": "GREEN_OBS",
-    "unidades": 0,
-    "detalhe": "spa · green OBSERVADO no papel (gatilho coluna :41) — liga REARMADA"
    }
   ],
-  "consumidas": {},
-  "ciclo": {
-   "liga": "cop",
-   "degrau": 1,
-   "apostado": 1,
-   "plano": [
-    {
-     "h": "21:33",
-     "jogo": "Brazil x France",
-     "odd": 2.19
-    },
-    {
-     "h": "21:36",
-     "jogo": "Uruguay x England",
-     "odd": 2.46
-    },
-    {
-     "h": "21:39",
-     "jogo": "Portugal x Germany",
-     "odd": 2.32
-    }
-   ],
-   "gatilho": "odd 2.46",
-   "alvo": {
-    "h": "21:36",
-    "jogo": "Uruguay x England",
-    "odd": 2.46,
-    "unidades": 2,
-    "desde": 1797726908632
-   },
-   "iniciadoEm": 1797726726982,
-   "tiros": [
-    {
-     "h": "21:33",
-     "jogo": "Brazil x France",
-     "odd": 2.19,
-     "unidades": 1
-    }
-   ]
+  "consumidas": {
+   "cop": 1797727071993
   },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5304,7 +5268,7 @@
    "bra": 1796139574725,
    "mnd": 1795618054726,
    "ame": 1796863310781,
-   "cop": 1795983411412
+   "cop": 1797727071993
   },
   "_gatilhoAtual": {
    "tipo": "odd",
@@ -5330,7 +5294,7 @@
    "2026-12-15": 0.8,
    "2026-12-16": 0,
    "2026-12-17": 0,
-   "2026-12-19": 0
+   "2026-12-19": 1.9
   },
   "_obs": {},
   "diasN": {
@@ -5339,7 +5303,7 @@
     "r": 0
    },
    "2026-12-19": {
-    "g": 0,
+    "g": 1,
     "r": 0
    }
   }
