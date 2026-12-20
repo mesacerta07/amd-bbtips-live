@@ -5255,9 +5255,7 @@
     "detalhe": "mnd · green OBSERVADO no papel (gatilho seq RGGR) — liga REARMADA"
    }
   ],
-  "consumidas": {
-   "cop": 1797727071993
-  },
+  "consumidas": {},
   "ciclo": null,
   "cooldown": {
    "cam": 1796256470061,
@@ -5309,13 +5307,19 @@
   }
  },
  "o25b": {
-  "saldo": -17.6,
-  "ciclos": 32,
-  "greens": 17,
+  "saldo": -15.7,
+  "ciclos": 33,
+  "greens": 18,
   "redsCiclo": 5,
   "aborts": 0,
   "descartes": 10,
   "historico": [
+   {
+    "quando": "2026-12-20T00:37:52.015Z",
+    "resultado": "GREEN",
+    "unidades": 1.9,
+    "detalhe": "cop · Uruguay x England @2.46 (tiro 2) · gatilho: odd 2.46"
+   },
    {
     "quando": "2026-12-20T00:32:06.365Z",
     "resultado": "DESCARTADO",
@@ -5510,45 +5514,7 @@
    }
   ],
   "consumidas": {},
-  "ciclo": {
-   "liga": "cop",
-   "degrau": 1,
-   "apostado": 1,
-   "plano": [
-    {
-     "h": "21:33",
-     "jogo": "Brazil x France",
-     "odd": 2.19
-    },
-    {
-     "h": "21:36",
-     "jogo": "Uruguay x England",
-     "odd": 2.46
-    },
-    {
-     "h": "21:39",
-     "jogo": "Portugal x Germany",
-     "odd": 2.32
-    }
-   ],
-   "gatilho": "odd 2.46",
-   "alvo": {
-    "h": "21:36",
-    "jogo": "Uruguay x England",
-    "odd": 2.46,
-    "unidades": 2,
-    "desde": 1797726908656
-   },
-   "iniciadoEm": 1797726727002,
-   "tiros": [
-    {
-     "h": "21:33",
-     "jogo": "Brazil x France",
-     "odd": 2.19,
-     "unidades": 1
-    }
-   ]
-  },
+  "ciclo": null,
   "cooldown": {
    "cam": 1796256470074,
    "eng": 1796492254738,
@@ -5558,7 +5524,7 @@
    "bra": 1796139574745,
    "mnd": 1795337015063,
    "ame": 1796863310809,
-   "cop": 1795983411438
+   "cop": 1797727072015
   },
   "_gatilhoAtual": {
    "tipo": "odd",
@@ -5581,7 +5547,7 @@
    "2026-12-15": 0.8,
    "2026-12-16": 0,
    "2026-12-17": 0,
-   "2026-12-19": 0
+   "2026-12-19": 1.9
   },
   "_obs": {
    "ame": {
@@ -5599,7 +5565,7 @@
     "r": 0
    },
    "2026-12-19": {
-    "g": 0,
+    "g": 1,
     "r": 0
    }
   }
