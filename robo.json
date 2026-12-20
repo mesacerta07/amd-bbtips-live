@@ -5256,7 +5256,45 @@
    }
   ],
   "consumidas": {},
-  "ciclo": null,
+  "ciclo": {
+   "liga": "cop",
+   "degrau": 1,
+   "apostado": 1,
+   "plano": [
+    {
+     "h": "21:33",
+     "jogo": "Brazil x France",
+     "odd": 2.19
+    },
+    {
+     "h": "21:36",
+     "jogo": "Uruguay x England",
+     "odd": 2.46
+    },
+    {
+     "h": "21:39",
+     "jogo": "Portugal x Germany",
+     "odd": 2.32
+    }
+   ],
+   "gatilho": "odd 2.46",
+   "alvo": {
+    "h": "21:36",
+    "jogo": "Uruguay x England",
+    "odd": 2.46,
+    "unidades": 2,
+    "desde": 1797726908632
+   },
+   "iniciadoEm": 1797726726982,
+   "tiros": [
+    {
+     "h": "21:33",
+     "jogo": "Brazil x France",
+     "odd": 2.19,
+     "unidades": 1
+    }
+   ]
+  },
   "cooldown": {
    "cam": 1796256470061,
    "eng": 1796492254710,
@@ -5510,8 +5548,8 @@
   "consumidas": {},
   "ciclo": {
    "liga": "cop",
-   "degrau": 0,
-   "apostado": 0,
+   "degrau": 1,
+   "apostado": 1,
    "plano": [
     {
      "h": "21:33",
@@ -5531,13 +5569,21 @@
    ],
    "gatilho": "odd 2.46",
    "alvo": {
-    "h": "21:33",
-    "jogo": "Brazil x France",
-    "odd": 2.19,
-    "unidades": 1,
-    "desde": 1797725810284
+    "h": "21:36",
+    "jogo": "Uruguay x England",
+    "odd": 2.46,
+    "unidades": 2,
+    "desde": 1797726908656
    },
-   "iniciadoEm": 1797725810284
+   "iniciadoEm": 1797726727002,
+   "tiros": [
+    {
+     "h": "21:33",
+     "jogo": "Brazil x France",
+     "odd": 2.19,
+     "unidades": 1
+    }
+   ]
   },
   "cooldown": {
    "cam": 1796256470074,
